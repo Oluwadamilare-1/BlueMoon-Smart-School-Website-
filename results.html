@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Student Results | Blue Moon Smart School</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- TOP SOCIAL BAR -->
+  <div class="top-social-bar">
+    <div class="container top-bar-inner">
+      <div class="school-quick-info">
+        <span><i class="fa-solid fa-phone"></i> +234 801 234 5678</span>
+        <span class="hide-mobile"><i class="fa-solid fa-location-dot"></i> 123 Learning Way, Our City</span>
+      </div>
+      <div class="social-links">
+        <a href="https://wa.me/2348154408649" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span></a>
+        <a href="https://www.tiktok.com/@shadkeys11" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> <span>TikTok</span></a>
+        <a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> <span>YouTube</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="moon-logo" aria-hidden="true">
+          <i class="fa-solid fa-moon"></i>
+          <i class="fa-solid fa-star star-accent"></i>
+        </div>
+        <div class="brand-text">
+          <h1>BLUE MOON</h1>
+          <span>SMART SCHOOL</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-navy btn-sm"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="admission.html" class="btn btn-gold btn-sm"><i class="fa-solid fa-file-signature"></i> Admission</a>
+        <button id="menuToggleBtn" class="menu-toggle-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i> <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="slideDrawer" class="slide-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-brand"><i class="fa-solid fa-moon"></i> <span>Blue Moon Menu</span></div>
+      <button id="drawerCloseBtn" class="drawer-close-btn" type="button" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="preschooler.html" class="drawer-link"><i class="fa-solid fa-baby"></i> Creche &amp; Pre-School 1–3</a>
+      <a href="primary.html" class="drawer-link"><i class="fa-solid fa-book-open-reader"></i> Primary 1–4</a>
+      <a href="secondary.html" class="drawer-link"><i class="fa-solid fa-graduation-cap"></i> Secondary (JSS 1 – SSS 3)</a>
+      <a href="admission.html" class="drawer-link"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
+      <a href="results.html" class="drawer-link active"><i class="fa-solid fa-square-poll-vertical"></i> Check Results</a>
+      <a href="portals.html" class="drawer-link"><i class="fa-solid fa-chalkboard-user"></i> Staff &amp; Admin Portals</a>
+      <a href="contact.html" class="drawer-link"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+    </nav>
+    <div class="drawer-footer">
+      <p>Learn. Grow. Shine.</p>
+      <a href="index.html" class="btn btn-gold btn-full">Back to Homepage</a>
+    </div>
+  </aside>
+
+  <!-- PAGE HERO BANNER -->
+  <section class="portal-hero">
+    <div class="container">
+      <span class="hero-badge">PARENT RESULT PORTAL</span>
+      <h2>Check <span class="text-gold">Student Results</span></h2>
+      <p>Enter your child's Unique Student Code to view published results, or check class teachers and school admin contacts below.</p>
+    </div>
+  </section>
+
+  <!-- RESULT CHECKER SECTION -->
+  <section class="portal-main">
+    <div class="container">
+
+      <!-- LOOKUP FORM CARD -->
+      <div class="card-panel" style="max-width: 620px; margin: 0 auto 26px;">
+        <h3 class="panel-title"><i class="fa-solid fa-magnifying-glass text-blue"></i> Enter Unique Student Code</h3>
+        <form id="resultLookupForm">
+          <div class="form-group">
+            <label for="studentCodeInput">Unique Student Code *</label>
+            <input
+              type="text"
+              id="studentCodeInput"
+              required
+              placeholder="e.g., BMSS-2026-JSS2-01"
+              style="text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;"
+            />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold"><i class="fa-solid fa-square-poll-vertical"></i> View Result Sheet</button>
+            <button type="button" id="clearResultBtn" class="btn btn-navy">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- NOT PUBLISHED / NOT FOUND MESSAGE -->
+      <div id="resultErrorBox" class="alert-box error-box" style="display: none; max-width: 820px; margin: 0 auto 24px;"></div>
+
+      <!-- PUBLISHED RESULT REPORT CARD -->
+      <div id="resultReportCard" class="card-panel" style="display: none; max-width: 980px; margin: 0 auto 28px;">
+        <div class="dashboard-banner" style="margin-bottom: 20px;">
+          <div>
+            <span class="hero-badge" style="margin-bottom: 6px;">OFFICIAL PUBLISHED REPORT CARD</span>
+            <h2 id="resStudentName" style="font-weight: 800; margin: 4px 0;">STUDENT NAME</h2>
+            <p id="resStudentMeta">Class: - &bull; Code: - &bull; Section: -</p>
+          </div>
+          <button type="button" id="savePdfBtn" class="btn btn-gold btn-sm">
+            <i class="fa-solid fa-file-pdf"></i> Save PDF
+          </button>
+        </div>
+
+        <div class="portal-auth-grid" style="margin-bottom: 20px;">
+          <div class="card-panel" style="margin-bottom: 0; background: #f8fafc; border-left: 5px solid var(--royal-blue);">
+            <small class="helper-hint">SUBJECTS RECORDED</small>
+            <h3 id="resSubjectCount" style="color: var(--navy-dark); margin-top: 4px;">0</h3>
+          </div>
+          <div class="card-panel" style="margin-bottom: 0; background: #f8fafc; border-left: 5px solid var(--gold);">
+            <small class="helper-hint">OVERALL AVERAGE</small>
+            <h3 id="resAverageScore" style="color: var(--navy-dark); margin-top: 4px;">0.0%</h3>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Midterm Test (30)</th>
+                <th>Note &amp; Activities (10)</th>
+                <th>Exam (60)</th>
+                <th>Total (100)</th>
+                <th>Percentage</th>
+                <th>Grade</th>
+                <th>Remark</th>
+              </tr>
+            </thead>
+            <tbody id="resScoresTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN CONTACT BOX -->
+      <div class="card-panel" style="border-left: 5px solid var(--gold);">
+        <h3 class="panel-title"><i class="fa-solid fa-user-shield text-blue"></i> School Administration Contact</h3>
+        <p style="margin-bottom: 10px; line-height: 1.6;">
+          For result publication inquiries, student codes, admissions, or official school matters, contact the School Admin directly:
+        </p>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center;">
+          <span><strong>Office / Admin Line:</strong> +234 801 234 5678</span>
+          <span><strong>WhatsApp:</strong> <a href="https://wa.me/2348154408649" target="_blank" rel="noopener">+234 815 440 8649</a></span>
+          <span><strong>Email:</strong> Shadracho690@gmail.com</span>
+        </div>
+      </div>
+
+      <!-- CLASSES, CLASS TEACHERS & CONTACTS DIRECTORY -->
+      <div class="card-panel">
+        <h3 class="panel-title"><i class="fa-solid fa-chalkboard-user text-blue"></i> Classes, Class Teachers &amp; Contacts</h3>
+        <p class="helper-hint" style="margin-bottom: 14px;">
+          Find your child's class teacher and contact details across Creche &amp; Pre-School 1–3, Primary 1–4, and Secondary (JSS 1 – SSS 3).
+        </p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;">
+          <input type="text" id="teacherSearchInput" placeholder="Search class or teacher (e.g., JSS 2, Primary 3)..." style="max-width: 300px;" />
+          <button type="button" id="resetTeacherSearchBtn" class="btn btn-navy btn-sm">Reset</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Class</th>
+                <th>Class Teacher</th>
+                <th>Contact</th>
+              </tr>
+            </thead>
+            <tbody id="classTeachersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <p>&copy; 2026 Blue Moon Smart School. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ROLLING LOADER OVERLAY -->
+  <div id="rollingLoader" class="loading-overlay" aria-hidden="true">
+    <div class="loader-card">
+      <div class="rolling-spinner"></div>
+      <h4>Fetching Student Result...</h4>
+      <p>Please wait while we verify your code and publication status.</p>
+    </div>
+  </div>
+
+  <!-- LIVELY POP-UP NOTIFICATION -->
+  <div id="liveToast" class="toast-popup" role="status" aria-live="polite">
+    <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <div class="toast-body">
+      <h4 id="toastTitle">Notice</h4>
+      <p id="toastMessage">Action completed.</p>
+    </div>
+    <button type="button" id="toastCloseBtn" class="toast-close" aria-label="Close Notification">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const STUDENTS_KEY = "bmss_students_results_v1";
+
+      const CLASS_TEACHERS = [
+        { section: "Creche & Pre-School 1–3", className: "Creche", teacher: "Class Teacher (Creche)", contact: "+234 801 234 5678" },
+        { section: "Creche & Pre-School 1–3", className: "Pre-School 1", teacher: "Class Teacher (Pre-School 1)", contact: "+234 801 234 5678" },
+        { section: "Creche & Pre-School 1–3", className: "Pre-School 2", teacher: "Class Teacher (Pre-School 2)", contact: "+234 801 234 5678" },
+        { section: "Creche & Pre-School 1–3", className: "Pre-School 3", teacher: "Class Teacher (Pre-School 3)", contact: "+234 801 234 5678" },
+        { section: "Primary 1–4", className: "Primary 1", teacher: "Class Teacher (Primary 1)", contact: "+234 801 234 5678" },
+        { section: "Primary 1–4", className: "Primary 2", teacher: "Class Teacher (Primary 2)", contact: "+234 801 234 5678" },
+        { section: "Primary 1–4", className: "Primary 3", teacher: "Class Teacher (Primary 3)", contact: "+234 801 234 5678" },
+        { section: "Primary 1–4", className: "Primary 4", teacher: "Class Teacher (Primary 4)", contact: "+234 801 234 5678" },
+        { section: "Secondary (JSS 1 – SSS 3)", className: "JSS 1", teacher: "Form / Class Teacher (JSS 1)", contact: "+234 801 234 5678" },
+        { section: "Secondary (JSS 1 – SSS 3)", className: "JSS 2", teacher: "Form / Class Teacher (JSS 2)", contact: "+234 801 234 5678" },
+        { section: "Secondary (JSS 1 – SSS 3)", className: "JSS 3", teacher: "Form / Class Teacher (JSS 3)", contact: "+234 801 234 5678" },
+        { section: "Secondary (JSS 1 – SSS 3)", className: "SSS 1", teacher: "Form / Class Teacher (SSS 1)", contact: "+234 801 234 5678" },
+        { section: "Secondary (JSS 1 – SSS 3)", className: "SSS 2", teacher: "Form / Class Teacher (SSS 2)", contact: "+234 801 234 5678" },
+        { section: "Secondary (JSS 1 – SSS 3)", className: "SSS 3", teacher: "Form / Class Teacher (SSS 3)", contact: "+234 801 234 5678" }
+      ];
+
+      function renderClassTeachers(filterText) {
+        const tbody = document.getElementById("classTeachersTableBody");
+        const q = String(filterText || "").trim().toLowerCase();
+        const rows = CLASS_TEACHERS.filter((item) => {
+          if (!q) return true;
+          return (
+            item.section.toLowerCase().includes(q) ||
+            item.className.toLowerCase().includes(q) ||
+            item.teacher.toLowerCase().includes(q) ||
+            item.contact.toLowerCase().includes(q)
+          );
+        });
+
+        tbody.innerHTML = rows.length
+          ? rows
+              .map(
+                (r) => `
+              <tr>
+                <td>${r.section}</td>
+                <td><strong>${r.className}</strong></td>
+                <td>${r.teacher}</td>
+                <td>${r.contact}</td>
+              </tr>
+            `
+              )
+              .join("")
+          : `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 16px;">No matching class found.</td></tr>`;
+      }
+
+      document.getElementById("teacherSearchInput").addEventListener("input", function (e) {
+        renderClassTeachers(e.target.value);
+      });
+
+      document.getElementById("resetTeacherSearchBtn").addEventListener("click", function () {
+        document.getElementById("teacherSearchInput").value = "";
+        renderClassTeachers("");
+      });
+
+      renderClassTeachers("");
+
+      // Result Lookup (Strictly Published Only)
+      const form = document.getElementById("resultLookupForm");
+      const codeInput = document.getElementById("studentCodeInput");
+      const clearBtn = document.getElementById("clearResultBtn");
+      const errorBox = document.getElementById("resultErrorBox");
+      const reportCard = document.getElementById("resultReportCard");
+      const savePdfBtn = document.getElementById("savePdfBtn");
+      const loader = document.getElementById("rollingLoader");
+      const toast = document.getElementById("liveToast");
+      const toastTitle = document.getElementById("toastTitle");
+      const toastMessage = document.getElementById("toastMessage");
+      const toastCloseBtn = document.getElementById("toastCloseBtn");
+      let toastTimer = null;
+      let currentPublishedStudent = null;
+
+      function showToast(title, message, isError) {
+        if (!toast) return;
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        const iconWrap = toast.querySelector(".toast-icon");
+        if (iconWrap) {
+          iconWrap.style.background = isError ? "rgba(239, 68, 68, 0.22)" : "rgba(16, 185, 129, 0.2)";
+          iconWrap.style.color = isError ? "#f87171" : "#34d399";
+          iconWrap.innerHTML = isError
+            ? '<i class="fa-solid fa-circle-exclamation"></i>'
+            : '<i class="fa-solid fa-circle-check"></i>';
+        }
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 5500);
+      }
+
+      if (toastCloseBtn && toast) {
+        toastCloseBtn.addEventListener("click", function () {
+          toast.classList.remove("show");
+        });
+      }
+
+      function getStudentsDatabase() {
+        const raw = localStorage.getItem(STUDENTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      }
+
+      function normalizeCode(code) {
+        return String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      }
+
+      function gradeAndRemark(total) {
+        if (total >= 75) return { grade: "A", pill: "grade-A", remark: "Excellent" };
+        if (total >= 65) return { grade: "B", pill: "grade-A", remark: "Very Good" };
+        if (total >= 50) return { grade: "C", pill: "grade-C", remark: "Good" };
+        if (total >= 40) return { grade: "D", pill: "grade-C", remark: "Fair / Pass" };
+        return { grade: "F", pill: "grade-F", remark: "Needs Improvement" };
+      }
+
+      function showNotPublishedMessage(enteredCode) {
+        currentPublishedStudent = null;
+        reportCard.style.display = "none";
+        errorBox.style.display = "block";
+        errorBox.innerHTML = `
+          <h4><i class="fa-solid fa-clock"></i> Result Not Yet Published</h4>
+          <p>The result for code <strong>${enteredCode}</strong> has not been published yet. Please try again / check again later once the school administration publishes it.</p>
+        `;
+        showToast(
+          "Result Not Yet Published",
+          "Try again / check again later. Results appear only after Admin publishes them.",
+          true
+        );
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const rawEntered = codeInput.value.trim().toUpperCase();
+        const cleanEntered = normalizeCode(rawEntered);
+        if (!cleanEntered) return;
+
+        if (loader) loader.classList.add("active");
+        await new Promise((r) => setTimeout(r, 850));
+        if (loader) loader.classList.remove("active");
+
+        const students = getStudentsDatabase();
+        const student = students.find((s) => normalizeCode(s.code || "") === cleanEntered);
+
+        if (!student || student.published !== true) {
+          showNotPublishedMessage(rawEntered);
+          return;
+        }
+
+        const scoresObj = student.scores || {};
+        const subjects = Object.keys(scoresObj);
+        if (subjects.length === 0) {
+          showNotPublishedMessage(rawEntered);
+          return;
+        }
+
+        errorBox.style.display = "none";
+        reportCard.style.display = "block";
+        currentPublishedStudent = student;
+
+        document.getElementById("resStudentName").textContent = String(student.name || "").toUpperCase();
+        document.getElementById("resStudentMeta").textContent =
+          `Class: ${student.studentClass} • Code: ${student.code} • Section: ${student.division}`;
+
+        let grandTotal = 0;
+        const tbody = document.getElementById("resScoresTableBody");
+
+        tbody.innerHTML = subjects
+          .map(function (subj) {
+            const item = scoresObj[subj] || {};
+            const testScore = Number(item.test || 0);
+            const noteScore = Number(item.note || 0);
+            const examScore = Number(item.exam || 0);
+            const total = testScore + noteScore + examScore;
+            grandTotal += total;
+            const pct = total.toFixed(1) + "%";
+            const info = gradeAndRemark(total);
+
+            return `
+              <tr>
+                <td><strong>${subj}</strong></td>
+                <td>${testScore}</td>
+                <td>${noteScore}</td>
+                <td>${examScore}</td>
+                <td><strong>${total}</strong></td>
+                <td>${pct}</td>
+                <td><span class="grade-pill ${info.pill}">${info.grade}</span></td>
+                <td>${info.remark}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        const average = (grandTotal / subjects.length).toFixed(1);
+        document.getElementById("resSubjectCount").textContent = subjects.length;
+        document.getElementById("resAverageScore").textContent = average + "%";
+
+        showToast("Published Result Loaded", `Showing official report card for ${student.name}.`);
+        reportCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      savePdfBtn.addEventListener("click", function () {
+        if (!currentPublishedStudent) {
+          showToast("No Result Loaded", "Look up a published student result first.", true);
+          return;
+        }
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast("PDF Library Missing", "Connect to the internet or check the jsPDF script tag.", true);
+          return;
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+
+        const stu = currentPublishedStudent;
+        const subjects = Object.keys(stu.scores || {});
+        let y = 50;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16);
+        doc.text("BLUE MOON SMART SCHOOL", 40, y);
+        y += 20;
+
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "normal");
+        doc.text("OFFICIAL PUBLISHED STUDENT REPORT CARD", 40, y);
+        y += 26;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14);
+        doc.text(String(stu.name || "").toUpperCase(), 40, y);
+        y += 18;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.text(`Class: ${stu.studentClass}   |   Code: ${stu.code}   |   Section: ${stu.division}`, 40, y);
+        y += 24;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("Subject", 40, y);
+        doc.text("Test(30)", 195, y);
+        doc.text("Note(10)", 245, y);
+        doc.text("Exam(60)", 295, y);
+        doc.text("Total", 345, y);
+        doc.text("%", 385, y);
+        doc.text("Grade", 430, y);
+        doc.text("Remark", 470, y);
+        y += 14;
+
+        doc.setFont("helvetica", "normal");
+        subjects.forEach((subj) => {
+          if (y > 760) {
+            doc.addPage();
+            y = 50;
+          }
+          const sc = stu.scores[subj] || {};
+          const t = Number(sc.test || 0);
+          const n = Number(sc.note || 0);
+          const e = Number(sc.exam || 0);
+          const tot = t + n + e;
+          const info = gradeAndRemark(tot);
+
+          doc.text(String(subj).slice(0, 26), 40, y);
+          doc.text(String(t), 195, y);
+          doc.text(String(n), 245, y);
+          doc.text(String(e), 295, y);
+          doc.text(String(tot), 345, y);
+          doc.text(`${tot.toFixed(1)}%`, 385, y);
+          doc.text(info.grade, 430, y);
+          doc.text(info.remark, 470, y);
+          y += 16;
+        });
+
+        const cleanCode = String(stu.code || "Student").replace(/[^A-Za-z0-9_-]/g, "_");
+        doc.save(`${cleanCode}_Report_Card.pdf`);
+        showToast("PDF Downloaded", `Saved ${cleanCode}_Report_Card.pdf to your device.`);
+      });
+
+      clearBtn.addEventListener("click", function () {
+        currentPublishedStudent = null;
+        codeInput.value = "";
+        errorBox.style.display = "none";
+        reportCard.style.display = "none";
+      });
+    })();
+  </script>
+</body>
+</html>

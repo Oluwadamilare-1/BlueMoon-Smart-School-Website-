@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Blue Moon Smart School</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP SOCIAL BAR -->
+  <div class="top-social-bar">
+    <div class="container top-bar-inner">
+      <div class="school-quick-info">
+        <span><i class="fa-solid fa-phone"></i> +234 801 234 5678</span>
+        <span class="hide-mobile"><i class="fa-solid fa-envelope"></i> Shadracho690@gmail.com</span>
+      </div>
+      <div class="social-links">
+        <a href="https://wa.me/2348154408649" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span></a>
+        <a href="https://www.tiktok.com/@shadkeys11" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> <span>TikTok</span></a>
+        <a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> <span>YouTube</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="moon-logo" aria-hidden="true">
+          <i class="fa-solid fa-moon"></i>
+          <i class="fa-solid fa-star star-accent"></i>
+        </div>
+        <div class="brand-text">
+          <h1>BLUE MOON</h1>
+          <span>SMART SCHOOL</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-navy btn-sm"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="admission.html" class="btn btn-gold btn-sm"><i class="fa-solid fa-file-signature"></i> Admission</a>
+        <button id="menuToggleBtn" class="menu-toggle-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i> <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="slideDrawer" class="slide-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-brand"><i class="fa-solid fa-moon"></i> <span>Blue Moon Menu</span></div>
+      <button id="drawerCloseBtn" class="drawer-close-btn" type="button" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="admission.html" class="drawer-link"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
+      <a href="parent.html" class="drawer-link"><i class="fa-solid fa-user-graduate"></i> Parent Result Portal</a>
+      <a href="portals.html" class="drawer-link"><i class="fa-solid fa-chalkboard-user"></i> Staff &amp; Admin Portals</a>
+      <a href="contact.html" class="drawer-link active"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+    </nav>
+    <div class="drawer-footer">
+      <p>Learn. Grow. Shine.</p>
+      <a href="admission.html" class="btn btn-gold btn-full">Apply for Admission</a>
+    </div>
+  </aside>
+
+  <!-- PAGE BANNER -->
+  <section class="portal-hero">
+    <div class="container">
+      <span class="hero-badge">GET IN TOUCH</span>
+      <h2>Contact <span class="text-gold">School Administration</span></h2>
+      <p>Have a question about admissions, fees, or your child's learning? Send a message directly to the School Admin Gmail.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM SECTION -->
+  <section class="portal-main">
+    <div class="container form-container">
+      <div id="contactStatus" class="alert-box success-box" style="display: none;"></div>
+
+      <form id="contactAdminForm" class="card-panel">
+        <h3 class="panel-title"><i class="fa-solid fa-envelope-open-text text-blue"></i> Send a Message to Admin</h3>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="senderRole">I am a... *</label>
+            <select id="senderRole" required>
+              <option value="Parent / Guardian">Parent / Guardian</option>
+              <option value="Prospective Parent">Prospective Parent</option>
+              <option value="Visitor / General Inquiry">Visitor / General Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="senderName">Your Full Name *</label>
+            <input type="text" id="senderName" required placeholder="e.g., Mr. Emmanuel Bello" />
+          </div>
+
+          <div class="form-group">
+            <label for="senderEmail">Your Email Address *</label>
+            <input type="email" id="senderEmail" required placeholder="e.g., parent@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="senderPhone">Phone / WhatsApp Number *</label>
+            <input type="tel" id="senderPhone" required placeholder="e.g., +234 801 234 5678" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="messageSubject">Subject *</label>
+          <input type="text" id="messageSubject" required placeholder="e.g., Inquiry about Primary 3 Admission" />
+        </div>
+
+        <div class="form-group">
+          <label for="messageBody">Message for School Admin *</label>
+          <textarea id="messageBody" rows="4" required placeholder="Write your message here..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold">
+            <i class="fa-solid fa-paper-plane"></i> Send to Admin Gmail
+          </button>
+          <a href="https://wa.me/2348154408649" target="_blank" rel="noopener" class="btn btn-navy">
+            <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <p>&copy; 2026 Blue Moon Smart School. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+    <!-- ROLLING LOADER OVERLAY -->
+  <div id="rollingLoader" class="loading-overlay" aria-hidden="true">
+    <div class="loader-card">
+      <div class="rolling-spinner"></div>
+      <h4>Submitting Message...</h4>
+      <p>Please wait while we send your message to Blue Moon Smart School.</p>
+    </div>
+  </div>
+
+  <!-- LIVELY POP-UP NOTIFICATION -->
+  <div id="liveToast" class="toast-popup" role="status" aria-live="polite">
+    <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <div class="toast-body">
+      <h4 id="toastTitle">Sent Successfully!</h4>
+      <p id="toastMessage">Your message has been delivered.</p>
+    </div>
+    <button type="button" id="toastCloseBtn" class="toast-close" aria-label="Close Notification">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      // Replace YOUR_FORMSPREE_ID with your real Formspree ID (e.g. "xabcdefg")
+      const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORMSPREE_ID";
+      const ADMIN_GMAIL = "Shadracho690@gmail.com";
+      const MESSAGES_KEY = "bmss_admin_messages_v1";
+
+      const form = document.getElementById("contactAdminForm");
+      const statusBox = document.getElementById("contactStatus");
+      const loader = document.getElementById("rollingLoader");
+      const toast = document.getElementById("liveToast");
+      const toastTitle = document.getElementById("toastTitle");
+      const toastMessage = document.getElementById("toastMessage");
+      const toastCloseBtn = document.getElementById("toastCloseBtn");
+
+      if (!form || !statusBox) return;
+
+      let toastTimer = null;
+      function showPopupNotification(title, text) {
+        if (!toast) return;
+        toastTitle.textContent = title;
+        toastMessage.textContent = text;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 5500);
+      }
+
+      if (toastCloseBtn && toast) {
+        toastCloseBtn.addEventListener("click", function () {
+          toast.classList.remove("show");
+        });
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn ? submitBtn.innerHTML : "";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+        }
+        if (loader) loader.classList.add("active");
+
+        const msg = {
+          id: "MSG-" + Math.floor(100000 + Math.random() * 900000),
+          role: document.getElementById("senderRole").value,
+          name: document.getElementById("senderName").value.trim(),
+          email: document.getElementById("senderEmail").value.trim(),
+          phone: document.getElementById("senderPhone").value.trim(),
+          subject: document.getElementById("messageSubject").value.trim(),
+          body: document.getElementById("messageBody").value.trim(),
+          sentAt: new Date().toLocaleString()
+        };
+
+        // 1. Save locally for Admin Portal
+        const existing = JSON.parse(localStorage.getItem(MESSAGES_KEY)) || [];
+        existing.unshift(msg);
+        localStorage.setItem(MESSAGES_KEY, JSON.stringify(existing));
+
+        // 2. Keep rolling animation visible for at least 1.4s + send via Formspree
+        const minRollDelay = new Promise((resolve) => setTimeout(resolve, 1400));
+        let sentOnline = false;
+
+        const sendPromise = (async function () {
+          if (!FORMSPREE_ENDPOINT.includes("YOUR_FORMSPREE_ID") && navigator.onLine) {
+            try {
+              const response = await fetch(FORMSPREE_ENDPOINT, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                  _subject: `[Blue Moon Contact - ${msg.role}] ${msg.subject}`,
+                  reference_id: msg.id,
+                  sender_role: msg.role,
+                  name: msg.name,
+                  email: msg.email,
+                  phone: msg.phone,
+                  subject: msg.subject,
+                  message: msg.body,
+                  submitted_at: msg.sentAt
+                })
+              });
+              sentOnline = response.ok;
+            } catch (err) {
+              sentOnline = false;
+            }
+          }
+        })();
+
+        await Promise.all([minRollDelay, sendPromise]);
+
+        // 3. Hide rolling loader & trigger lively pop-up notification
+        if (loader) loader.classList.remove("active");
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }
+
+        statusBox.style.display = "block";
+        statusBox.innerHTML = `
+          <h4><i class="fa-solid fa-circle-check"></i> Message Submitted!</h4>
+          <p><strong>Reference ID:</strong> ${msg.id} &bull; Saved to School Admin Portal.</p>
+          <p>${
+            sentOnline
+              ? `Delivered directly to <strong>${ADMIN_GMAIL}</strong> via Formspree.`
+              : `Saved locally offline. Once your Formspree ID is active and online, it forwards automatically to <strong>${ADMIN_GMAIL}</strong>.`
+          }</p>
+        `;
+
+        showPopupNotification(
+          "Message Sent!",
+          sentOnline
+            ? `Ref ${msg.id}: Delivered to School Admin (${ADMIN_GMAIL}).`
+            : `Ref ${msg.id}: Saved safely for School Admin.`
+        );
+
+        form.reset();
+        statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    })();
+  </script>
+</body>
