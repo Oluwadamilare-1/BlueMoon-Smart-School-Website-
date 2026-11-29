@@ -3,336 +3,410 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admission Form | Blue Moon Smart School</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <title>Admissions | Blue Moon Smart School</title>
+  <style>
+    :root {
+      --navy: #0b2559;
+      --navy-dark: #071738;
+      --blue: #1447a8;
+      --gold: #f5b700;
+      --gold-hover: #e0a600;
+      --bg-light: #f4f7fc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    /* HEADER & NAVIGATION */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--blue) 100%);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 14px rgba(11, 37, 89, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-flex {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-moon {
+      color: #ffd02f;
+      font-size: 1.3rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .nav-links a.btn-gold-link {
+      background: linear-gradient(180deg, #ffd02f 0%, #f5b700 100%);
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    /* MAIN CONTAINER */
+    .page-wrap {
+      max-width: 840px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      margin-bottom: 1.25rem;
+    }
+    .card h1 {
+      margin: 0 0 0.4rem;
+      color: var(--navy);
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+    .card p.lead {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin: 1rem 0 0.75rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-dark);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.78rem 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      background: #f8fafc;
+      color: var(--text-dark);
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 1.35rem;
+      background: linear-gradient(180deg, #ffd02f 0%, #f5b700 100%);
+      color: var(--navy-dark);
+      border: none;
+      padding: 0.95rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(245, 183, 0, 0.35);
+    }
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-banner {
+      margin-top: 1.1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      display: none;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+    .status-info {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .status-ok {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .status-warn {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+  </style>
 </head>
 <body>
-
-  <!-- TOP SOCIAL BAR -->
-  <div class="top-social-bar">
-    <div class="container top-bar-inner">
-      <div class="school-quick-info">
-        <span><i class="fa-solid fa-phone"></i> +234 801 234 5678</span>
-        <span class="hide-mobile"><i class="fa-solid fa-location-dot"></i> 123 Learning Way, Our City</span>
-      </div>
-      <div class="social-links">
-        <a href="https://wa.me/2348154408649" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span></a>
-        <a href="https://www.tiktok.com/@shadkeys11" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> <span>TikTok</span></a>
-        <a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> <span>YouTube</span></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN HEADER -->
-  <header class="main-header">
-    <div class="container header-inner">
+  <header class="site-header">
+    <div class="nav-flex">
       <a href="index.html" class="brand">
-        <div class="moon-logo" aria-hidden="true">
-          <i class="fa-solid fa-moon"></i>
-          <i class="fa-solid fa-star star-accent"></i>
-        </div>
-        <div class="brand-text">
-          <h1>BLUE MOON</h1>
-          <span>SMART SCHOOL</span>
-        </div>
+        <span class="brand-moon">☾</span>
+        <span>Blue Moon Smart School</span>
       </a>
-
-      <div class="header-actions">
-        <a href="index.html" class="btn btn-navy btn-sm"><i class="fa-solid fa-house"></i> Home</a>
-        <a href="parent.html" class="btn btn-gold btn-sm"><i class="fa-solid fa-user-graduate"></i> Parent Portal</a>
-        <button id="menuToggleBtn" class="menu-toggle-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i> <span>Menu</span>
-        </button>
-      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="admission.html" class="active btn-gold-link">Admissions</a>
+        <a href="results.html">Parent Portal</a>
+        <a href="portals.html">Admin &amp; Staff</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <!-- SLIDE-OUT DRAWER -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="slideDrawer" class="slide-drawer" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-brand"><i class="fa-solid fa-moon"></i> <span>Blue Moon Menu</span></div>
-      <button id="drawerCloseBtn" class="drawer-close-btn" type="button" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <nav class="drawer-nav">
-      <a href="index.html" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a>
-      <a href="admission.html" class="drawer-link active"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
-      <a href="parent.html" class="drawer-link"><i class="fa-solid fa-user-graduate"></i> Parent Result Portal</a>
-      <a href="portals.html" class="drawer-link"><i class="fa-solid fa-chalkboard-user"></i> Staff &amp; Admin Portals</a>
-      <a href="contact.html" class="drawer-link"><i class="fa-solid fa-envelope"></i> Contact Us</a>
-    </nav>
-    <div class="drawer-footer">
-      <p>Learn. Grow. Shine.</p>
-      <a href="index.html" class="btn btn-gold btn-full">Back to Homepage</a>
-    </div>
-  </aside>
+  <main class="page-wrap">
+    <section class="card">
+      <h1>Student Admission Application</h1>
+      <p class="lead">
+        Complete the form below to apply for admission into <strong>Blue Moon Smart School</strong>.
+        Applications are saved to the school cloud database and sent directly to our admissions email.
+      </p>
 
-  <!-- PAGE BANNER -->
-  <section class="portal-hero">
-    <div class="container">
-      <span class="hero-badge">ADMISSIONS &amp; ENROLLMENT</span>
-      <h2>Student <span class="text-gold">Admission Form</span></h2>
-      <p>Complete the form below to apply for admission into Blue Moon Smart School. Your application is routed directly to School Admin.</p>
-    </div>
-  </section>
-
-  <!-- ADMISSION FORM SECTION -->
-  <section class="portal-main">
-    <div class="container form-container">
-      <div id="admissionReceipt" class="alert-box success-box" style="display: none;"></div>
-
-      <form id="admissionForm" class="card-panel">
-        <h3 class="panel-title"><i class="fa-solid fa-child text-blue"></i> Learner Information</h3>
-
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="studentName">Child's Full Name *</label>
-            <input type="text" id="studentName" required placeholder="e.g., Chidera Okafor" />
+      <form id="admissionForm">
+        <div class="section-tag">Learner Information</div>
+        <div class="grid-2">
+          <div>
+            <label for="childName">Child's Full Name *</label>
+            <input type="text" id="childName" required placeholder="e.g. Chidera Okafor" />
           </div>
-
-          <div class="form-group">
+          <div>
             <label for="dob">Date of Birth *</label>
             <input type="date" id="dob" required />
           </div>
-
-          <div class="form-group">
+          <div>
             <label for="gender">Gender *</label>
             <select id="gender" required>
-              <option value="">Select Gender</option>
+              <option value="">Select gender...</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
             </select>
           </div>
-
-          <div class="form-group">
-            <label for="division">School Section *</label>
+          <div>
+            <label for="division">Academic Division *</label>
             <select id="division" required>
-              <option value="">Select Section</option>
               <option value="Creche & Pre-Nursery">Creche &amp; Pre-Nursery</option>
               <option value="Primary School">Primary School</option>
-              <option value="Secondary School">Secondary School</option>
+              <option value="Secondary School" selected>Secondary School</option>
             </select>
           </div>
-
-          <div class="form-group">
+          <div>
             <label for="targetClass">Class Applying For *</label>
-            <input type="text" id="targetClass" required placeholder="e.g., Nursery 2, Primary 4, JSS 1" />
+            <input type="text" id="targetClass" required placeholder="e.g. JSS 1 or Primary 3" />
           </div>
-
-          <div class="form-group">
-            <label for="prevSchool">Previous School (If Any)</label>
+          <div>
+            <label for="prevSchool">Previous School (if any)</label>
             <input type="text" id="prevSchool" placeholder="Optional" />
           </div>
         </div>
 
-        <hr class="panel-divider" />
-
-        <h3 class="panel-title"><i class="fa-solid fa-users text-blue"></i> Parent / Guardian Details</h3>
-
-        <div class="form-grid-2">
-          <div class="form-group">
+        <div class="section-tag">Parent / Guardian Information</div>
+        <div class="grid-2">
+          <div>
             <label for="parentName">Parent / Guardian Full Name *</label>
-            <input type="text" id="parentName" required placeholder="e.g., Mrs. Ngozi Okafor" />
+            <input type="text" id="parentName" required placeholder="e.g. Mrs. Ngozi Okafor" />
           </div>
-
-          <div class="form-group">
-            <label for="parentPhone">Phone / WhatsApp Number *</label>
-            <input type="tel" id="parentPhone" required placeholder="e.g., +234 801 234 5678" />
+          <div>
+            <label for="parentPhone">Phone Number (WhatsApp preferred) *</label>
+            <input type="tel" id="parentPhone" required placeholder="e.g. 08012345678" />
           </div>
-
-          <div class="form-group">
-            <label for="parentEmail">Email Address</label>
-            <input type="email" id="parentEmail" placeholder="e.g., parent@example.com" />
+          <div>
+            <label for="parentEmail">Parent Email Address</label>
+            <input type="email" id="parentEmail" placeholder="Optional" />
           </div>
-
-          <div class="form-group">
-            <label for="homeAddress">Residential Address *</label>
-            <input type="text" id="homeAddress" required placeholder="Street, Area, City" />
+          <div>
+            <label for="address">Home Address *</label>
+            <input type="text" id="address" required placeholder="Street, Area, City" />
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="extraNotes">Additional Notes / Medical or Learning Info</label>
-          <textarea id="extraNotes" rows="3" placeholder="Any helpful notes for the school admission team..."></textarea>
+        <div style="margin-top: 0.9rem;">
+          <label for="notes">Additional Notes / Medical Info</label>
+          <textarea id="notes" rows="3" placeholder="Any allergies, learning needs, or questions..."></textarea>
         </div>
 
-        <div class="form-actions">
-          <button type="submit" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i> Submit Admission Application</button>
-          <button type="reset" class="btn btn-navy">Clear Form</button>
-        </div>
+        <button type="submit" class="btn-submit" id="submitAdmBtn">Submit Admission Application</button>
       </form>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-bottom">
-      <p>&copy; 2026 Blue Moon Smart School. All Rights Reserved.</p>
-    </div>
-  </footer>
+      <div id="admStatus" class="status-banner"></div>
+    </section>
+  </main>
 
-  <!-- ROLLING LOADER OVERLAY -->
-  <div id="rollingLoader" class="loading-overlay" aria-hidden="true">
-    <div class="loader-card">
-      <div class="rolling-spinner"></div>
-      <h4>Submitting Application...</h4>
-      <p>Please wait while we record your child's admission form.</p>
-    </div>
-  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <!-- LIVELY POP-UP NOTIFICATION -->
-  <div id="liveToast" class="toast-popup" role="status" aria-live="polite">
-    <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
-    <div class="toast-body">
-      <h4 id="toastTitle">Application Sent!</h4>
-      <p id="toastMessage">Your admission form has been submitted.</p>
-    </div>
-    <button type="button" id="toastCloseBtn" class="toast-close" aria-label="Close Notification">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-  </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZv3kHeIQpkKRsiswixV2HB8cDF3lhoQc",
+      authDomain: "blue-moon-smart-school.firebaseapp.com",
+      projectId: "blue-moon-smart-school",
+      storageBucket: "blue-moon-smart-school.firebasestorage.app",
+      messagingSenderId: "457137358505",
+      appId: "1:457137358505:web:1970740c2ab309ae7bcbb8"
+    };
 
-  <!-- MAIN SHARED SCRIPT -->
-  <script src="script.js"></script>
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const SCHOOL_EMAIL = "Shadracho690@gmail.com";
 
-  <!-- ADMISSION FORM + FORMSPREE + LOADER + TOAST SCRIPT -->
-  <script>
-    (function () {
-      // Replace YOUR_FORMSPREE_ID with your real Formspree ID (e.g. "xabcdefg")
-      const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORMSPREE_ID";
-      const ADMIN_GMAIL = "Shadracho690@gmail.com";
-      const ADMISSIONS_KEY = "bmss_admissions_v1";
+    const form = document.getElementById("admissionForm");
+    const statusBox = document.getElementById("admStatus");
+    const submitBtn = document.getElementById("submitAdmBtn");
 
-      const form = document.getElementById("admissionForm");
-      const receipt = document.getElementById("admissionReceipt");
-      const loader = document.getElementById("rollingLoader");
-      const toast = document.getElementById("liveToast");
-      const toastTitle = document.getElementById("toastTitle");
-      const toastMessage = document.getElementById("toastMessage");
-      const toastCloseBtn = document.getElementById("toastCloseBtn");
+    function showStatus(html, type) {
+      statusBox.innerHTML = html;
+      statusBox.className = `status-banner status-${type}`;
+      statusBox.style.display = "block";
+    }
 
-      if (!form || !receipt) return;
+    function withTimeout(promise, ms = 8000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Request timed out")), ms))
+      ]);
+    }
 
-      let toastTimer = null;
-      function showPopupNotification(title, text) {
-        if (!toast) return;
-        toastTitle.textContent = title;
-        toastMessage.textContent = text;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove("show");
-        }, 5500);
-      }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      showStatus("Submitting application to cloud database and admissions email...", "info");
 
-      if (toastCloseBtn && toast) {
-        toastCloseBtn.addEventListener("click", function () {
-          toast.classList.remove("show");
-        });
-      }
+      const refId = `ADM-${Math.floor(100000 + Math.random() * 900000)}`;
+      const applicationData = {
+        refId,
+        childName: document.getElementById("childName").value.trim(),
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        division: document.getElementById("division").value,
+        targetClass: document.getElementById("targetClass").value.trim(),
+        prevSchool: document.getElementById("prevSchool").value.trim() || "None",
+        parentName: document.getElementById("parentName").value.trim(),
+        parentPhone: document.getElementById("parentPhone").value.trim(),
+        parentEmail: document.getElementById("parentEmail").value.trim() || "Not provided",
+        address: document.getElementById("address").value.trim(),
+        notes: document.getElementById("notes").value.trim() || "None",
+        submittedAt: new Date().toISOString()
+      };
 
-      form.addEventListener("submit", async function (e) {
-        e.preventDefault();
+      const fsTask = withTimeout(
+        setDoc(doc(db, "bmss_admissions", refId), applicationData),
+        8000
+      );
 
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn ? submitBtn.innerHTML : "";
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
-        }
-        if (loader) loader.classList.add("active");
+      const mailTask = withTimeout(
+        fetch(`https://formsubmit.co/ajax/${SCHOOL_EMAIL}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `New Admission Application (${refId}) - ${applicationData.childName}`,
+            _captcha: "false",
+            _template: "table",
+            "Reference ID": refId,
+            "Child's Full Name": applicationData.childName,
+            "Date of Birth": applicationData.dob,
+            "Gender": applicationData.gender,
+            "Academic Division": applicationData.division,
+            "Class Applying For": applicationData.targetClass,
+            "Previous School": applicationData.prevSchool,
+            "Parent / Guardian": applicationData.parentName,
+            "Phone Number": applicationData.parentPhone,
+            "Parent Email": applicationData.parentEmail,
+            "Home Address": applicationData.address,
+            "Notes": applicationData.notes
+          })
+        }).then((r) => r.json()),
+        8000
+      );
 
-        const appId = "ADM-" + Math.floor(100000 + Math.random() * 900000);
-        const application = {
-          id: appId,
-          studentName: document.getElementById("studentName").value.trim(),
-          dob: document.getElementById("dob").value,
-          gender: document.getElementById("gender").value,
-          division: document.getElementById("division").value,
-          targetClass: document.getElementById("targetClass").value.trim(),
-          prevSchool: document.getElementById("prevSchool").value.trim() || "None",
-          parentName: document.getElementById("parentName").value.trim(),
-          parentPhone: document.getElementById("parentPhone").value.trim(),
-          parentEmail: document.getElementById("parentEmail").value.trim() || "Not provided",
-          homeAddress: document.getElementById("homeAddress").value.trim(),
-          extraNotes: document.getElementById("extraNotes").value.trim() || "None",
-          status: "Pending Review",
-          submittedAt: new Date().toLocaleString()
-        };
+      const [fsResult, mailResult] = await Promise.allSettled([fsTask, mailTask]);
 
-        // 1. Save locally for Admin Portal review
-        const existing = JSON.parse(localStorage.getItem(ADMISSIONS_KEY)) || [];
-        existing.unshift(application);
-        localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(existing));
+      const savedToDb = fsResult.status === "fulfilled";
+      const sentEmail = mailResult.status === "fulfilled" && mailResult.value && mailResult.value.success;
 
-        // 2. Keep rolling animation visible for at least 1.4s + send via Formspree
-        const minRollDelay = new Promise((resolve) => setTimeout(resolve, 1400));
-        let sentOnline = false;
-
-        const sendPromise = (async function () {
-          if (!FORMSPREE_ENDPOINT.includes("YOUR_FORMSPREE_ID") && navigator.onLine) {
-            try {
-              const response = await fetch(FORMSPREE_ENDPOINT, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                  _subject: `[New Admission Application] ${application.studentName} (${application.id})`,
-                  reference_id: application.id,
-                  student_name: application.studentName,
-                  date_of_birth: application.dob,
-                  gender: application.gender,
-                  school_section: application.division,
-                  target_class: application.targetClass,
-                  previous_school: application.prevSchool,
-                  parent_name: application.parentName,
-                  parent_phone: application.parentPhone,
-                  parent_email: application.parentEmail,
-                  home_address: application.homeAddress,
-                  additional_notes: application.extraNotes,
-                  submitted_at: application.submittedAt
-                })
-              });
-              sentOnline = response.ok;
-            } catch (err) {
-              sentOnline = false;
-            }
-          }
-        })();
-
-        await Promise.all([minRollDelay, sendPromise]);
-
-        // 3. Hide rolling loader & trigger lively pop-up notification
-        if (loader) loader.classList.remove("active");
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnText;
-        }
-
-        receipt.style.display = "block";
-        receipt.innerHTML = `
-          <h4><i class="fa-solid fa-circle-check"></i> Application Submitted Successfully!</h4>
-          <p><strong>Reference ID:</strong> ${application.id}</p>
-          <p><strong>Applicant:</strong> ${application.studentName} (${application.division} — ${application.targetClass})</p>
-          <p>${
-            sentOnline
-              ? `Sent directly to <strong>${ADMIN_GMAIL}</strong> via Formspree &amp; saved in Admin Portal.`
-              : `Saved locally offline in Admin Portal. Once your Formspree ID is active and online, it forwards directly to <strong>${ADMIN_GMAIL}</strong>.`
-          }</p>
-        `;
-
-        showPopupNotification(
-          "Admission Submitted!",
-          `${application.studentName} (${application.id}) has been recorded successfully.`
+      if (savedToDb && sentEmail) {
+        showStatus(
+          `<strong>Application Submitted Successfully!</strong><br>
+          Reference ID: <strong>${refId}</strong><br>
+          Applicant: <strong>${applicationData.childName}</strong> (${applicationData.division} — ${applicationData.targetClass})<br>
+          Saved to Firestore (<code>bmss_admissions</code>) and emailed to <strong>${SCHOOL_EMAIL}</strong>.`,
+          "ok"
         );
-
         form.reset();
-        receipt.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    })();
+      } else if (savedToDb) {
+        showStatus(
+          `<strong>Application Saved to Cloud Database!</strong><br>
+          Reference ID: <strong>${refId}</strong><br>
+          Saved under <code>bmss_admissions</code>. If you haven't activated FormSubmit yet, check <strong>${SCHOOL_EMAIL}</strong> (including Spam) for the activation link, or retry email delivery.`,
+          "warn"
+        );
+        form.reset();
+      } else {
+        showStatus(
+          `<strong>Submission Delayed</strong><br>
+          Could not confirm connection within 8 seconds. Please check your mobile data and try again.`,
+          "warn"
+        );
+      }
+
+      submitBtn.disabled = false;
+    });
   </script>
 </body>
-  </html>
+              </html>
