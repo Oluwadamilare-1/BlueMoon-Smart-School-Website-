@@ -19,7 +19,7 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
     }
     .nav-flex {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -46,12 +46,12 @@
       background: rgba(255, 255, 255, 0.18);
       color: #ffffff;
     }
-    .portal-wrap { max-width: 980px; margin: 1.75rem auto 3rem; padding: 0 1rem; }
+    .portal-wrap { max-width: 1120px; margin: 1.75rem auto 3rem; padding: 0 1rem; }
     .card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
-      padding: 1.5rem;
+      padding: 1.4rem;
       margin-bottom: 1.5rem;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
@@ -67,29 +67,41 @@
       font-weight: 700;
     }
     .tab-btn.active { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; }
     input, select {
       width: 100%;
-      padding: 0.78rem 0.9rem;
+      padding: 0.72rem 0.85rem;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       background: #f8fafc;
       color: #0f172a;
     }
-    label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.92rem; }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #1e3a8a;
+      background: #ffffff;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
     .btn {
       background: #1e3a8a;
       color: #ffffff;
       border: none;
-      padding: 0.78rem 1.25rem;
+      padding: 0.72rem 1.15rem;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
+      font-size: 0.9rem;
     }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-green { background: #0f766e; }
     .btn-amber { background: #b45309; }
     .btn-red { background: #b91c1c; }
+    .btn-outline {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1.5px solid #bfdbfe;
+    }
     .alert {
       padding: 0.9rem 1rem;
       border-radius: 10px;
@@ -99,11 +111,64 @@
     }
     .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .alert-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
-    th, td { border: 1px solid #cbd5e1; padding: 0.65rem; text-align: left; }
-    th { background: #1e3a8a; color: #ffffff; }
-    .badge-pub { background: #dcfce7; color: #166534; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
-    .badge-draft { background: #fef3c7; color: #92400e; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+
+    /* REPORT SHEET ENTRY TABLE */
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      min-width: 720px;
+    }
+    .sheet-table th, .sheet-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .sheet-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .sheet-table td:first-child { text-align: left; min-width: 185px; }
+    .sheet-table input {
+      padding: 0.5rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .sheet-table input[type="number"] {
+      width: 78px;
+      text-align: center;
+    }
+    .calc-cell {
+      font-weight: 700;
+      background: #f8fafc;
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+    .sheet-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* DIRECTORY TABLE */
+    table.dir-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; min-width: 660px; }
+    .dir-table th, .dir-table td { border: 1px solid #cbd5e1; padding: 0.65rem; text-align: left; }
+    .dir-table th { background: #1e3a8a; color: #ffffff; }
+    .badge-pub { background: #dcfce7; color: #166534; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    .badge-draft { background: #fef3c7; color: #92400e; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    .action-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   </style>
 </head>
 <body>
@@ -123,9 +188,10 @@
   <main class="portal-wrap">
     <div id="globalAlert" class="alert"></div>
 
+    <!-- SIGN IN / REGISTER -->
     <section id="authSection" class="card">
       <h1>School Cloud Portal Access</h1>
-      <p>Sign in or create your cloud Staff/Admin account. All records sync automatically across devices.</p>
+      <p>Sign in or create your cloud Staff/Admin account. Teachers enter student report sheets; Admins collate, verify, and publish results.</p>
 
       <div class="tabs">
         <button type="button" class="tab-btn active" id="showLoginTab">Sign In</button>
@@ -150,7 +216,7 @@
             <input type="password" id="loginPass" required placeholder="Enter password" />
           </div>
         </div>
-        <button type="submit" class="btn" style="margin-top:1rem;">Sign In to Cloud Portal</button>
+        <button type="submit" class="btn" id="loginBtn" style="margin-top:1rem;">Sign In to Cloud Portal</button>
       </form>
 
       <form id="registerForm" style="display:none;">
@@ -179,10 +245,11 @@
             <input type="password" id="regPass" required placeholder="Create password" />
           </div>
         </div>
-        <button type="submit" class="btn btn-green" style="margin-top:1rem;">Create Cloud Account</button>
+        <button type="submit" class="btn btn-green" id="regBtn" style="margin-top:1rem;">Create Cloud Account</button>
       </form>
     </section>
 
+    <!-- DASHBOARD -->
     <section id="dashboardSection" style="display:none;">
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
         <div>
@@ -192,9 +259,17 @@
         <button type="button" id="logoutBtn" class="btn btn-red">Sign Out</button>
       </div>
 
-      <div class="card">
-        <h3>Add / Update Student Subject Score (100-Mark Scale)</h3>
-        <form id="scoreEntryForm">
+      <!-- MULTI-SUBJECT STUDENT REPORT SHEET -->
+      <div class="card" id="sheetEditorCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h3 style="margin:0;">Student Report Card Sheet (100-Mark Scale)</h3>
+          <button type="button" id="newSheetBtn" class="btn btn-outline">+ Clear / New Student Sheet</button>
+        </div>
+        <p style="color:#475569; font-size:0.92rem; margin:0.4rem 0 1rem;">
+          Enter the student's details once, then fill in each subject row below. Totals, percentages, and grades calculate automatically.
+        </p>
+
+        <form id="reportSheetForm">
           <div class="grid-2">
             <div>
               <label>Student Unique Code</label>
@@ -220,40 +295,60 @@
               <label>Term / Session</label>
               <input type="text" id="stTerm" value="First Term 2026" required />
             </div>
-            <div>
-              <label>Subject</label>
-              <input type="text" id="subName" required placeholder="e.g. Mathematics" />
-            </div>
-            <div>
-              <label>Midterm Test (Max 30)</label>
-              <input type="number" id="subMid" min="0" max="30" required />
-            </div>
-            <div>
-              <label>Note &amp; Activities (Max 10)</label>
-              <input type="number" id="subNote" min="0" max="10" required />
-            </div>
-            <div>
-              <label>Exam Score (Max 60)</label>
-              <input type="number" id="subExam" min="0" max="60" required />
-            </div>
           </div>
-          <button type="submit" class="btn btn-green" style="margin-top:1rem;">Save Subject Score to Cloud</button>
+
+          <div style="overflow-x:auto;">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>Subject Name</th>
+                  <th>CA / Midterm (30)</th>
+                  <th>Notes &amp; Act. (10)</th>
+                  <th>Exam (60)</th>
+                  <th>Total (100)</th>
+                  <th>Percentage</th>
+                  <th>Grade</th>
+                  <th>Row</th>
+                </tr>
+              </thead>
+              <tbody id="subjectRowsBody"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+            <button type="button" id="addRowBtn" class="btn btn-outline">+ Add Subject Row</button>
+          </div>
+
+          <div class="sheet-summary" id="liveSummaryBar">
+            <span>Subjects Filled: 0</span>
+            <span>Overall Total: 0</span>
+            <span>Overall Average: 0.00%</span>
+          </div>
+
+          <div style="margin-top:1.1rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <button type="submit" class="btn btn-green" id="saveSheetBtn">Save Full Report Sheet to Cloud</button>
+          </div>
         </form>
       </div>
 
+      <!-- CLOUD DIRECTORY FOR COLLATION & PUBLISHING -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <h3 style="margin:0;">Cloud Student Results Directory</h3>
+          <div>
+            <h3 style="margin:0;">Submitted Student Report Sheets (Cloud Collation)</h3>
+            <small style="color:#475569;">Admins can click <strong>Collate / Edit</strong> to review a teacher's sheet and <strong>Publish</strong> to make it live for parents.</small>
+          </div>
           <button type="button" id="refreshListBtn" class="btn">Refresh List</button>
         </div>
         <div style="overflow-x:auto;">
-          <table>
+          <table class="dir-table">
             <thead>
               <tr>
                 <th>Student Code</th>
-                <th>Name</th>
+                <th>Student Name</th>
                 <th>Class</th>
                 <th>Subjects</th>
+                <th>Entered By</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -295,16 +390,47 @@
       staff: "BMSS-STAFF-2026"
     };
 
+    const DEFAULT_SUBJECTS = [
+      "Mathematics",
+      "English Language",
+      "Basic Science",
+      "Social Studies",
+      "Computer Studies",
+      "Civic Education"
+    ];
+
     let activeUser = null;
+    let cachedRecords = {};
 
     const alertBox = document.getElementById("globalAlert");
     function notify(msg, isError = false) {
       alertBox.textContent = msg;
       alertBox.className = `alert ${isError ? "alert-err" : "alert-ok"}`;
       alertBox.style.display = "block";
-      setTimeout(() => { alertBox.style.display = "none"; }, 5000);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => { alertBox.style.display = "none"; }, 6000);
     }
 
+    function withTimeout(promise, ms = 8000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Request timed out")), ms))
+      ]);
+    }
+
+    function getGrade(total) {
+      if (total >= 75) return "A1";
+      if (total >= 70) return "B2";
+      if (total >= 65) return "B3";
+      if (total >= 60) return "C4";
+      if (total >= 55) return "C5";
+      if (total >= 50) return "C6";
+      if (total >= 45) return "D7";
+      if (total >= 40) return "E8";
+      return "F9";
+    }
+
+    // AUTH TABS
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
     document.getElementById("showLoginTab").onclick = () => {
@@ -333,22 +459,27 @@
         return;
       }
 
+      const regBtn = document.getElementById("regBtn");
+      regBtn.disabled = true;
+
       try {
         const userId = `${role}_${username.replace(/[^a-z0-9@._-]/g, "_")}`;
         const userRef = doc(db, "bmss_users", userId);
-        const existing = await getDoc(userRef);
+        const existing = await withTimeout(getDoc(userRef), 8000);
         if (existing.exists()) {
           notify("An account with that username/email already exists for this role.", true);
           return;
         }
 
         const userObj = { role, name, username, password, createdAt: new Date().toISOString() };
-        await setDoc(userRef, userObj);
+        await withTimeout(setDoc(userRef, userObj), 8000);
         notify("Cloud account created! Signing you in...");
         enterDashboard(userObj);
       } catch (err) {
         console.error(err);
-        notify("Error saving account to Firebase. Ensure Firestore Database is created in test mode.", true);
+        notify("Unable to connect to Firebase. Please check your internet connection.", true);
+      } finally {
+        regBtn.disabled = false;
       }
     });
 
@@ -357,18 +488,22 @@
       const role = document.getElementById("loginRole").value;
       const username = document.getElementById("loginUser").value.trim().toLowerCase();
       const password = document.getElementById("loginPass").value;
+      const loginBtn = document.getElementById("loginBtn");
+      loginBtn.disabled = true;
 
       try {
         const userId = `${role}_${username.replace(/[^a-z0-9@._-]/g, "_")}`;
-        const snap = await getDoc(doc(db, "bmss_users", userId));
+        const snap = await withTimeout(getDoc(doc(db, "bmss_users", userId)), 8000);
         if (!snap.exists() || snap.data().password !== password) {
-          notify("Invalid credentials or role. If you haven't created a cloud account yet, use the Create Account tab.", true);
+          notify("Invalid credentials or role. If you haven't created a cloud account yet, use Create Staff / Admin Account.", true);
           return;
         }
         enterDashboard(snap.data());
       } catch (err) {
         console.error(err);
-        notify("Unable to reach Firebase database. Check internet or Firestore settings.", true);
+        notify("Connection timed out while signing in. Please try again.", true);
+      } finally {
+        loginBtn.disabled = false;
       }
     });
 
@@ -378,6 +513,7 @@
       document.getElementById("dashboardSection").style.display = "block";
       document.getElementById("welcomeTitle").textContent = `Welcome, ${user.name}`;
       document.getElementById("roleBadge").textContent = `Logged in as ${user.role.toUpperCase()} (${user.username})`;
+      resetSheetToDefault();
       loadStudents();
     }
 
@@ -387,81 +523,190 @@
       document.getElementById("authSection").style.display = "block";
     };
 
-    document.getElementById("scoreEntryForm").addEventListener("submit", async (e) => {
+       // MULTI-SUBJECT TABLE BUILDER
+    const rowsBody = document.getElementById("subjectRowsBody");
+    const summaryBar = document.getElementById("liveSummaryBar");
+
+    function createSubjectRow(data = { subject: "", midterm: "", note: "", exam: "" }) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="row-subject" placeholder="Enter subject name..." value="${data.subject || ""}" /></td>
+        <td><input type="number" class="row-mid" min="0" max="30" placeholder="0-30" value="${data.midterm !== "" && data.midterm !== undefined ? data.midterm : ""}" /></td>
+        <td><input type="number" class="row-note" min="0" max="10" placeholder="0-10" value="${data.note !== "" && data.note !== undefined ? data.note : ""}" /></td>
+        <td><input type="number" class="row-exam" min="0" max="60" placeholder="0-60" value="${data.exam !== "" && data.exam !== undefined ? data.exam : ""}" /></td>
+        <td class="calc-cell row-total">0</td>
+        <td class="calc-cell row-pct">0%</td>
+        <td class="calc-cell row-grade">-</td>
+        <td><button type="button" class="btn btn-red remove-row-btn" style="padding:0.4rem 0.65rem;">✕</button></td>
+      `;
+
+      const inputs = tr.querySelectorAll("input");
+      inputs.forEach((inp) => inp.addEventListener("input", recalculateAll));
+
+      tr.querySelector(".remove-row-btn").onclick = () => {
+        if (rowsBody.children.length > 1) {
+          tr.remove();
+          recalculateAll();
+        } else {
+          notify("At least one subject row must remain in the table.", true);
+        }
+      };
+
+      rowsBody.appendChild(tr);
+      recalculateAll();
+    }
+
+    function recalculateAll() {
+      let filledCount = 0;
+      let grandTotal = 0;
+
+      Array.from(rowsBody.children).forEach((tr) => {
+        const sub = tr.querySelector(".row-subject").value.trim();
+        const midRaw = tr.querySelector(".row-mid").value;
+        const noteRaw = tr.querySelector(".row-note").value;
+        const examRaw = tr.querySelector(".row-exam").value;
+
+        const hasScores = midRaw !== "" || noteRaw !== "" || examRaw !== "";
+        const mid = Number(midRaw) || 0;
+        const note = Number(noteRaw) || 0;
+        const exam = Number(examRaw) || 0;
+        const total = mid + note + exam;
+
+        tr.querySelector(".row-total").textContent = total;
+        tr.querySelector(".row-pct").textContent = `${total}%`;
+        tr.querySelector(".row-grade").textContent = (sub && hasScores) ? getGrade(total) : "-";
+
+        if (sub && hasScores) {
+          filledCount += 1;
+          grandTotal += total;
+        }
+      });
+
+      const avg = filledCount ? (grandTotal / filledCount).toFixed(2) : "0.00";
+      summaryBar.innerHTML = `
+        <span>Subjects Filled: ${filledCount}</span>
+        <span>Overall Total: ${grandTotal} / ${filledCount * 100}</span>
+        <span>Overall Average: ${avg}%</span>
+      `;
+    }
+
+    function resetSheetToDefault() {
+      document.getElementById("stCode").value = "";
+      document.getElementById("stName").value = "";
+      document.getElementById("stClass").value = "";
+      rowsBody.innerHTML = "";
+      DEFAULT_SUBJECTS.forEach((subj) => createSubjectRow({ subject: subj, midterm: "", note: "", exam: "" }));
+    }
+
+    document.getElementById("addRowBtn").onclick = () => {
+      createSubjectRow({ subject: "", midterm: "", note: "", exam: "" });
+    };
+
+    document.getElementById("newSheetBtn").onclick = () => {
+      resetSheetToDefault();
+      notify("Cleared form for a new student report sheet.");
+    };
+
+    // SAVE ENTIRE REPORT SHEET TO CLOUD
+    document.getElementById("reportSheetForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = document.getElementById("stCode").value.trim().toUpperCase();
       const name = document.getElementById("stName").value.trim();
       const division = document.getElementById("stDivision").value;
       const studentClass = document.getElementById("stClass").value.trim();
       const term = document.getElementById("stTerm").value.trim();
-      const subject = document.getElementById("subName").value.trim();
-      const midterm = Number(document.getElementById("subMid").value);
-      const note = Number(document.getElementById("subNote").value);
-      const exam = Number(document.getElementById("subExam").value);
 
-      if (midterm < 0 || midterm > 30 || note < 0 || note > 10 || exam < 0 || exam > 60) {
-        notify("Check score limits: Midterm max 30, Note/Activities max 10, Exam max 60.", true);
+      const scores = [];
+      let validationError = "";
+
+      Array.from(rowsBody.children).forEach((tr) => {
+        const subject = tr.querySelector(".row-subject").value.trim();
+        const midRaw = tr.querySelector(".row-mid").value;
+        const noteRaw = tr.querySelector(".row-note").value;
+        const examRaw = tr.querySelector(".row-exam").value;
+
+        const hasScores = midRaw !== "" || noteRaw !== "" || examRaw !== "";
+        if (!subject && !hasScores) return; // skip empty row
+
+        if (!subject && hasScores) {
+          validationError = "Please enter the subject name for every row that has scores.";
+          return;
+        }
+
+        const midterm = Number(midRaw) || 0;
+        const note = Number(noteRaw) || 0;
+        const exam = Number(examRaw) || 0;
+
+        if (midterm < 0 || midterm > 30 || note < 0 || note > 10 || exam < 0 || exam > 60) {
+          validationError = `Check score limits for ${subject}: CA/Midterm max 30, Notes/Act. max 10, Exam max 60.`;
+          return;
+        }
+
+        scores.push({ subject, midterm, note, exam });
+      });
+
+      if (validationError) {
+        notify(validationError, true);
         return;
       }
 
+      if (scores.length === 0) {
+        notify("Please enter scores for at least one subject before saving.", true);
+        return;
+      }
+
+      const saveBtn = document.getElementById("saveSheetBtn");
+      saveBtn.disabled = true;
+
       try {
         const stRef = doc(db, "bmss_students", code);
-        const snap = await getDoc(stRef);
+        const existingSnap = await withTimeout(getDoc(stRef), 8000);
+        const keepPublished = existingSnap.exists() ? (existingSnap.data().published === true) : false;
 
-        let scores = [];
-        let published = false;
-
-        if (snap.exists()) {
-          const data = snap.data();
-          scores = Array.isArray(data.scores) ? data.scores : [];
-          published = data.published === true;
-          const idx = scores.findIndex((s) => s.subject.toLowerCase() === subject.toLowerCase());
-          if (idx >= 0) {
-            scores[idx] = { subject, midterm, note, exam };
-          } else {
-            scores.push({ subject, midterm, note, exam });
-          }
-        } else {
-          scores = [{ subject, midterm, note, exam }];
-        }
-
-        await setDoc(stRef, {
+        await withTimeout(setDoc(stRef, {
           code,
           name,
           division,
           studentClass,
           term,
           scores,
-          published,
+          published: keepPublished,
+          updatedBy: activeUser ? `${activeUser.name} (${activeUser.role})` : "Staff",
           updatedAt: new Date().toISOString()
-        });
+        }), 8000);
 
-        notify(`Saved ${subject} score for ${name} (${code}) to the cloud!`);
-        document.getElementById("subName").value = "";
-        document.getElementById("subMid").value = "";
-        document.getElementById("subNote").value = "";
-        document.getElementById("subExam").value = "";
+        notify(
+          activeUser && activeUser.role === "admin"
+            ? `Collated report sheet saved for ${name} (${code}) with ${scores.length} subject(s)!`
+            : `Report sheet submitted for ${name} (${code})! Ready for Admin collation & publishing.`
+        );
         loadStudents();
       } catch (err) {
         console.error(err);
-        notify("Failed to save score to cloud database.", true);
+        notify("Failed to save report sheet to cloud. Check internet connection.", true);
+      } finally {
+        saveBtn.disabled = false;
       }
     });
 
+    // LOAD SUBMITTED SHEETS DIRECTORY
     async function loadStudents() {
       const tbody = document.getElementById("studentsTableBody");
-      tbody.innerHTML = "<tr><td colspan='6'>Loading cloud records...</td></tr>";
+      tbody.innerHTML = "<tr><td colspan='7'>Loading cloud report sheets...</td></tr>";
 
       try {
-        const querySnap = await getDocs(collection(db, "bmss_students"));
+        const querySnap = await withTimeout(getDocs(collection(db, "bmss_students")), 8000);
+        cachedRecords = {};
+
         if (querySnap.empty) {
-          tbody.innerHTML = "<tr><td colspan='6'>No student records in cloud yet. Add a student score above.</td></tr>";
+          tbody.innerHTML = "<tr><td colspan='7'>No student report sheets saved yet. Fill the table above to add one.</td></tr>";
           return;
         }
 
         tbody.innerHTML = "";
         querySnap.forEach((docSnap) => {
           const st = docSnap.data();
+          cachedRecords[st.code] = st;
           const isPub = st.published === true;
           const isAdmin = activeUser && activeUser.role === "admin";
 
@@ -471,14 +716,20 @@
             <td>${st.name}</td>
             <td>${st.division} - ${st.studentClass}</td>
             <td>${(st.scores || []).length} subject(s)</td>
-            <td><span class="${isPub ? "badge-pub" : "badge-draft"}">${isPub ? "Published" : "Draft"}</span></td>
+            <td><small>${st.updatedBy || "Staff"}</small></td>
+            <td><span class="${isPub ? "badge-pub" : "badge-draft"}">${isPub ? "Published" : "Submitted / Draft"}</span></td>
             <td>
-              ${isAdmin ? `
-                <button type="button" class="btn ${isPub ? "btn-amber" : "btn-green"}" data-action="toggle" data-code="${st.code}" data-pub="${isPub}">
-                  ${isPub ? "Unpublish" : "Publish"}
+              <div class="action-group">
+                <button type="button" class="btn btn-outline" data-action="edit" data-code="${st.code}">
+                  ${isAdmin ? "Collate / Edit" : "Edit Sheet"}
                 </button>
-                <button type="button" class="btn btn-red" data-action="delete" data-code="${st.code}">Delete</button>
-              ` : "<small>Admin approval required to publish</small>"}
+                ${isAdmin ? `
+                  <button type="button" class="btn ${isPub ? "btn-amber" : "btn-green"}" data-action="toggle" data-code="${st.code}" data-pub="${isPub}">
+                    ${isPub ? "Unpublish" : "Publish"}
+                  </button>
+                  <button type="button" class="btn btn-red" data-action="delete" data-code="${st.code}">Delete</button>
+                ` : ""}
+              </div>
             </td>
           `;
           tbody.appendChild(tr);
@@ -488,14 +739,33 @@
           btn.onclick = async () => {
             const action = btn.getAttribute("data-action");
             const code = btn.getAttribute("data-code");
-            if (action === "toggle") {
+
+            if (action === "edit") {
+              const st = cachedRecords[code];
+              if (!st) return;
+              document.getElementById("stCode").value = st.code;
+              document.getElementById("stName").value = st.name || "";
+              document.getElementById("stDivision").value = st.division || "Secondary";
+              document.getElementById("stClass").value = st.studentClass || "";
+              document.getElementById("stTerm").value = st.term || "First Term 2026";
+
+              rowsBody.innerHTML = "";
+              const existingScores = Array.isArray(st.scores) && st.scores.length ? st.scores : [];
+              existingScores.forEach((item) => createSubjectRow(item));
+              if (existingScores.length === 0) {
+                DEFAULT_SUBJECTS.forEach((subj) => createSubjectRow({ subject: subj, midterm: "", note: "", exam: "" }));
+              }
+
+    document.getElementById("sheetEditorCard").scrollIntoView({ behavior: "smooth" });
+              notify(`Loaded ${st.name} (${st.code}) into the report sheet editor above.`);
+            } else if (action === "toggle") {
               const currentlyPub = btn.getAttribute("data-pub") === "true";
-              await updateDoc(doc(db, "bmss_students", code), { published: !currentlyPub });
-              notify(`${code} is now ${!currentlyPub ? "PUBLISHED (live for parents)" : "UNPUBLISHED (hidden)"}.`);
+              await withTimeout(updateDoc(doc(db, "bmss_students", code), { published: !currentlyPub }), 8000);
+              notify(`${code} is now ${!currentlyPub ? "PUBLISHED (live for parents on results.html)" : "UNPUBLISHED (hidden)"}.`);
               loadStudents();
             } else if (action === "delete") {
               if (confirm(`Delete all cloud records for ${code}?`)) {
-                await deleteDoc(doc(db, "bmss_students", code));
+                await withTimeout(deleteDoc(doc(db, "bmss_students", code)), 8000);
                 notify(`Deleted ${code} from cloud.`);
                 loadStudents();
               }
@@ -504,7 +774,7 @@
         });
       } catch (err) {
         console.error(err);
-        tbody.innerHTML = "<tr><td colspan='6'>Error loading records. Check Firestore permissions.</td></tr>";
+        tbody.innerHTML = "<tr><td colspan='7'>Error loading records. Check internet connection.</td></tr>";
       }
     }
 
