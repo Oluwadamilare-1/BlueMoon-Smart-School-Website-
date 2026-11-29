@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -274,7 +274,7 @@
             <label>School Registration Passkey</label>
             <input type="password" id="regKey" required placeholder="Enter school passkey" />
             <div class="hint-box" id="passkeyHintBox">
-              <strong>Passkey Hint:</strong> Format is <code>BMSS-ADMIN-XXXX</code> or <code>BMSS-STAFF-XXXX</code> (where <code>XXXX</code> is the active 4-digit school code).
+              <strong>Passkey Hint:</strong> Starts with <code>BMSS-</code>, followed by <code>ADMIN</code> or <code>STAFF</code>, a dash, and the 4-digit school access key (format: <code>BMSS-[ROLE]-XXXX</code>).
             </div>
           </div>
           <div>
@@ -484,7 +484,6 @@
           <button type="button" id="refreshUsersBtn" class="btn btn-outline">Refresh Accounts</button>
         </div>
 
-        <!-- Inline Edit Account Drawer -->
         <div id="editUserDrawer" class="edit-drawer">
           <h4 style="margin:0 0 0.75rem; color:#1e3a8a;" id="editUserHeading">Edit Account</h4>
           <form id="editUserForm">
@@ -585,7 +584,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Live passkey state (defaults to 2026 until customized in Firestore bmss_settings/passkeys)
     let passkeyDigits = {
       admin: "2026",
       staff: "2026"
@@ -646,7 +644,6 @@
       return "F9";
     }
 
-    // Load customized 4-digit passkey endings from Firestore
     async function loadPasskeyConfig() {
       try {
         const snap = await withTimeout(getDoc(doc(db, "bmss_settings", "passkeys")), 6000);
@@ -665,7 +662,6 @@
       if (staffInput) staffInput.value = passkeyDigits.staff;
     }
 
-    // AUTH TABS & DYNAMIC PASSKEY HINT
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
     const regRoleSelect = document.getElementById("regRole");
@@ -674,9 +670,8 @@
     function updatePasskeyHint() {
       const isAdminRole = regRoleSelect.value === "admin";
       const roleTag = isAdminRole ? "ADMIN" : "STAFF";
-      const activeDigits = isAdminRole ? passkeyDigits.admin : passkeyDigits.staff;
       passkeyHintBox.innerHTML = `
-        <strong>Passkey Hint for ${roleTag}:</strong> Starts with <code>BMSS-</code>, followed by <code>${roleTag}</code>, a dash, and the active 4-digit code <code>${activeDigits}</code> (pattern: <code>BMSS-${roleTag}-${activeDigits}</code>).
+        <strong>Passkey Hint:</strong> Starts with <code>BMSS-</code>, followed by <code>${roleTag}</code>, a dash, and the 4-digit school access key (format: <code>BMSS-${roleTag}-XXXX</code>).
       `;
     }
     regRoleSelect.addEventListener("change", updatePasskeyHint);
@@ -705,7 +700,7 @@
       const password = document.getElementById("regPass").value;
 
       if (key !== getActivePasskey(role)) {
-        notify(`Invalid passkey. Hint: follow the ${getActivePasskey(role)} format.`, true);
+        notify(`Invalid passkey. Hint: follow the BMSS-${role.toUpperCase()}-XXXX format.`, true);
         return;
       }
 
@@ -721,7 +716,7 @@
           return;
         }
 
-    const userObj = { id: userId, role, name, username, password, createdAt: new Date().toISOString() };
+        const userObj = { id: userId, role, name, username, password, createdAt: new Date().toISOString() };
         await withTimeout(setDoc(userRef, userObj), 8000);
         notify("Cloud account created! Signing you in...");
         enterDashboard(userObj);
@@ -797,7 +792,6 @@
       document.getElementById("authSection").style.display = "block";
     };
 
-    // STAFF SELF-SERVICE PROFILE UPDATE (NAME & PASSWORD)
     document.getElementById("staffProfileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeUser || activeUser.role !== "staff") return;
@@ -844,7 +838,6 @@
       }
     });
 
-    // ADMIN 4-DIGIT PASSKEY SETTINGS
     document.getElementById("passkeySettingsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeUser || activeUser.role !== "admin") return;
@@ -879,7 +872,7 @@
         updatePasskeyHint();
         document.getElementById("confirmCurrentAdminKey").value = "";
 
-        notify(`Passkeys updated! Active passkeys are now BMSS-ADMIN-${newAdminDigits} and BMSS-STAFF-${newStaffDigits}.`);
+        notify("4-digit passkey access codes updated successfully!");
       } catch (err) {
         console.error(err);
         notify("Failed to save passkey settings. Check internet connection.", true);
@@ -888,7 +881,6 @@
       }
     });
 
-    // ADMIN NOTICE BOARD MANAGER
     document.getElementById("noticeForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeUser || activeUser.role !== "admin") return;
@@ -961,7 +953,6 @@
       }
     }
 
-      // ADMIN ACCOUNT MANAGEMENT (EDIT USERNAME/PASSWORD + PASSKEY-PROTECTED DELETE)
     const editUserDrawer = document.getElementById("editUserDrawer");
     document.getElementById("cancelEditUserBtn").onclick = () => {
       editUserDrawer.style.display = "none";
@@ -1024,7 +1015,6 @@
           }), 8000);
         }
 
-        // If Admin edited their own active account, keep active session in sync
         if (activeUser.id === oldDocId) {
           activeUser = { ...activeUser, ...updatedRecord };
           refreshHeaderBanner();
@@ -1128,7 +1118,6 @@
 
     document.getElementById("refreshUsersBtn").onclick = loadUsers;
 
-    // MULTI-SUBJECT TABLE BUILDER
     const rowsBody = document.getElementById("subjectRowsBody");
     const summaryBar = document.getElementById("liveSummaryBar");
 
