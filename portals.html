@@ -94,6 +94,30 @@
       font-size: 0.82rem;
       line-height: 1.4;
     }
+    .prefix-input-group {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    .prefix-input-group span {
+      padding: 0.72rem 0.75rem;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      border-right: 1.5px solid #cbd5e1;
+    }
+    .prefix-input-group input {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
     .btn {
       background: #1e3a8a;
       color: #ffffff;
@@ -122,6 +146,15 @@
     }
     .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .alert-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .edit-drawer {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #93c5fd;
+      display: none;
+    }
 
     .sheet-table {
       width: 100%;
@@ -241,7 +274,7 @@
             <label>School Registration Passkey</label>
             <input type="password" id="regKey" required placeholder="Enter school passkey" />
             <div class="hint-box" id="passkeyHintBox">
-              <strong>Passkey Hint:</strong> Starts with <code>BMSS-</code>, followed by the role in uppercase (<code>ADMIN</code> or <code>STAFF</code>), a dash, and the current session year <code>2026</code> (e.g. <code>BMSS-[ROLE]-2026</code>).
+              <strong>Passkey Hint:</strong> Format is <code>BMSS-ADMIN-XXXX</code> or <code>BMSS-STAFF-XXXX</code> (where <code>XXXX</code> is the active 4-digit school code).
             </div>
           </div>
           <div>
@@ -269,6 +302,31 @@
           <small id="roleBadge" style="color:#475569;"></small>
         </div>
         <button type="button" id="logoutBtn" class="btn btn-red">Sign Out</button>
+      </div>
+
+      <!-- STAFF ONLY: SELF-SERVICE PROFILE SETTINGS (NAME & PASSWORD) -->
+      <div class="card" id="staffProfileCard" style="display:none;">
+        <h3>👤 My Staff Profile Settings</h3>
+        <p style="color:#475569; font-size:0.92rem; margin-top:0;">
+          Update your display name or change your portal password below.
+        </p>
+        <form id="staffProfileForm">
+          <div class="grid-2">
+            <div>
+              <label for="staffEditName">Full Name *</label>
+              <input type="text" id="staffEditName" required />
+            </div>
+            <div>
+              <label for="staffCurrentPass">Current Password (Required to save) *</label>
+              <input type="password" id="staffCurrentPass" required placeholder="Enter your current password" />
+            </div>
+            <div>
+              <label for="staffNewPass">New Password (Leave blank to keep current)</label>
+              <input type="password" id="staffNewPass" placeholder="Enter new password" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-green" id="saveStaffProfileBtn" style="margin-top:0.9rem;">Update My Profile</button>
+        </form>
       </div>
 
       <!-- ADMIN ONLY: HOME PAGE NOTICE BOARD MANAGER -->
@@ -416,15 +474,43 @@
         </div>
       </div>
 
-      <!-- ADMIN ONLY: REGISTERED STAFF & USER ACCOUNTS (PASSKEY PROTECTED DELETE) -->
+      <!-- ADMIN ONLY: REGISTERED STAFF & ADMIN ACCOUNTS (EDIT USERNAME/PASSWORD + PASSKEY DELETE) -->
       <div class="card" id="adminUsersCard" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <div>
             <h3 style="margin:0;">🔐 Registered Portal Accounts (Staff &amp; Admin)</h3>
-            <small style="color:#475569;">Deleting any account requires entering the valid <strong>Admin Passkey</strong> first.</small>
+            <small style="color:#475569;">Edit account usernames/passwords or delete accounts. Requires the active <strong>Admin Passkey</strong>.</small>
           </div>
           <button type="button" id="refreshUsersBtn" class="btn btn-outline">Refresh Accounts</button>
         </div>
+
+        <!-- Inline Edit Account Drawer -->
+        <div id="editUserDrawer" class="edit-drawer">
+          <h4 style="margin:0 0 0.75rem; color:#1e3a8a;" id="editUserHeading">Edit Account</h4>
+          <form id="editUserForm">
+            <input type="hidden" id="editOldDocId" />
+            <input type="hidden" id="editAccountRole" />
+            <div class="grid-2">
+              <div>
+                <label for="editNewUsername">Username / Email *</label>
+                <input type="text" id="editNewUsername" required />
+              </div>
+              <div>
+                <label for="editNewPassword">New Password (Leave blank to keep existing)</label>
+                <input type="password" id="editNewPassword" placeholder="Enter new password" />
+              </div>
+              <div>
+                <label for="editVerifyAdminKey">Confirm Admin Passkey *</label>
+                <input type="password" id="editVerifyAdminKey" required placeholder="Enter current Admin passkey" />
+              </div>
+            </div>
+            <div style="margin-top:0.85rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-green" id="saveEditedUserBtn">Save Account Changes</button>
+              <button type="button" class="btn btn-outline" id="cancelEditUserBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
         <div style="overflow-x:auto;">
           <table class="dir-table">
             <thead>
@@ -432,12 +518,44 @@
                 <th>Full Name</th>
                 <th>Username / Email</th>
                 <th>Role</th>
-                <th>Action</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="usersTableBody"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- ADMIN ONLY: 4-DIGIT REGISTRATION PASSKEY SETTINGS -->
+      <div class="card" id="adminPasskeyCard" style="display:none;">
+        <h3>🔑 Account Creation Passkey Settings (4-Digit Ending Code)</h3>
+        <p style="color:#475569; font-size:0.92rem; margin-top:0;">
+          Change the <strong>4-digit figure</strong> at the end of the Staff and Admin registration passkeys. The prefixes <code>BMSS-ADMIN-</code> and <code>BMSS-STAFF-</code> remain fixed.
+        </p>
+
+        <form id="passkeySettingsForm">
+          <div class="grid-2">
+            <div>
+              <label for="adminDigitsInput">Admin Passkey 4-Digit Code *</label>
+              <div class="prefix-input-group">
+                <span>BMSS-ADMIN-</span>
+                <input type="text" id="adminDigitsInput" maxlength="4" pattern="\d{4}" inputmode="numeric" required placeholder="2026" />
+              </div>
+            </div>
+            <div>
+              <label for="staffDigitsInput">Staff Passkey 4-Digit Code *</label>
+              <div class="prefix-input-group">
+                <span>BMSS-STAFF-</span>
+                <input type="text" id="staffDigitsInput" maxlength="4" pattern="\d{4}" inputmode="numeric" required placeholder="2026" />
+              </div>
+            </div>
+            <div>
+              <label for="confirmCurrentAdminKey">Current Admin Passkey (Verification) *</label>
+              <input type="password" id="confirmCurrentAdminKey" required placeholder="Enter current Admin passkey" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-amber" id="savePasskeysBtn" style="margin-top:0.95rem;">Update 4-Digit Passkey Codes</button>
+        </form>
       </div>
     </section>
   </main>
@@ -467,10 +585,17 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const PASSKEYS = {
-      admin: "BMSS-ADMIN-2026",
-      staff: "BMSS-STAFF-2026"
+    // Live passkey state (defaults to 2026 until customized in Firestore bmss_settings/passkeys)
+    let passkeyDigits = {
+      admin: "2026",
+      staff: "2026"
     };
+
+    function getActivePasskey(role) {
+      return role === "admin"
+        ? `BMSS-ADMIN-${passkeyDigits.admin}`
+        : `BMSS-STAFF-${passkeyDigits.staff}`;
+    }
 
     const DEFAULT_SUBJECTS = [
       "Mathematics",
@@ -483,6 +608,7 @@
 
     let activeUser = null;
     let cachedRecords = {};
+    let cachedUsers = {};
 
     const alertBox = document.getElementById("globalAlert");
     function notify(msg, isError = false) {
@@ -520,20 +646,41 @@
       return "F9";
     }
 
-  // AUTH TABS & DYNAMIC PASSKEY HINT
+    // Load customized 4-digit passkey endings from Firestore
+    async function loadPasskeyConfig() {
+      try {
+        const snap = await withTimeout(getDoc(doc(db, "bmss_settings", "passkeys")), 6000);
+        if (snap.exists()) {
+          const data = snap.data();
+          if (/^\d{4}$/.test(data.adminDigits)) passkeyDigits.admin = data.adminDigits;
+          if (/^\d{4}$/.test(data.staffDigits)) passkeyDigits.staff = data.staffDigits;
+        }
+      } catch (err) {
+        console.warn("Using default passkey digits:", err);
+      }
+      updatePasskeyHint();
+      const adminInput = document.getElementById("adminDigitsInput");
+      const staffInput = document.getElementById("staffDigitsInput");
+      if (adminInput) adminInput.value = passkeyDigits.admin;
+      if (staffInput) staffInput.value = passkeyDigits.staff;
+    }
+
+    // AUTH TABS & DYNAMIC PASSKEY HINT
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
     const regRoleSelect = document.getElementById("regRole");
     const passkeyHintBox = document.getElementById("passkeyHintBox");
 
     function updatePasskeyHint() {
-      const roleTag = regRoleSelect.value === "admin" ? "ADMIN" : "STAFF";
+      const isAdminRole = regRoleSelect.value === "admin";
+      const roleTag = isAdminRole ? "ADMIN" : "STAFF";
+      const activeDigits = isAdminRole ? passkeyDigits.admin : passkeyDigits.staff;
       passkeyHintBox.innerHTML = `
-        <strong>Passkey Hint for ${roleTag}:</strong> Starts with <code>BMSS-</code>, followed by <code>${roleTag}</code>, a dash, and session year <code>2026</code> (pattern: <code>BMSS-${roleTag}-2026</code>).
+        <strong>Passkey Hint for ${roleTag}:</strong> Starts with <code>BMSS-</code>, followed by <code>${roleTag}</code>, a dash, and the active 4-digit code <code>${activeDigits}</code> (pattern: <code>BMSS-${roleTag}-${activeDigits}</code>).
       `;
     }
     regRoleSelect.addEventListener("change", updatePasskeyHint);
-    updatePasskeyHint();
+    loadPasskeyConfig();
 
     document.getElementById("showLoginTab").onclick = () => {
       loginForm.style.display = "block";
@@ -550,14 +697,15 @@
 
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      await loadPasskeyConfig();
       const role = regRoleSelect.value;
       const key = document.getElementById("regKey").value.trim();
       const name = document.getElementById("regName").value.trim();
       const username = document.getElementById("regUser").value.trim().toLowerCase();
       const password = document.getElementById("regPass").value;
 
-      if (key !== PASSKEYS[role]) {
-        notify(`Invalid passkey. Hint: follow the BMSS-${role.toUpperCase()}-2026 format.`, true);
+      if (key !== getActivePasskey(role)) {
+        notify(`Invalid passkey. Hint: follow the ${getActivePasskey(role)} format.`, true);
         return;
       }
 
@@ -573,7 +721,7 @@
           return;
         }
 
-        const userObj = { id: userId, role, name, username, password, createdAt: new Date().toISOString() };
+    const userObj = { id: userId, role, name, username, password, createdAt: new Date().toISOString() };
         await withTimeout(setDoc(userRef, userObj), 8000);
         notify("Cloud account created! Signing you in...");
         enterDashboard(userObj);
@@ -609,19 +757,34 @@
       }
     });
 
+    function refreshHeaderBanner() {
+      if (!activeUser) return;
+      document.getElementById("welcomeTitle").textContent = `Welcome, ${activeUser.name}`;
+      document.getElementById("roleBadge").textContent = `Logged in as ${activeUser.role.toUpperCase()} (${activeUser.username})`;
+    }
+
     function enterDashboard(user) {
       activeUser = user;
       const isAdmin = user.role === "admin";
       document.getElementById("authSection").style.display = "none";
       document.getElementById("dashboardSection").style.display = "block";
-      document.getElementById("welcomeTitle").textContent = `Welcome, ${user.name}`;
-      document.getElementById("roleBadge").textContent = `Logged in as ${user.role.toUpperCase()} (${user.username})`;
+      refreshHeaderBanner();
+
+      document.getElementById("staffProfileCard").style.display = !isAdmin ? "block" : "none";
       document.getElementById("adminNoticeCard").style.display = isAdmin ? "block" : "none";
       document.getElementById("adminUsersCard").style.display = isAdmin ? "block" : "none";
+      document.getElementById("adminPasskeyCard").style.display = isAdmin ? "block" : "none";
+
+      if (!isAdmin) {
+        document.getElementById("staffEditName").value = user.name || "";
+        document.getElementById("staffCurrentPass").value = "";
+        document.getElementById("staffNewPass").value = "";
+      }
 
       resetSheetToDefault();
       loadStudents();
       if (isAdmin) {
+        loadPasskeyConfig();
         loadNotices();
         loadUsers();
       }
@@ -629,9 +792,101 @@
 
     document.getElementById("logoutBtn").onclick = () => {
       activeUser = null;
+      document.getElementById("editUserDrawer").style.display = "none";
       document.getElementById("dashboardSection").style.display = "none";
       document.getElementById("authSection").style.display = "block";
     };
+
+    // STAFF SELF-SERVICE PROFILE UPDATE (NAME & PASSWORD)
+    document.getElementById("staffProfileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeUser || activeUser.role !== "staff") return;
+
+      const newName = document.getElementById("staffEditName").value.trim();
+      const currentPass = document.getElementById("staffCurrentPass").value;
+      const newPass = document.getElementById("staffNewPass").value;
+
+      if (!newName) {
+        notify("Please enter your full name.", true);
+        return;
+      }
+
+      const saveBtn = document.getElementById("saveStaffProfileBtn");
+      saveBtn.disabled = true;
+
+      try {
+        const userRef = doc(db, "bmss_users", activeUser.id);
+        const snap = await withTimeout(getDoc(userRef), 8000);
+        if (!snap.exists() || snap.data().password !== currentPass) {
+          notify("Current password is incorrect. Profile changes were not saved.", true);
+          return;
+        }
+
+        const updatedFields = {
+          name: newName,
+          password: newPass ? newPass : snap.data().password,
+          updatedAt: new Date().toISOString()
+        };
+
+        await withTimeout(updateDoc(userRef, updatedFields), 8000);
+        activeUser.name = newName;
+        activeUser.password = updatedFields.password;
+        refreshHeaderBanner();
+
+        document.getElementById("staffCurrentPass").value = "";
+        document.getElementById("staffNewPass").value = "";
+        notify(newPass ? "Your name and password have been updated!" : "Your display name has been updated!");
+      } catch (err) {
+        console.error(err);
+        notify("Failed to update profile. Check your internet connection.", true);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    // ADMIN 4-DIGIT PASSKEY SETTINGS
+    document.getElementById("passkeySettingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeUser || activeUser.role !== "admin") return;
+
+      const newAdminDigits = document.getElementById("adminDigitsInput").value.trim();
+      const newStaffDigits = document.getElementById("staffDigitsInput").value.trim();
+      const currentKey = document.getElementById("confirmCurrentAdminKey").value.trim();
+
+      if (!/^\d{4}$/.test(newAdminDigits) || !/^\d{4}$/.test(newStaffDigits)) {
+        notify("Both passkey endings must be strictly 4 digits (e.g. 2026 or 4819).", true);
+        return;
+      }
+
+      if (currentKey !== getActivePasskey("admin")) {
+        notify("Current Admin Passkey is incorrect. Passkeys were NOT changed.", true);
+        return;
+      }
+
+      const btn = document.getElementById("savePasskeysBtn");
+      btn.disabled = true;
+
+      try {
+        await withTimeout(setDoc(doc(db, "bmss_settings", "passkeys"), {
+          adminDigits: newAdminDigits,
+          staffDigits: newStaffDigits,
+          updatedBy: activeUser.name || "Admin",
+          updatedAt: new Date().toISOString()
+        }), 8000);
+
+        passkeyDigits.admin = newAdminDigits;
+        passkeyDigits.staff = newStaffDigits;
+        updatePasskeyHint();
+        document.getElementById("confirmCurrentAdminKey").value = "";
+
+        notify(`Passkeys updated! Active passkeys are now BMSS-ADMIN-${newAdminDigits} and BMSS-STAFF-${newStaffDigits}.`);
+      } catch (err) {
+        console.error(err);
+        notify("Failed to save passkey settings. Check internet connection.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     // ADMIN NOTICE BOARD MANAGER
     document.getElementById("noticeForm").addEventListener("submit", async (e) => {
@@ -706,13 +961,96 @@
       }
     }
 
-    // ADMIN PASSKEY-PROTECTED ACCOUNT DELETION
+      // ADMIN ACCOUNT MANAGEMENT (EDIT USERNAME/PASSWORD + PASSKEY-PROTECTED DELETE)
+    const editUserDrawer = document.getElementById("editUserDrawer");
+    document.getElementById("cancelEditUserBtn").onclick = () => {
+      editUserDrawer.style.display = "none";
+    };
+
+    document.getElementById("editUserForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeUser || activeUser.role !== "admin") return;
+
+      const oldDocId = document.getElementById("editOldDocId").value;
+      const accountRole = document.getElementById("editAccountRole").value;
+      const newUsername = document.getElementById("editNewUsername").value.trim().toLowerCase();
+      const newPassword = document.getElementById("editNewPassword").value;
+      const verifyKey = document.getElementById("editVerifyAdminKey").value.trim();
+
+      if (verifyKey !== getActivePasskey("admin")) {
+        notify("Incorrect Admin Passkey! Account changes were NOT saved.", true);
+        return;
+      }
+
+      if (!newUsername) {
+        notify("Username / Email cannot be empty.", true);
+        return;
+      }
+
+      const saveBtn = document.getElementById("saveEditedUserBtn");
+      saveBtn.disabled = true;
+
+      try {
+        const oldRef = doc(db, "bmss_users", oldDocId);
+        const oldSnap = await withTimeout(getDoc(oldRef), 8000);
+        if (!oldSnap.exists()) {
+          notify("Original account record was not found.", true);
+          return;
+        }
+
+        const existingData = oldSnap.data();
+        const newDocId = `${accountRole}_${newUsername.replace(/[^a-z0-9@._-]/g, "_")}`;
+        const updatedRecord = {
+          ...existingData,
+          id: newDocId,
+          username: newUsername,
+          password: newPassword ? newPassword : existingData.password,
+          updatedAt: new Date().toISOString()
+        };
+
+        if (newDocId !== oldDocId) {
+          const conflictSnap = await withTimeout(getDoc(doc(db, "bmss_users", newDocId)), 8000);
+          if (conflictSnap.exists()) {
+            notify(`Another ${accountRole.toUpperCase()} account already uses "${newUsername}".`, true);
+            return;
+          }
+          await withTimeout(setDoc(doc(db, "bmss_users", newDocId), updatedRecord), 8000);
+          await withTimeout(deleteDoc(oldRef), 8000);
+        } else {
+          await withTimeout(updateDoc(oldRef, {
+            username: newUsername,
+            password: updatedRecord.password,
+            updatedAt: updatedRecord.updatedAt
+          }), 8000);
+        }
+
+        // If Admin edited their own active account, keep active session in sync
+        if (activeUser.id === oldDocId) {
+          activeUser = { ...activeUser, ...updatedRecord };
+          refreshHeaderBanner();
+        }
+
+        editUserDrawer.style.display = "none";
+        document.getElementById("editVerifyAdminKey").value = "";
+        document.getElementById("editNewPassword").value = "";
+        notify(`Account updated for ${updatedRecord.name} (${newUsername})!`);
+        loadUsers();
+      } catch (err) {
+        console.error(err);
+        notify("Failed to update account. Check internet connection.", true);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
     async function loadUsers() {
       const tbody = document.getElementById("usersTableBody");
       tbody.innerHTML = "<tr><td colspan='4'>Loading registered accounts...</td></tr>";
 
       try {
         const snap = await withTimeout(getDocs(collection(db, "bmss_users")), 8000);
+        cachedUsers = {};
+
         if (snap.empty) {
           tbody.innerHTML = "<tr><td colspan='4'>No accounts found.</td></tr>";
           return;
@@ -721,32 +1059,53 @@
         tbody.innerHTML = "";
         snap.forEach((docSnap) => {
           const u = { id: docSnap.id, ...docSnap.data() };
+          cachedUsers[u.id] = u;
           const isSelf = activeUser && (u.id === activeUser.id || (u.role === activeUser.role && u.username === activeUser.username));
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td><strong>${escapeHtml(u.name || "")}</strong></td>
+            <td><strong>${escapeHtml(u.name || "")}</strong> ${isSelf ? "<small style='color:#0f766e;'>(You)</small>" : ""}</td>
             <td>${escapeHtml(u.username || "")}</td>
             <td>${escapeHtml((u.role || "staff").toUpperCase())}</td>
             <td>
-              ${isSelf
-                ? "<small style='color:#64748b;'>Current Session</small>"
-                : `<button type="button" class="btn btn-red del-user-btn" data-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.name || u.username)}">Delete Account</button>`
-              }
+              <div class="action-group">
+                <button type="button" class="btn btn-outline edit-user-btn" data-id="${escapeHtml(u.id)}">Edit User / Pass</button>
+                ${isSelf
+                  ? ""
+                  : `<button type="button" class="btn btn-red del-user-btn" data-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.name || u.username)}">Delete Account</button>`
+                }
+              </div>
             </td>
           `;
           tbody.appendChild(tr);
         });
 
- tbody.querySelectorAll(".del-user-btn").forEach((btn) => {
+        tbody.querySelectorAll(".edit-user-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const targetId = btn.getAttribute("data-id");
+            const u = cachedUsers[targetId];
+            if (!u) return;
+
+            document.getElementById("editUserHeading").textContent = `Edit ${u.role.toUpperCase()} Account: ${u.name}`;
+            document.getElementById("editOldDocId").value = u.id;
+            document.getElementById("editAccountRole").value = u.role;
+            document.getElementById("editNewUsername").value = u.username || "";
+            document.getElementById("editNewPassword").value = "";
+            document.getElementById("editVerifyAdminKey").value = "";
+            editUserDrawer.style.display = "block";
+            editUserDrawer.scrollIntoView({ behavior: "smooth" });
+          };
+        });
+
+        tbody.querySelectorAll(".del-user-btn").forEach((btn) => {
           btn.onclick = async () => {
             const targetId = btn.getAttribute("data-id");
             const targetName = btn.getAttribute("data-name");
 
-            const enteredKey = prompt(`Enter the Admin Passkey to delete account "${targetName}":`);
-            if (enteredKey === null) return; // cancelled
+            const enteredKey = prompt(`Enter the active Admin Passkey to delete account "${targetName}":`);
+            if (enteredKey === null) return;
 
-            if (enteredKey.trim() !== PASSKEYS.admin) {
+            if (enteredKey.trim() !== getActivePasskey("admin")) {
               notify("Incorrect Admin Passkey! Account was NOT deleted.", true);
               return;
             }
@@ -933,7 +1292,7 @@
       }
     });
 
-    async function loadStudents() {
+  async function loadStudents() {
       const tbody = document.getElementById("studentsTableBody");
       tbody.innerHTML = "<tr><td colspan='7'>Loading cloud report sheets...</td></tr>";
 
