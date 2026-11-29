@@ -3,147 +3,752 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blue Moon Smart School | Home</title>
+  <title>Blue Moon Smart School | Building Bright Minds For A Brighter Future</title>
   <style>
+    :root {
+      --navy: #0b2559;
+      --navy-dark: #071738;
+      --blue: #1447a8;
+      --gold: #f5b700;
+      --gold-hover: #e0a600;
+      --bg-light: #f4f7fc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+    }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      overflow-x: hidden;
     }
-    .site-header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+
+    /* TOP UTILITY BAR */
+    .top-bar {
+      background: linear-gradient(90deg, #06132e 0%, #0d2b6b 50%, #06132e 100%);
       color: #ffffff;
-      padding: 1rem 1.25rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      font-size: 0.82rem;
+      padding: 0.45rem 1rem;
     }
-    .nav-flex {
-      max-width: 1040px;
+    .top-bar-inner {
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.5rem;
     }
-    .brand {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .nav-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.45rem 0.75rem;
-      border-radius: 6px;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-    }
-    .hero {
-      max-width: 1040px;
-      margin: 2rem auto 1.5rem;
-      padding: 0 1rem;
-    }
-    .hero-box {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 2rem 1.5rem;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-    }
-    .hero-box h1 { margin: 0 0 0.6rem; font-size: 1.85rem; }
-    .hero-box p { margin: 0 0 1.35rem; color: #e2e8f0; line-height: 1.55; max-width: 680px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .btn-light {
-      background: #ffffff;
-      color: #1e3a8a;
-      text-decoration: none;
-      padding: 0.8rem 1.2rem;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      text-decoration: none;
-      padding: 0.8rem 1.2rem;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-    .grid-cards {
-      max-width: 1040px;
-      margin: 0 auto 3rem;
-      padding: 0 1rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    .top-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 1rem;
     }
-    .info-card {
+    .top-contact span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #e2e8f0;
+    }
+    .top-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .top-socials a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.78rem;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MAIN NAVIGATION */
+    .main-nav {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(11, 37, 89, 0.06);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1d5fd6, #091e47);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.45rem;
+      box-shadow: 0 3px 10px rgba(11, 37, 89, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+    }
+    .brand-sub {
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 1.8px;
+      color: var(--blue);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover {
+      background: #eff6ff;
+      color: var(--navy);
+    }
+    .nav-link.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 190px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 1.35rem;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      padding: 0.4rem;
+      z-index: 200;
     }
-    .info-card h2 { margin: 0 0 0.45rem; font-size: 1.15rem; color: #1e3a8a; }
-    .info-card p { margin: 0 0 1rem; color: #475569; font-size: 0.95rem; line-height: 1.45; }
-    .card-link { color: #0f766e; font-weight: 700; text-decoration: none; }
+    .nav-item:hover .dropdown-panel,
+    .nav-item:focus-within .dropdown-panel {
+      display: block;
+    }
+    .dropdown-panel a {
+      display: block;
+      padding: 0.55rem 0.8rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+    .dropdown-panel a:hover {
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+
+    .btn-enroll-nav {
+      background: linear-gradient(180deg, #ffd02f 0%, #f5b700 100%);
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 12px rgba(245, 183, 0, 0.35);
+    }
+    .btn-enroll-nav:hover {
+      background: var(--gold-hover);
+    }
+
+    /* HERO BANNER */
+    .hero-section {
+      position: relative;
+      background:
+        linear-gradient(95deg, rgba(6, 22, 58, 0.92) 0%, rgba(12, 46, 114, 0.72) 52%, rgba(15, 92, 168, 0.38) 100%),
+        linear-gradient(135deg, #16499a 0%, #2c78c9 55%, #68b5e8 100%);
+      /* Optional: replace above gradient with url('hero.jpg') center/cover once you upload hero.jpg */
+      color: #ffffff;
+      padding: 3.25rem 1rem 5.5rem;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .welcome-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.8px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.08;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+    .hero-title .highlight-gold {
+      color: #ffd02f;
+      display: block;
+    }
+    .hero-subtitle {
+      margin: 0 0 1.5rem;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: #f1f5f9;
+      max-width: 560px;
+    }
+    .hero-subtitle strong {
+      color: #ffd02f;
+      font-weight: 700;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+    .btn-hero-gold {
+      background: linear-gradient(180deg, #ffd02f 0%, #f5b700 100%);
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 0.85rem 1.45rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 6px 18px rgba(245, 183, 0, 0.35);
+    }
+    .btn-hero-glass {
+      background: rgba(8, 25, 62, 0.65);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.82rem 1.4rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-badge-card {
+      justify-self: end;
+      background: linear-gradient(160deg, rgba(16, 67, 155, 0.85), rgba(8, 30, 76, 0.92));
+      border: 2px solid rgba(255, 208, 47, 0.55);
+      border-radius: 22px;
+      padding: 1.4rem 1.6rem;
+      text-align: center;
+      min-width: 170px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+    }
+    .hero-badge-star {
+      color: #ffd02f;
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+    .hero-badge-lines {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .hero-badge-lines .shine { color: #ffd02f; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .carousel-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .carousel-dots span.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #ffd02f;
+    }
+
+    /* WAVE & 4 FEATURE PILLARS */
+    .pillars-band {
+      background: linear-gradient(180deg, #12439e 0%, #092152 100%);
+      padding: 0 1rem 2.75rem;
+      margin-top: -2.2rem;
+      position: relative;
+      border-top: 5px solid var(--gold);
+    }
+    .pillars-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1rem;
+      padding-top: 1.5rem;
+    }
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+    }
+    .pillar-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffd02f 0%, #f5b700 100%);
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pillar-card h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #dbeafe;
+      line-height: 1.35;
+    }
+
+    /* ACADEMIC DIVISIONS SECTION */
+    .divisions-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1rem 3.5rem;
+      text-align: center;
+    }
+    .eyebrow-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .eyebrow-row::before,
+    .eyebrow-row::after {
+      content: "";
+      width: 48px;
+      height: 1.5px;
+      background: #cbd5e1;
+    }
+    .divisions-heading {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+    .divisions-heading span {
+      color: var(--blue);
+    }
+    .divisions-sub {
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 1.25rem;
+      text-align: left;
+    }
+    .division-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .division-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+    }
+    .division-visual {
+      width: 102px;
+      height: 118px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      flex-shrink: 0;
+    }
+    .vis-creche { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+    .vis-primary { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+    .vis-secondary { background: linear-gradient(135deg, #e0e7ff, #c7d2fe); }
+
+    .division-body h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+    .division-body p {
+      margin: 0 0 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .btn-explore {
+      background: linear-gradient(180deg, #1b4fb8 0%, #0a2458 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* PORTAL & ACTIVITIES STRIP */
+    .quick-strip {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .strip-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+    .strip-card h3 {
+      margin: 0 0 0.4rem;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .strip-card p {
+      margin: 0 0 0.9rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .strip-link {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    .site-footer a {
+      color: #ffd02f;
+      text-decoration: none;
+      margin: 0 0.5rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-badge-card {
+        justify-self: start;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-flex">
-      <a href="index.html" class="brand">Blue Moon Smart School</a>
-      <nav class="nav-links">
-        <a href="index.html" class="active">Home</a>
-        <a href="admission.html">Admission</a>
-        <a href="portals.html">Admin &amp; Staff Portal</a>
-        <a href="results.html">Parent / Check Results</a>
-        <a href="contact.html">Contact Us</a>
+  <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-contact">
+        <span>📞 +234 801 234 5678</span>
+        <span>✉️ Shadracho690@gmail.com</span>
+        <span>📍 123 Learning Way, Our City</span>
+      </div>
+      <div class="top-socials" aria-label="Social links">
+        <a href="contact.html" title="Facebook">f</a>
+        <a href="contact.html" title="WhatsApp">W</a>
+        <a href="contact.html" title="YouTube">▶</a>
+        <a href="contact.html" title="LinkedIn">in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION -->
+  <header class="main-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-crest">☾</div>
+        <div class="brand-text">
+          <span class="brand-title">BLUE MOON</span>
+          <span class="brand-sub">SMART SCHOOL</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+
+        <div class="nav-item">
+          <a href="#divisions" class="nav-link">Creche ▾</a>
+          <div class="dropdown-panel">
+            <a href="#divisions">Creche &amp; Pre-Nursery</a>
+            <a href="results.html">Parent Result Portal</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#divisions" class="nav-link">Primary ▾</a>
+          <div class="dropdown-panel">
+            <a href="#divisions">Primary School</a>
+            <a href="results.html">Check Primary Results</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#divisions" class="nav-link">Secondary ▾</a>
+          <div class="dropdown-panel">
+            <a href="#divisions">Secondary School</a>
+            <a href="results.html">Check Secondary Results</a>
+          </div>
+        </div>
+
+        <a href="#pillars" class="nav-link">Activities</a>
+        <a href="admission.html" class="nav-link">Admissions</a>
+        <a href="portals.html" class="nav-link">Admin Portal</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
+
+      <a href="admission.html" class="btn-enroll-nav">🎓 Enroll Now</a>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-box">
-      <h1>Welcome to Blue Moon Smart School</h1>
-      <p>Nurturing excellence across Preschool, Primary, and Secondary divisions with real-time cloud result access for parents, online admissions, and dedicated staff &amp; admin portals.</p>
-      <div class="hero-actions">
-        <a href="results.html" class="btn-light">Parent Portal &amp; Results</a>
-        <a href="admission.html" class="btn-outline">Apply for Admission</a>
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-inner">
+      <div>
+        <span class="welcome-pill">Welcome to Blue Moon Smart School</span>
+        <h1 class="hero-title">
+          Building Bright Minds
+          <span class="highlight-gold">For A Brighter Future.</span>
+        </h1>
+        <p class="hero-subtitle">
+          A place where <strong>knowledge, creativity, discipline</strong>
+          and technology come together to shape tomorrow's leaders.
+        </p>
+        <div class="hero-buttons">
+          <a href="admission.html" class="btn-hero-gold">🎓 Enrol Your Child &rarr;</a>
+          <a href="#divisions" class="btn-hero-glass">🔍 Discover Our School</a>
+        </div>
+      </div>
+
+      <div class="hero-badge-card">
+        <div class="hero-badge-star">★</div>
+        <div class="hero-badge-lines">
+          Learn.<br />
+          Grow.<br />
+          <span class="shine">Shine.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-dots" aria-hidden="true">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- 4 FEATURE PILLARS -->
+  <section id="pillars" class="pillars-band">
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">💡</div>
+        <div>
+          <h3>Smart Learning</h3>
+          <p>Encouraging creativity and curiosity.</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">👥</div>
+        <div>
+          <h3>Dedicated Teachers</h3>
+          <p>Caring educators for every learner.</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🏆</div>
+        <div>
+          <h3>Character &amp; Excellence</h3>
+          <p>Building confidence and good morals.</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🚀</div>
+        <div>
+          <h3>Future Ready</h3>
+          <p>Preparing children for new opportunities.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="grid-cards">
-    <div class="info-card">
-      <h2>Parent &amp; Result Portal</h2>
-      <p>Enter a student's unique code on any phone to view published termly results and save a PDF report card.</p>
-      <a href="results.html" class="card-link">Open Result Checker &rarr;</a>
-    </div>
-    <div class="info-card">
-      <h2>Online Admission</h2>
-      <p>Submit a new student application directly to school administration for Preschool, Primary, or Secondary.</p>
-      <a href="admission.html" class="card-link">Start Application &rarr;</a>
-    </div>
-    <div class="info-card">
-      <h2>Admin &amp; Staff Portal</h2>
-      <p>Authorized teachers and administrators enter 100-mark scores and publish results to the cloud.</p>
-      <a href="portals.html" class="card-link">Sign In to Portal &rarr;</a>
-    </div>
-    <div class="info-card">
-      <h2>Contact Administration</h2>
-      <p>Reach out to the school office with questions about admissions, fees, or student records.</p>
-      <a href="contact.html" class="card-link">Send a Message &rarr;</a>
+  <!-- ACADEMIC DIVISIONS -->
+  <section id="divisions" class="divisions-section">
+    <div class="eyebrow-row">Our Academic Divisions</div>
+    <h2 class="divisions-heading">Explore <span>Our School</span> Sections</h2>
+    <p class="divisions-sub">Choose the right stage for your child's learning journey.</p>
+
+    <div class="divisions-grid">
+      <article class="division-card">
+        <div class="division-visual vis-creche">🧸</div>
+        <div class="division-body">
+          <h3>Creche &amp; Pre-Nursery</h3>
+          <p>A loving environment for early learning.</p>
+          <a href="admission.html" class="btn-explore">Explore Section &rarr;</a>
+        </div>
+      </article>
+
+      <article class="division-card">
+        <div class="division-visual vis-primary">📘</div>
+        <div class="division-body">
+          <h3>Primary School</h3>
+          <p>Solid foundation for a bright future.</p>
+          <a href="admission.html" class="btn-explore">Explore Section &rarr;</a>
+        </div>
+      </article>
+
+      <article class="division-card">
+        <div class="division-visual vis-secondary">🎓</div>
+        <div class="division-body">
+          <h3>Secondary School</h3>
+          <p>Excellence in academics and character.</p>
+          <a href="admission.html" class="btn-explore">Explore Section &rarr;</a>
+        </div>
+      </article>
     </div>
   </section>
+
+    <!-- PARENT & ADMIN QUICK ACCESS -->
+  <section class="quick-strip">
+    <div class="strip-card">
+      <h3>Parent Portal &amp; Result Checker</h3>
+      <p>Parents can check published student results and download PDF report cards from any phone using the student's code.</p>
+      <a href="results.html" class="strip-link">Open Parent Portal &rarr;</a>
+    </div>
+    <div class="strip-card">
+      <h3>Admin &amp; Staff Portal</h3>
+      <p>Authorized staff and admins enter 100-mark scores and publish results to the cloud database.</p>
+      <a href="portals.html" class="strip-link">Open Admin Portal &rarr;</a>
+    </div>
+    <div class="strip-card">
+      <h3>Admissions &amp; Contact</h3>
+      <p>Apply for admission or send a message directly to the school administration.</p>
+      <a href="contact.html" class="strip-link">Contact School Office &rarr;</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Blue Moon Smart School</strong> &bull;
+      <a href="index.html">Home</a>
+      <a href="admission.html">Admissions</a>
+      <a href="results.html">Parent Portal</a>
+      <a href="portals.html">Admin Portal</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
 </body>
 </html>
