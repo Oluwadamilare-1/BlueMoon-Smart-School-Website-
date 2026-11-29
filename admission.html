@@ -10,7 +10,6 @@
       --navy-dark: #071738;
       --blue: #1447a8;
       --gold: #f5b700;
-      --gold-hover: #e0a600;
       --bg-light: #f4f7fc;
       --text-dark: #0f172a;
       --text-muted: #475569;
@@ -24,7 +23,6 @@
       color: var(--text-dark);
     }
 
-    /* HEADER & NAVIGATION */
     .site-header {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--blue) 100%);
       color: #ffffff;
@@ -52,16 +50,8 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .brand-moon {
-      color: #ffd02f;
-      font-size: 1.3rem;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
+    .brand-moon { color: #ffd02f; font-size: 1.3rem; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
     .nav-links a {
       color: #e2e8f0;
       text-decoration: none;
@@ -70,8 +60,7 @@
       padding: 0.45rem 0.75rem;
       border-radius: 8px;
     }
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links a:hover, .nav-links a.active {
       background: rgba(255, 255, 255, 0.18);
       color: #ffffff;
     }
@@ -81,31 +70,16 @@
       font-weight: 800;
     }
 
-    /* MAIN CONTAINER */
-    .page-wrap {
-      max-width: 840px;
-      margin: 1.75rem auto 3rem;
-      padding: 0 1rem;
-    }
+    .page-wrap { max-width: 840px; margin: 1.75rem auto 3rem; padding: 0 1rem; }
     .card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 1.5rem;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      margin-bottom: 1.25rem;
     }
-    .card h1 {
-      margin: 0 0 0.4rem;
-      color: var(--navy);
-      font-size: 1.55rem;
-      font-weight: 900;
-    }
-    .card p.lead {
-      margin: 0 0 1.25rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
+    .card h1 { margin: 0 0 0.4rem; color: var(--navy); font-size: 1.55rem; font-weight: 900; }
+    .card p.lead { margin: 0 0 1.25rem; color: var(--text-muted); line-height: 1.5; }
 
     .section-tag {
       display: inline-block;
@@ -121,18 +95,8 @@
       margin: 1rem 0 0.75rem;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.9rem;
-    }
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 0.35rem;
-      color: var(--text-dark);
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; }
     input, select, textarea {
       width: 100%;
       padding: 0.78rem 0.9rem;
@@ -162,10 +126,7 @@
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(245, 183, 0, 0.35);
     }
-    .btn-submit:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .status-banner {
       margin-top: 1.1rem;
@@ -174,21 +135,9 @@
       display: none;
       line-height: 1.5;
       font-weight: 600;
-    }
-    .status-info {
       background: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
-    }
-    .status-ok {
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-    .status-warn {
-      background: #fffbeb;
-      color: #92400e;
-      border: 1px solid #fde68a;
     }
   </style>
 </head>
@@ -214,23 +163,29 @@
       <h1>Student Admission Application</h1>
       <p class="lead">
         Complete the form below to apply for admission into <strong>Blue Moon Smart School</strong>.
-        Applications are saved to the school cloud database and sent directly to our admissions email.
+        Applications are saved to Firestore and sent directly to <strong>Shadracho690@gmail.com</strong>.
       </p>
 
-      <form id="admissionForm">
+      <form id="admissionForm" action="https://formsubmit.co/Shadracho690@gmail.com" method="POST">
+        <!-- FormSubmit configuration -->
+        <input type="hidden" name="_subject" id="fsSubject" value="New Blue Moon Smart School Admission Application" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="Reference ID" id="fsRefId" value="" />
+
         <div class="section-tag">Learner Information</div>
         <div class="grid-2">
           <div>
             <label for="childName">Child's Full Name *</label>
-            <input type="text" id="childName" required placeholder="e.g. Chidera Okafor" />
+            <input type="text" id="childName" name="Child Full Name" required placeholder="e.g. Chidera Okafor" />
           </div>
           <div>
             <label for="dob">Date of Birth *</label>
-            <input type="date" id="dob" required />
+            <input type="date" id="dob" name="Date of Birth" required />
           </div>
           <div>
             <label for="gender">Gender *</label>
-            <select id="gender" required>
+            <select id="gender" name="Gender" required>
               <option value="">Select gender...</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
@@ -238,7 +193,7 @@
           </div>
           <div>
             <label for="division">Academic Division *</label>
-            <select id="division" required>
+            <select id="division" name="Academic Division" required>
               <option value="Creche & Pre-Nursery">Creche &amp; Pre-Nursery</option>
               <option value="Primary School">Primary School</option>
               <option value="Secondary School" selected>Secondary School</option>
@@ -246,11 +201,11 @@
           </div>
           <div>
             <label for="targetClass">Class Applying For *</label>
-            <input type="text" id="targetClass" required placeholder="e.g. JSS 1 or Primary 3" />
+            <input type="text" id="targetClass" name="Class Applying For" required placeholder="e.g. JSS 1 or Primary 3" />
           </div>
           <div>
             <label for="prevSchool">Previous School (if any)</label>
-            <input type="text" id="prevSchool" placeholder="Optional" />
+            <input type="text" id="prevSchool" name="Previous School" placeholder="Optional" />
           </div>
         </div>
 
@@ -258,25 +213,25 @@
         <div class="grid-2">
           <div>
             <label for="parentName">Parent / Guardian Full Name *</label>
-            <input type="text" id="parentName" required placeholder="e.g. Mrs. Ngozi Okafor" />
+            <input type="text" id="parentName" name="Parent Guardian Name" required placeholder="e.g. Mrs. Ngozi Okafor" />
           </div>
           <div>
             <label for="parentPhone">Phone Number (WhatsApp preferred) *</label>
-            <input type="tel" id="parentPhone" required placeholder="e.g. 08012345678" />
+            <input type="tel" id="parentPhone" name="Phone Number" required placeholder="e.g. 08012345678" />
           </div>
           <div>
             <label for="parentEmail">Parent Email Address</label>
-            <input type="email" id="parentEmail" placeholder="Optional" />
+            <input type="email" id="parentEmail" name="email" placeholder="Optional" />
           </div>
           <div>
             <label for="address">Home Address *</label>
-            <input type="text" id="address" required placeholder="Street, Area, City" />
+            <input type="text" id="address" name="Home Address" required placeholder="Street, Area, City" />
           </div>
         </div>
 
         <div style="margin-top: 0.9rem;">
           <label for="notes">Additional Notes / Medical Info</label>
-          <textarea id="notes" rows="3" placeholder="Any allergies, learning needs, or questions..."></textarea>
+          <textarea id="notes" name="Additional Notes" rows="3" placeholder="Any allergies, learning needs, or questions..."></textarea>
         </div>
 
         <button type="submit" class="btn-submit" id="submitAdmBtn">Submit Admission Application</button>
@@ -301,38 +256,43 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const SCHOOL_EMAIL = "Shadracho690@gmail.com";
 
     const form = document.getElementById("admissionForm");
     const statusBox = document.getElementById("admStatus");
     const submitBtn = document.getElementById("submitAdmBtn");
+    let isSubmitting = false;
 
-    function showStatus(html, type) {
-      statusBox.innerHTML = html;
-      statusBox.className = `status-banner status-${type}`;
-      statusBox.style.display = "block";
-    }
-
-    function withTimeout(promise, ms = 8000) {
+    function withTimeout(promise, ms = 6000) {
       return Promise.race([
         promise,
-        new Promise((_, reject) => setTimeout(() => reject(new Error("Request timed out")), ms))
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), ms))
       ]);
     }
 
     form.addEventListener("submit", async (e) => {
+      if (isSubmitting) return;
       e.preventDefault();
+      isSubmitting = true;
       submitBtn.disabled = true;
-      showStatus("Submitting application to cloud database and admissions email...", "info");
 
       const refId = `ADM-${Math.floor(100000 + Math.random() * 900000)}`;
+      const childName = document.getElementById("childName").value.trim();
+      const division = document.getElementById("division").value;
+      const targetClass = document.getElementById("targetClass").value.trim();
+
+      document.getElementById("fsRefId").value = refId;
+      document.getElementById("fsSubject").value = `Admission (${refId}) - ${childName} (${targetClass})`;
+
+      statusBox.style.display = "block";
+      statusBox.innerHTML = `Saving <strong>${refId}</strong> to Firestore and sending to Gmail...`;
+
       const applicationData = {
         refId,
-        childName: document.getElementById("childName").value.trim(),
+        childName,
         dob: document.getElementById("dob").value,
         gender: document.getElementById("gender").value,
-        division: document.getElementById("division").value,
-        targetClass: document.getElementById("targetClass").value.trim(),
+        division,
+        targetClass,
         prevSchool: document.getElementById("prevSchool").value.trim() || "None",
         parentName: document.getElementById("parentName").value.trim(),
         parentPhone: document.getElementById("parentPhone").value.trim(),
@@ -342,71 +302,15 @@
         submittedAt: new Date().toISOString()
       };
 
-      const fsTask = withTimeout(
-        setDoc(doc(db, "bmss_admissions", refId), applicationData),
-        8000
-      );
-
-      const mailTask = withTimeout(
-        fetch(`https://formsubmit.co/ajax/${SCHOOL_EMAIL}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            _subject: `New Admission Application (${refId}) - ${applicationData.childName}`,
-            _captcha: "false",
-            _template: "table",
-            "Reference ID": refId,
-            "Child's Full Name": applicationData.childName,
-            "Date of Birth": applicationData.dob,
-            "Gender": applicationData.gender,
-            "Academic Division": applicationData.division,
-            "Class Applying For": applicationData.targetClass,
-            "Previous School": applicationData.prevSchool,
-            "Parent / Guardian": applicationData.parentName,
-            "Phone Number": applicationData.parentPhone,
-            "Parent Email": applicationData.parentEmail,
-            "Home Address": applicationData.address,
-            "Notes": applicationData.notes
-          })
-        }).then((r) => r.json()),
-        8000
-      );
-
-      const [fsResult, mailResult] = await Promise.allSettled([fsTask, mailTask]);
-
-      const savedToDb = fsResult.status === "fulfilled";
-      const sentEmail = mailResult.status === "fulfilled" && mailResult.value && mailResult.value.success;
-
-      if (savedToDb && sentEmail) {
-        showStatus(
-          `<strong>Application Submitted Successfully!</strong><br>
-          Reference ID: <strong>${refId}</strong><br>
-          Applicant: <strong>${applicationData.childName}</strong> (${applicationData.division} — ${applicationData.targetClass})<br>
-          Saved to Firestore (<code>bmss_admissions</code>) and emailed to <strong>${SCHOOL_EMAIL}</strong>.`,
-          "ok"
-        );
-        form.reset();
-      } else if (savedToDb) {
-        showStatus(
-          `<strong>Application Saved to Cloud Database!</strong><br>
-          Reference ID: <strong>${refId}</strong><br>
-          Saved under <code>bmss_admissions</code>. If you haven't activated FormSubmit yet, check <strong>${SCHOOL_EMAIL}</strong> (including Spam) for the activation link, or retry email delivery.`,
-          "warn"
-        );
-        form.reset();
-      } else {
-        showStatus(
-          `<strong>Submission Delayed</strong><br>
-          Could not confirm connection within 8 seconds. Please check your mobile data and try again.`,
-          "warn"
-        );
+      try {
+        await withTimeout(setDoc(doc(db, "bmss_admissions", refId), applicationData), 6000);
+      } catch (err) {
+        console.warn("Firestore save delayed or skipped:", err);
       }
 
-      submitBtn.disabled = false;
+      // Native HTML form POST to FormSubmit so it sends directly to Gmail
+      HTMLFormElement.prototype.submit.call(form);
     });
   </script>
 </body>
-              </html>
+  </html>
