@@ -3,74 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff &amp; Admin Portals | Blue Moon Smart School</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Admin &amp; Staff Portals | Blue Moon Smart School</title>
   <style>
-    .portal-wrap { max-width: 980px; margin: 2rem auto; padding: 0 1rem; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .site-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .nav-flex {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .portal-wrap { max-width: 980px; margin: 1.75rem auto 3rem; padding: 0 1rem; }
     .card {
-      background: #fff;
+      background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
+    .card h1, .card h2, .card h3 { margin-top: 0; color: #1e3a8a; }
     .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
     .tab-btn {
-      padding: 0.65rem 1.1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      padding: 0.7rem 1.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
       background: #f8fafc;
+      color: #0f172a;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .tab-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+    .tab-btn.active { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
     input, select {
       width: 100%;
-      padding: 0.75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      box-sizing: border-box;
+      padding: 0.78rem 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      background: #f8fafc;
+      color: #0f172a;
     }
-    label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.92rem; }
     .btn {
       background: #1e3a8a;
-      color: #fff;
+      color: #ffffff;
       border: none;
-      padding: 0.75rem 1.2rem;
-      border-radius: 8px;
-      font-weight: 600;
+      padding: 0.78rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
       cursor: pointer;
     }
     .btn-green { background: #0f766e; }
     .btn-amber { background: #b45309; }
     .btn-red { background: #b91c1c; }
     .alert {
-      padding: 0.8rem 1rem;
-      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
       margin-bottom: 1rem;
       display: none;
-      font-weight: 500;
+      font-weight: 600;
     }
     .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .alert-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
     table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
-    th, td { border: 1px solid #cbd5e1; padding: 0.6rem; text-align: left; }
-    th { background: #1e3a8a; color: #fff; }
-    .badge-pub { background: #dcfce7; color: #166534; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 600; font-size: 0.8rem; }
-    .badge-draft { background: #fef3c7; color: #92400e; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 600; font-size: 0.8rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.65rem; text-align: left; }
+    th { background: #1e3a8a; color: #ffffff; }
+    .badge-pub { background: #dcfce7; color: #166534; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+    .badge-draft { background: #fef3c7; color: #92400e; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav-flex">
+    <div class="nav-flex">
       <a href="index.html" class="brand">Blue Moon Smart School</a>
-      <nav>
+      <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="portals.html" class="active">Staff &amp; Admin Portal</a>
-        <a href="results.html">Check Results</a>
+        <a href="admission.html">Admission</a>
+        <a href="portals.html" class="active">Admin &amp; Staff Portal</a>
+        <a href="results.html">Parent / Check Results</a>
+        <a href="contact.html">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -78,7 +123,6 @@
   <main class="portal-wrap">
     <div id="globalAlert" class="alert"></div>
 
-    <!-- AUTH SECTION -->
     <section id="authSection" class="card">
       <h1>School Cloud Portal Access</h1>
       <p>Sign in or create your cloud Staff/Admin account. All records sync automatically across devices.</p>
@@ -139,7 +183,6 @@
       </form>
     </section>
 
-    <!-- DASHBOARD SECTION -->
     <section id="dashboardSection" style="display:none;">
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
         <div>
@@ -149,7 +192,6 @@
         <button type="button" id="logoutBtn" class="btn btn-red">Sign Out</button>
       </div>
 
-      <!-- SCORE ENTRY FORM (STAFF & ADMIN) -->
       <div class="card">
         <h3>Add / Update Student Subject Score (100-Mark Scale)</h3>
         <form id="scoreEntryForm">
@@ -199,7 +241,6 @@
         </form>
       </div>
 
-      <!-- STUDENT RECORDS & ADMIN PUBLISH TABLE -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <h3 style="margin:0;">Cloud Student Results Directory</h3>
@@ -264,7 +305,6 @@
       setTimeout(() => { alertBox.style.display = "none"; }, 5000);
     }
 
-    // Toggle Login / Register
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
     document.getElementById("showLoginTab").onclick = () => {
@@ -280,7 +320,6 @@
       document.getElementById("showLoginTab").classList.remove("active");
     };
 
-    // Register Cloud Account
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const role = document.getElementById("regRole").value;
@@ -313,7 +352,6 @@
       }
     });
 
-    // Sign In
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const role = document.getElementById("loginRole").value;
@@ -349,7 +387,6 @@
       document.getElementById("authSection").style.display = "block";
     };
 
-    // Save Subject Score to Firestore
     document.getElementById("scoreEntryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = document.getElementById("stCode").value.trim().toUpperCase();
@@ -411,7 +448,6 @@
       }
     });
 
-    // Load All Students from Firestore
     async function loadStudents() {
       const tbody = document.getElementById("studentsTableBody");
       tbody.innerHTML = "<tr><td colspan='6'>Loading cloud records...</td></tr>";
@@ -475,4 +511,4 @@
     document.getElementById("refreshListBtn").onclick = loadStudents;
   </script>
 </body>
-  </html>
+</html>
