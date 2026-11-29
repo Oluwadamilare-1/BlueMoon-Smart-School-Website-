@@ -3,67 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Check Results | Blue Moon Smart School</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Parent Portal &amp; Results | Blue Moon Smart School</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    .result-wrapper { max-width: 820px; margin: 2.5rem auto; padding: 0 1rem; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .site-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .nav-flex {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .result-wrapper { max-width: 860px; margin: 1.75rem auto 3rem; padding: 0 1rem; }
     .lookup-card, .report-card {
       background: #ffffff;
-      border-radius: 14px;
-      padding: 1.75rem;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
       border: 1px solid #e2e8f0;
       margin-bottom: 1.5rem;
     }
+    .lookup-card h1 { margin-top: 0; color: #1e3a8a; font-size: 1.5rem; }
+    .lookup-card p { color: #475569; line-height: 1.5; }
     .lookup-form { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
     .lookup-form input {
       flex: 1;
       min-width: 220px;
       padding: 0.85rem 1rem;
       border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1rem;
       text-transform: uppercase;
+      background: #f8fafc;
     }
     .btn-primary {
       background: #1e3a8a;
       color: #ffffff;
       border: none;
       padding: 0.85rem 1.4rem;
-      border-radius: 8px;
-      font-weight: 600;
+      border-radius: 10px;
+      font-weight: 700;
       cursor: pointer;
       font-size: 1rem;
     }
-    .btn-primary:hover { background: #1d4ed8; }
     .btn-pdf {
       background: #0f766e;
       color: #ffffff;
       border: none;
       padding: 0.75rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600;
+      border-radius: 10px;
+      font-weight: 700;
       cursor: pointer;
-      margin-top: 1rem;
     }
     .status-box {
       margin-top: 1rem;
       padding: 0.9rem 1rem;
-      border-radius: 8px;
-      font-weight: 500;
+      border-radius: 10px;
+      font-weight: 600;
       display: none;
+      line-height: 1.45;
     }
     .status-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .status-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
     .status-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
     .student-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 0.75rem;
       background: #f8fafc;
       padding: 1rem;
-      border-radius: 10px;
+      border-radius: 12px;
       margin: 1rem 0;
       border: 1px solid #e2e8f0;
     }
@@ -71,7 +113,7 @@
       width: 100%;
       border-collapse: collapse;
       margin-top: 1rem;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
     table.scores-table th, table.scores-table td {
       border: 1px solid #cbd5e1;
@@ -82,31 +124,33 @@
     .summary-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem;
+      gap: 1.1rem;
       margin-top: 1rem;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1rem;
       background: #f1f5f9;
-      border-radius: 8px;
-      font-weight: 600;
+      border-radius: 10px;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav-flex">
+    <div class="nav-flex">
       <a href="index.html" class="brand">Blue Moon Smart School</a>
-      <nav>
+      <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="portals.html">Staff &amp; Admin Portal</a>
-        <a href="results.html" class="active">Check Results</a>
+        <a href="admission.html">Admission</a>
+        <a href="portals.html">Admin &amp; Staff Portal</a>
+        <a href="results.html" class="active">Parent / Check Results</a>
+        <a href="contact.html">Contact Us</a>
       </nav>
     </div>
   </header>
 
   <main class="result-wrapper">
     <section class="lookup-card">
-      <h1>Student Termly Result Checker</h1>
-      <p>Enter your child's unique Student Code (e.g., <strong>BMSS-2026-JSS2-01</strong>) to view and download their official report sheet.</p>
+      <h1>Parent Portal &amp; Student Result Checker</h1>
+      <p>Enter your child's unique Student Code (for example, <strong>BMSS-2026-JSS2-01</strong>) to view their published report sheet and download a PDF copy on your phone.</p>
 
       <form id="resultLookupForm" class="lookup-form">
         <input type="text" id="studentCodeInput" placeholder="Enter Student Unique Code..." required />
@@ -117,7 +161,7 @@
     </section>
 
     <section id="reportCardSection" class="report-card" style="display: none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
         <div>
           <h2 style="margin:0; color:#1e3a8a;">BLUE MOON SMART SCHOOL</h2>
           <p style="margin:0.2rem 0 0; color:#475569;">Official Academic Performance Report</p>
@@ -205,7 +249,7 @@
         const snap = await getDoc(doc(db, "bmss_students", rawCode));
 
         if (!snap.exists()) {
-          showStatus(`No student record found for code "${rawCode}". Please check the code and try again.`, "error");
+          showStatus(`No student record found for code "${rawCode}". Please verify the code and try again.`, "error");
           return;
         }
 
@@ -221,7 +265,7 @@
         renderReportCard(student);
       } catch (err) {
         console.error(err);
-        showStatus("Unable to connect to the school database right now. Confirm Cloud Firestore is active and check your internet connection.", "error");
+        showStatus("Unable to connect to the school database right now. Please check your internet connection.", "error");
       }
     });
 
