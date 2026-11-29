@@ -68,7 +68,7 @@
     }
     .tab-btn.active { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; }
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 0.72rem 0.85rem;
       border: 1.5px solid #cbd5e1;
@@ -76,13 +76,24 @@
       font-size: 0.95rem;
       background: #f8fafc;
       color: #0f172a;
+      font-family: inherit;
     }
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: #1e3a8a;
       background: #ffffff;
     }
     label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .hint-box {
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px dashed #93c5fd;
+      color: #1e3a8a;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
     .btn {
       background: #1e3a8a;
       color: #ffffff;
@@ -112,7 +123,6 @@
     .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .alert-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
-    /* REPORT SHEET ENTRY TABLE */
     .sheet-table {
       width: 100%;
       border-collapse: collapse;
@@ -162,8 +172,7 @@
       color: #1e3a8a;
     }
 
-    /* DIRECTORY TABLE */
-    table.dir-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; min-width: 660px; }
+    table.dir-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; min-width: 640px; }
     .dir-table th, .dir-table td { border: 1px solid #cbd5e1; padding: 0.65rem; text-align: left; }
     .dir-table th { background: #1e3a8a; color: #ffffff; }
     .badge-pub { background: #dcfce7; color: #166534; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
@@ -191,7 +200,7 @@
     <!-- SIGN IN / REGISTER -->
     <section id="authSection" class="card">
       <h1>School Cloud Portal Access</h1>
-      <p>Sign in or create your cloud Staff/Admin account. Teachers enter student report sheets; Admins collate, verify, and publish results.</p>
+      <p>Sign in or create your cloud Staff/Admin account. Teachers enter student report sheets; Admins collate, publish results, manage notices, and oversee accounts.</p>
 
       <div class="tabs">
         <button type="button" class="tab-btn active" id="showLoginTab">Sign In</button>
@@ -230,7 +239,10 @@
           </div>
           <div>
             <label>School Registration Passkey</label>
-            <input type="password" id="regKey" required placeholder="BMSS-ADMIN-2026 or BMSS-STAFF-2026" />
+            <input type="password" id="regKey" required placeholder="Enter school passkey" />
+            <div class="hint-box" id="passkeyHintBox">
+              <strong>Passkey Hint:</strong> Starts with <code>BMSS-</code>, followed by the role in uppercase (<code>ADMIN</code> or <code>STAFF</code>), a dash, and the current session year <code>2026</code> (e.g. <code>BMSS-[ROLE]-2026</code>).
+            </div>
           </div>
           <div>
             <label>Full Name</label>
@@ -257,6 +269,52 @@
           <small id="roleBadge" style="color:#475569;"></small>
         </div>
         <button type="button" id="logoutBtn" class="btn btn-red">Sign Out</button>
+      </div>
+
+      <!-- ADMIN ONLY: HOME PAGE NOTICE BOARD MANAGER -->
+      <div class="card" id="adminNoticeCard" style="display:none;">
+        <h3>📢 Home Page Notice Board Manager (Admin)</h3>
+        <p style="color:#475569; font-size:0.92rem; margin-top:0;">
+          Announcements posted here appear immediately on the <strong>Home Page</strong> notice board.
+        </p>
+
+        <form id="noticeForm">
+          <div class="grid-2">
+            <div>
+              <label for="noticeTitle">Notice Title *</label>
+              <input type="text" id="noticeTitle" required placeholder="e.g. PTA Meeting & Open Day" />
+            </div>
+            <div>
+              <label for="noticeCategory">Category / Badge</label>
+              <select id="noticeCategory">
+                <option value="Announcement">Announcement</option>
+                <option value="Academics">Academics</option>
+                <option value="Admissions">Admissions</option>
+                <option value="Event">Event</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:0.85rem;">
+            <label for="noticeBody">Notice Message *</label>
+            <textarea id="noticeBody" rows="3" required placeholder="Write the announcement details for parents, students, and staff..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-green" id="postNoticeBtn" style="margin-top:0.9rem;">Post Notice to Home Page</button>
+        </form>
+
+        <div style="overflow-x:auto;">
+          <table class="dir-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Title</th>
+                <th>Message</th>
+                <th>Posted By</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="noticesTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <!-- MULTI-SUBJECT STUDENT REPORT SHEET -->
@@ -357,6 +415,30 @@
           </table>
         </div>
       </div>
+
+      <!-- ADMIN ONLY: REGISTERED STAFF & USER ACCOUNTS (PASSKEY PROTECTED DELETE) -->
+      <div class="card" id="adminUsersCard" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <h3 style="margin:0;">🔐 Registered Portal Accounts (Staff &amp; Admin)</h3>
+            <small style="color:#475569;">Deleting any account requires entering the valid <strong>Admin Passkey</strong> first.</small>
+          </div>
+          <button type="button" id="refreshUsersBtn" class="btn btn-outline">Refresh Accounts</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="dir-table">
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Username / Email</th>
+                <th>Role</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -418,6 +500,14 @@
       ]);
     }
 
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function getGrade(total) {
       if (total >= 75) return "A1";
       if (total >= 70) return "B2";
@@ -430,9 +520,21 @@
       return "F9";
     }
 
-    // AUTH TABS
+  // AUTH TABS & DYNAMIC PASSKEY HINT
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
+    const regRoleSelect = document.getElementById("regRole");
+    const passkeyHintBox = document.getElementById("passkeyHintBox");
+
+    function updatePasskeyHint() {
+      const roleTag = regRoleSelect.value === "admin" ? "ADMIN" : "STAFF";
+      passkeyHintBox.innerHTML = `
+        <strong>Passkey Hint for ${roleTag}:</strong> Starts with <code>BMSS-</code>, followed by <code>${roleTag}</code>, a dash, and session year <code>2026</code> (pattern: <code>BMSS-${roleTag}-2026</code>).
+      `;
+    }
+    regRoleSelect.addEventListener("change", updatePasskeyHint);
+    updatePasskeyHint();
+
     document.getElementById("showLoginTab").onclick = () => {
       loginForm.style.display = "block";
       registerForm.style.display = "none";
@@ -448,14 +550,14 @@
 
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const role = document.getElementById("regRole").value;
+      const role = regRoleSelect.value;
       const key = document.getElementById("regKey").value.trim();
       const name = document.getElementById("regName").value.trim();
       const username = document.getElementById("regUser").value.trim().toLowerCase();
       const password = document.getElementById("regPass").value;
 
       if (key !== PASSKEYS[role]) {
-        notify("Invalid school registration passkey for selected role.", true);
+        notify(`Invalid passkey. Hint: follow the BMSS-${role.toUpperCase()}-2026 format.`, true);
         return;
       }
 
@@ -471,7 +573,7 @@
           return;
         }
 
-        const userObj = { role, name, username, password, createdAt: new Date().toISOString() };
+        const userObj = { id: userId, role, name, username, password, createdAt: new Date().toISOString() };
         await withTimeout(setDoc(userRef, userObj), 8000);
         notify("Cloud account created! Signing you in...");
         enterDashboard(userObj);
@@ -498,7 +600,7 @@
           notify("Invalid credentials or role. If you haven't created a cloud account yet, use Create Staff / Admin Account.", true);
           return;
         }
-        enterDashboard(snap.data());
+        enterDashboard({ id: snap.id, ...snap.data() });
       } catch (err) {
         console.error(err);
         notify("Connection timed out while signing in. Please try again.", true);
@@ -509,12 +611,20 @@
 
     function enterDashboard(user) {
       activeUser = user;
+      const isAdmin = user.role === "admin";
       document.getElementById("authSection").style.display = "none";
       document.getElementById("dashboardSection").style.display = "block";
       document.getElementById("welcomeTitle").textContent = `Welcome, ${user.name}`;
       document.getElementById("roleBadge").textContent = `Logged in as ${user.role.toUpperCase()} (${user.username})`;
+      document.getElementById("adminNoticeCard").style.display = isAdmin ? "block" : "none";
+      document.getElementById("adminUsersCard").style.display = isAdmin ? "block" : "none";
+
       resetSheetToDefault();
       loadStudents();
+      if (isAdmin) {
+        loadNotices();
+        loadUsers();
+      }
     }
 
     document.getElementById("logoutBtn").onclick = () => {
@@ -523,14 +633,150 @@
       document.getElementById("authSection").style.display = "block";
     };
 
-       // MULTI-SUBJECT TABLE BUILDER
+    // ADMIN NOTICE BOARD MANAGER
+    document.getElementById("noticeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeUser || activeUser.role !== "admin") return;
+
+      const title = document.getElementById("noticeTitle").value.trim();
+      const category = document.getElementById("noticeCategory").value;
+      const body = document.getElementById("noticeBody").value.trim();
+      const postBtn = document.getElementById("postNoticeBtn");
+      postBtn.disabled = true;
+
+      try {
+        const noticeId = `NOTICE-${Date.now()}`;
+        await withTimeout(setDoc(doc(db, "bmss_notices", noticeId), {
+          title,
+          category,
+          body,
+          postedBy: activeUser.name || "Admin",
+          createdAt: new Date().toISOString()
+        }), 8000);
+
+        document.getElementById("noticeForm").reset();
+        notify("Notice published to the Home Page notice board!");
+        loadNotices();
+      } catch (err) {
+        console.error(err);
+        notify("Failed to publish notice. Check internet connection.", true);
+      } finally {
+        postBtn.disabled = false;
+      }
+    });
+
+    async function loadNotices() {
+      const tbody = document.getElementById("noticesTableBody");
+      tbody.innerHTML = "<tr><td colspan='5'>Loading notices...</td></tr>";
+
+      try {
+        const snap = await withTimeout(getDocs(collection(db, "bmss_notices")), 8000);
+        if (snap.empty) {
+          tbody.innerHTML = "<tr><td colspan='5'>No notices posted yet.</td></tr>";
+          return;
+        }
+
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+        tbody.innerHTML = list.map((n) => `
+          <tr>
+            <td><strong>${escapeHtml(n.category || "Notice")}</strong></td>
+            <td>${escapeHtml(n.title || "")}</td>
+            <td>${escapeHtml(n.body || "")}</td>
+            <td><small>${escapeHtml(n.postedBy || "Admin")}</small></td>
+            <td><button type="button" class="btn btn-red del-notice-btn" data-id="${escapeHtml(n.id)}">Remove</button></td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll(".del-notice-btn").forEach((btn) => {
+          btn.onclick = async () => {
+            const id = btn.getAttribute("data-id");
+            if (confirm("Remove this notice from the Home Page?")) {
+              await withTimeout(deleteDoc(doc(db, "bmss_notices", id)), 8000);
+              notify("Notice removed from Home Page.");
+              loadNotices();
+            }
+          };
+        });
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = "<tr><td colspan='5'>Error loading notices.</td></tr>";
+      }
+    }
+
+    // ADMIN PASSKEY-PROTECTED ACCOUNT DELETION
+    async function loadUsers() {
+      const tbody = document.getElementById("usersTableBody");
+      tbody.innerHTML = "<tr><td colspan='4'>Loading registered accounts...</td></tr>";
+
+      try {
+        const snap = await withTimeout(getDocs(collection(db, "bmss_users")), 8000);
+        if (snap.empty) {
+          tbody.innerHTML = "<tr><td colspan='4'>No accounts found.</td></tr>";
+          return;
+        }
+
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const u = { id: docSnap.id, ...docSnap.data() };
+          const isSelf = activeUser && (u.id === activeUser.id || (u.role === activeUser.role && u.username === activeUser.username));
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${escapeHtml(u.name || "")}</strong></td>
+            <td>${escapeHtml(u.username || "")}</td>
+            <td>${escapeHtml((u.role || "staff").toUpperCase())}</td>
+            <td>
+              ${isSelf
+                ? "<small style='color:#64748b;'>Current Session</small>"
+                : `<button type="button" class="btn btn-red del-user-btn" data-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.name || u.username)}">Delete Account</button>`
+              }
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+ tbody.querySelectorAll(".del-user-btn").forEach((btn) => {
+          btn.onclick = async () => {
+            const targetId = btn.getAttribute("data-id");
+            const targetName = btn.getAttribute("data-name");
+
+            const enteredKey = prompt(`Enter the Admin Passkey to delete account "${targetName}":`);
+            if (enteredKey === null) return; // cancelled
+
+            if (enteredKey.trim() !== PASSKEYS.admin) {
+              notify("Incorrect Admin Passkey! Account was NOT deleted.", true);
+              return;
+            }
+
+            try {
+              await withTimeout(deleteDoc(doc(db, "bmss_users", targetId)), 8000);
+              notify(`Account for "${targetName}" has been permanently deleted.`);
+              loadUsers();
+            } catch (err) {
+              console.error(err);
+              notify("Failed to delete account. Check internet connection.", true);
+            }
+          };
+        });
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = "<tr><td colspan='4'>Error loading accounts.</td></tr>";
+      }
+    }
+
+    document.getElementById("refreshUsersBtn").onclick = loadUsers;
+
+    // MULTI-SUBJECT TABLE BUILDER
     const rowsBody = document.getElementById("subjectRowsBody");
     const summaryBar = document.getElementById("liveSummaryBar");
 
     function createSubjectRow(data = { subject: "", midterm: "", note: "", exam: "" }) {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td><input type="text" class="row-subject" placeholder="Enter subject name..." value="${data.subject || ""}" /></td>
+        <td><input type="text" class="row-subject" placeholder="Enter subject name..." value="${escapeHtml(data.subject || "")}" /></td>
         <td><input type="number" class="row-mid" min="0" max="30" placeholder="0-30" value="${data.midterm !== "" && data.midterm !== undefined ? data.midterm : ""}" /></td>
         <td><input type="number" class="row-note" min="0" max="10" placeholder="0-10" value="${data.note !== "" && data.note !== undefined ? data.note : ""}" /></td>
         <td><input type="number" class="row-exam" min="0" max="60" placeholder="0-60" value="${data.exam !== "" && data.exam !== undefined ? data.exam : ""}" /></td>
@@ -540,8 +786,7 @@
         <td><button type="button" class="btn btn-red remove-row-btn" style="padding:0.4rem 0.65rem;">✕</button></td>
       `;
 
-      const inputs = tr.querySelectorAll("input");
-      inputs.forEach((inp) => inp.addEventListener("input", recalculateAll));
+      tr.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", recalculateAll));
 
       tr.querySelector(".remove-row-btn").onclick = () => {
         if (rowsBody.children.length > 1) {
@@ -607,7 +852,6 @@
       notify("Cleared form for a new student report sheet.");
     };
 
-    // SAVE ENTIRE REPORT SHEET TO CLOUD
     document.getElementById("reportSheetForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = document.getElementById("stCode").value.trim().toUpperCase();
@@ -626,7 +870,7 @@
         const examRaw = tr.querySelector(".row-exam").value;
 
         const hasScores = midRaw !== "" || noteRaw !== "" || examRaw !== "";
-        if (!subject && !hasScores) return; // skip empty row
+        if (!subject && !hasScores) return;
 
         if (!subject && hasScores) {
           validationError = "Please enter the subject name for every row that has scores.";
@@ -689,7 +933,6 @@
       }
     });
 
-    // LOAD SUBMITTED SHEETS DIRECTORY
     async function loadStudents() {
       const tbody = document.getElementById("studentsTableBody");
       tbody.innerHTML = "<tr><td colspan='7'>Loading cloud report sheets...</td></tr>";
@@ -712,22 +955,22 @@
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td><strong>${st.code}</strong></td>
-            <td>${st.name}</td>
-            <td>${st.division} - ${st.studentClass}</td>
+            <td><strong>${escapeHtml(st.code)}</strong></td>
+            <td>${escapeHtml(st.name)}</td>
+            <td>${escapeHtml(st.division)} - ${escapeHtml(st.studentClass)}</td>
             <td>${(st.scores || []).length} subject(s)</td>
-            <td><small>${st.updatedBy || "Staff"}</small></td>
+            <td><small>${escapeHtml(st.updatedBy || "Staff")}</small></td>
             <td><span class="${isPub ? "badge-pub" : "badge-draft"}">${isPub ? "Published" : "Submitted / Draft"}</span></td>
             <td>
               <div class="action-group">
-                <button type="button" class="btn btn-outline" data-action="edit" data-code="${st.code}">
+                <button type="button" class="btn btn-outline" data-action="edit" data-code="${escapeHtml(st.code)}">
                   ${isAdmin ? "Collate / Edit" : "Edit Sheet"}
                 </button>
                 ${isAdmin ? `
-                  <button type="button" class="btn ${isPub ? "btn-amber" : "btn-green"}" data-action="toggle" data-code="${st.code}" data-pub="${isPub}">
+                  <button type="button" class="btn ${isPub ? "btn-amber" : "btn-green"}" data-action="toggle" data-code="${escapeHtml(st.code)}" data-pub="${isPub}">
                     ${isPub ? "Unpublish" : "Publish"}
                   </button>
-                  <button type="button" class="btn btn-red" data-action="delete" data-code="${st.code}">Delete</button>
+                  <button type="button" class="btn btn-red" data-action="delete" data-code="${escapeHtml(st.code)}">Delete</button>
                 ` : ""}
               </div>
             </td>
@@ -756,7 +999,7 @@
                 DEFAULT_SUBJECTS.forEach((subj) => createSubjectRow({ subject: subj, midterm: "", note: "", exam: "" }));
               }
 
-    document.getElementById("sheetEditorCard").scrollIntoView({ behavior: "smooth" });
+              document.getElementById("sheetEditorCard").scrollIntoView({ behavior: "smooth" });
               notify(`Loaded ${st.name} (${st.code}) into the report sheet editor above.`);
             } else if (action === "toggle") {
               const currentlyPub = btn.getAttribute("data-pub") === "true";
