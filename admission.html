@@ -14,7 +14,6 @@
       --text-dark: #0f172a;
       --text-muted: #475569;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -22,7 +21,6 @@
       background: var(--bg-light);
       color: var(--text-dark);
     }
-
     .site-header {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--blue) 100%);
       color: #ffffff;
@@ -69,7 +67,6 @@
       color: var(--navy-dark);
       font-weight: 800;
     }
-
     .page-wrap { max-width: 840px; margin: 1.75rem auto 3rem; padding: 0 1rem; }
     .card {
       background: #ffffff;
@@ -80,7 +77,6 @@
     }
     .card h1 { margin: 0 0 0.4rem; color: var(--navy); font-size: 1.55rem; font-weight: 900; }
     .card p.lead { margin: 0 0 1.25rem; color: var(--text-muted); line-height: 1.5; }
-
     .section-tag {
       display: inline-block;
       background: #eff6ff;
@@ -94,7 +90,6 @@
       border-radius: 999px;
       margin: 1rem 0 0.75rem;
     }
-
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
     label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; }
     input, select, textarea {
@@ -112,7 +107,6 @@
       border-color: var(--blue);
       background: #ffffff;
     }
-
     .btn-submit {
       width: 100%;
       margin-top: 1.35rem;
@@ -127,17 +121,15 @@
       box-shadow: 0 6px 16px rgba(245, 183, 0, 0.35);
     }
     .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
-
-    .status-banner {
-      margin-top: 1.1rem;
-      padding: 1rem;
-      border-radius: 12px;
+    .status-note {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
       display: none;
-      line-height: 1.5;
-      font-weight: 600;
       background: #eff6ff;
-      color: #1d4ed8;
+      color: #1e3a8a;
       border: 1px solid #bfdbfe;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -163,11 +155,9 @@
       <h1>Student Admission Application</h1>
       <p class="lead">
         Complete the form below to apply for admission into <strong>Blue Moon Smart School</strong>.
-        Applications are saved to Firestore and sent directly to <strong>Shadracho690@gmail.com</strong>.
       </p>
 
       <form id="admissionForm" action="https://formsubmit.co/Shadracho690@gmail.com" method="POST">
-        <!-- FormSubmit configuration -->
         <input type="hidden" name="_subject" id="fsSubject" value="New Blue Moon Smart School Admission Application" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
@@ -237,7 +227,7 @@
         <button type="submit" class="btn-submit" id="submitAdmBtn">Submit Admission Application</button>
       </form>
 
-      <div id="admStatus" class="status-banner"></div>
+      <div id="statusNote" class="status-note"></div>
     </section>
   </main>
 
@@ -258,40 +248,36 @@
     const db = getFirestore(app);
 
     const form = document.getElementById("admissionForm");
-    const statusBox = document.getElementById("admStatus");
     const submitBtn = document.getElementById("submitAdmBtn");
-    let isSubmitting = false;
+    const statusNote = document.getElementById("statusNote");
+    let submittedOnce = false;
 
-    function withTimeout(promise, ms = 6000) {
-      return Promise.race([
-        promise,
-        new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), ms))
-      ]);
+    function sendToFormSubmit() {
+      form.submit();
     }
 
     form.addEventListener("submit", async (e) => {
-      if (isSubmitting) return;
+      if (submittedOnce) return;
       e.preventDefault();
-      isSubmitting = true;
+      submittedOnce = true;
       submitBtn.disabled = true;
 
       const refId = `ADM-${Math.floor(100000 + Math.random() * 900000)}`;
       const childName = document.getElementById("childName").value.trim();
-      const division = document.getElementById("division").value;
       const targetClass = document.getElementById("targetClass").value.trim();
 
       document.getElementById("fsRefId").value = refId;
       document.getElementById("fsSubject").value = `Admission (${refId}) - ${childName} (${targetClass})`;
 
-      statusBox.style.display = "block";
-      statusBox.innerHTML = `Saving <strong>${refId}</strong> to Firestore and sending to Gmail...`;
+      statusNote.style.display = "block";
+      statusNote.textContent = "Saving application and forwarding to Gmail...";
 
       const applicationData = {
         refId,
         childName,
         dob: document.getElementById("dob").value,
         gender: document.getElementById("gender").value,
-        division,
+        division: document.getElementById("division").value,
         targetClass,
         prevSchool: document.getElementById("prevSchool").value.trim() || "None",
         parentName: document.getElementById("parentName").value.trim(),
@@ -302,15 +288,17 @@
         submittedAt: new Date().toISOString()
       };
 
+      // Never let Firestore delay or block email delivery
+      const fallbackTimer = setTimeout(sendToFormSubmit, 2500);
       try {
-        await withTimeout(setDoc(doc(db, "bmss_admissions", refId), applicationData), 6000);
+        await setDoc(doc(db, "bmss_admissions", refId), applicationData);
       } catch (err) {
-        console.warn("Firestore save delayed or skipped:", err);
+        console.warn("Firestore save issue:", err);
+      } finally {
+        clearTimeout(fallbackTimer);
+        sendToFormSubmit();
       }
-
-      // Native HTML form POST to FormSubmit so it sends directly to Gmail
-      HTMLFormElement.prototype.submit.call(form);
     });
   </script>
 </body>
-  </html>
+              </html>
