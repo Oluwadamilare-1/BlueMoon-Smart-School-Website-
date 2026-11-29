@@ -3,326 +3,147 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blue Moon Smart School |  Reach For The Stars🪄</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- Font Awesome Icons (works when online; text labels stay visible offline) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <title>Blue Moon Smart School | Home</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .site-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .nav-flex {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .hero {
+      max-width: 1040px;
+      margin: 2rem auto 1.5rem;
+      padding: 0 1rem;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+    .hero-box h1 { margin: 0 0 0.6rem; font-size: 1.85rem; }
+    .hero-box p { margin: 0 0 1.35rem; color: #e2e8f0; line-height: 1.55; max-width: 680px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn-light {
+      background: #ffffff;
+      color: #1e3a8a;
+      text-decoration: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .grid-cards {
+      max-width: 1040px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .info-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.35rem;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .info-card h2 { margin: 0 0 0.45rem; font-size: 1.15rem; color: #1e3a8a; }
+    .info-card p { margin: 0 0 1rem; color: #475569; font-size: 0.95rem; line-height: 1.45; }
+    .card-link { color: #0f766e; font-weight: 700; text-decoration: none; }
+  </style>
 </head>
 <body>
-
-  <!-- TOP SOCIAL BAR (WhatsApp, TikTok, YouTube) -->
-  <div class="top-social-bar">
-    <div class="container top-bar-inner">
-      <div class="school-quick-info">
-        <span><i class="fa-solid fa-phone"></i> +234 801 234 5678</span>
-        <span class="hide-mobile"><i class="fa-solid fa-location-dot"></i> 123 Learning Way, Our City</span>
-      </div>
-      <div class="social-links">
-        <span class="social-label">Connect:</span>
-        <a id="link-whatsapp" href="https://wa.me/2348154408649" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
-          <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
-        </a>
-        <a id="link-tiktok" href="https://www.tiktok.com/@shadkeys11" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
-          <i class="fa-brands fa-tiktok"></i> <span>TikTok</span>
-        </a>
-        <a id="link-youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
-          <i class="fa-brands fa-youtube"></i> <span>YouTube</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN HEADER -->
-  <header class="main-header">
-    <div class="container header-inner">
-      <!-- Brand Logo -->
-      <a href="index.html" class="brand">
-        <div class="moon-logo" aria-hidden="true">
-          <i class="fa-solid fa-moon"></i>
-          <i class="fa-solid fa-star star-accent"></i>
-        </div>
-        <div class="brand-text">
-          <h1>BLUE MOON</h1>
-          <span>SMART SCHOOL</span>
-        </div>
-      </a>
-
-      <!-- Action Buttons: Quick Dropdown + Staff Portal + Slide-Out Menu Toggle -->
-      <div class="header-actions">
-        <div class="nav-dropdown">
-          <button id="quickDropdownBtn" class="btn btn-navy btn-sm dropdown-trigger" type="button" aria-expanded="false">
-            <i class="fa-solid fa-layer-group"></i> Quick Links <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div id="quickDropdownMenu" class="dropdown-menu-panel" role="menu">
-            <a href="admission.html" role="menuitem"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
-            <a href="parent.html" role="menuitem"><i class="fa-solid fa-user-graduate"></i> Parent Result Portal</a>
-            <a href="#school-sections" class="dropdown-anchor" role="menuitem"><i class="fa-solid fa-shapes"></i> School Sections</a>
-            <a href="#notice-board" class="dropdown-anchor" role="menuitem"><i class="fa-solid fa-bullhorn"></i> Notice Board</a>
-          <a href="contact.html" role="menuitem"><i class="fa-solid fa-envelope"></i> Contact Us</a>
-          </div>
-        </div>
-
-        <a href="portals.html" class="btn btn-gold">
-          <i class="fa-solid fa-user-shield"></i> Staff Portal
-        </a>
-
-        <button id="menuToggleBtn" class="menu-toggle-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
-          <span>Menu</span>
-        </button>
-      </div>
+  <header class="site-header">
+    <div class="nav-flex">
+      <a href="index.html" class="brand">Blue Moon Smart School</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="admission.html">Admission</a>
+        <a href="portals.html">Admin &amp; Staff Portal</a>
+        <a href="results.html">Parent / Check Results</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
     </div>
   </header>
 
-  <!-- SLIDE-OUT NAVIGATION DRAWER & BACKDROP -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="slideDrawer" class="slide-drawer" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-brand">
-        <i class="fa-solid fa-moon"></i>
-        <span>Blue Moon Menu</span>
-      </div>
-      <button id="drawerCloseBtn" class="drawer-close-btn" type="button" aria-label="Close Menu">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <nav class="drawer-nav">
-      <a href="index.html" class="drawer-link active">
-        <i class="fa-solid fa-house"></i> Home
-      </a>
-      <a href="admission.html" class="drawer-link">
-        <i class="fa-solid fa-file-signature"></i> Admission Form
-      </a>
-      <a href="parent.html" class="drawer-link">
-        <i class="fa-solid fa-user-graduate"></i> Parent Result Portal
-      </a>
-      <a href="portals.html" class="drawer-link">
-        <i class="fa-solid fa-chalkboard-user"></i> Staff &amp; Admin Portals
-      </a>
-      <a href="#school-sections" class="drawer-link drawer-anchor">
-        <i class="fa-solid fa-shapes"></i> School Sections
-      </a>
-      <a href="#notice-board" class="drawer-link drawer-anchor">
-        <i class="fa-solid fa-bullhorn"></i> Notice Board
-      </a>
-      <a href="#contact-us" class="drawer-link drawer-anchor">
-        <i class="fa-solid fa-envelope"></i> Contact Us
-      </a>
-    </nav>
-
-    <div class="drawer-footer">
-      <p>Learn. Grow. Shine.</p>
-      <a href="admission.html" class="btn btn-gold btn-full">Apply for Admission</a>
-    </div>
-  </aside>
-
-  <!-- HERO BANNER + REAL-TIME GREETING & CLOCK -->
-  <section class="hero-section">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <!-- Live Greeting & Ticking Clock Widget -->
-      <div class="live-status-bar">
-        <div class="greeting-box">
-          <i class="fa-solid fa-sun" id="greetingIcon"></i>
-          <span id="liveGreeting">Good Evening, Sir/Ma</span>
-        </div>
-        <div class="clock-box">
-          <i class="fa-regular fa-clock"></i>
-          <span id="liveClock">00:00:00</span>
-          <small id="liveDate">Loading date...</small>
-        </div>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-text">
-          <span class="hero-badge">WELCOME TO BLUE MOON SMART SCHOOL</span>
-          <h2>
-            Building Bright Minds<br />
-            <span class="text-gold">For A Brighter Future.</span>
-          </h2>
-          <p>
-            A place where <span class="text-gold">knowledge, creativity, discipline</span>
-            and technology come together to shape tomorrow's leaders.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="admission.html" class="btn btn-gold">
-              <i class="fa-solid fa-graduation-cap"></i> Enrol Your Child
-            </a>
-            <a href="#school-sections" class="btn btn-outline-light">
-              <i class="fa-solid fa-compass"></i> Discover Our School
-            </a>
-          </div>
-        </div>
-
-        <!-- Floating Motto Card -->
-        <div class="hero-motto-card">
-          <i class="fa-solid fa-star motto-star"></i>
-          <div class="motto-words">
-            <span>Learn.</span>
-            <span>Grow.</span>
-            <span class="text-gold">Shine.</span>
-          </div>
-          <div class="motto-arc"></div>
-        </div>
-      </div>
-
-      <!-- 4 Core Value Pillars -->
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-icon"><i class="fa-solid fa-lightbulb"></i></div>
-          <div>
-            <h3>Smart Learning</h3>
-            <p>Encouraging creativity and curiosity.</p>
-          </div>
-        </div>
-
-        <div class="pillar-card">
-          <div class="pillar-icon"><i class="fa-solid fa-users"></i></div>
-          <div>
-            <h3>Dedicated Teachers</h3>
-            <p>Caring educators for every learner.</p>
-          </div>
-        </div>
-
-        <div class="pillar-card">
-          <div class="pillar-icon"><i class="fa-solid fa-trophy"></i></div>
-          <div>
-            <h3>Character &amp; Excellence</h3>
-            <p>Building confidence and good morals.</p>
-          </div>
-        </div>
-
-        <div class="pillar-card">
-          <div class="pillar-icon"><i class="fa-solid fa-rocket"></i></div>
-          <div>
-            <h3>Future Ready</h3>
-            <p>Preparing children for new opportunities.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Curved Wave Divider -->
-    <div class="wave-divider">
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path d="M0,40 C480,110 960,-10 1440,55 L1440,100 L0,100 Z" fill="#F8B828"></path>
-        <path d="M0,55 C480,120 960,5 1440,68 L1440,100 L0,100 Z" fill="#F4F7FC"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- SCHOOL SECTIONS (Academic Divisions) -->
-  <section id="school-sections" class="sections-area">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">OUR ACADEMIC DIVISIONS</span>
-        <h2>Explore <span class="text-blue">Our School</span> Sections</h2>
-        <p>Choose the right stage for your child's learning journey.</p>
-      </div>
-
-      <div class="divisions-grid">
-        <!-- Creche & Pre-Nursery -->
-        <article class="division-card">
-          <div class="division-banner creche-bg">
-            <i class="fa-solid fa-baby-carriage"></i>
-            <span>Ages 1 – 4</span>
-          </div>
-          <div class="division-body">
-            <h3><i class="fa-solid fa-shapes text-gold"></i> Creche &amp; Pre-Nursery</h3>
-            <p>A warm, safe, and loving environment designed for playful early childhood discovery.</p>
-            <a href="admission.html" class="btn btn-navy btn-sm">Apply For Section &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Primary School -->
-        <article class="division-card">
-          <div class="division-banner primary-bg">
-            <i class="fa-solid fa-book-open-reader"></i>
-            <span>Primary 1 – 6</span>
-          </div>
-          <div class="division-body">
-            <h3><i class="fa-solid fa-book text-blue"></i> Primary School</h3>
-            <p>A solid academic, literacy, numeracy, and moral foundation for a bright future.</p>
-            <a href="admission.html" class="btn btn-navy btn-sm">Apply For Section &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Secondary School -->
-        <article class="division-card">
-          <div class="division-banner secondary-bg">
-            <i class="fa-solid fa-user-graduate"></i>
-            <span>JSS 1 – SSS 3</span>
-          </div>
-          <div class="division-body">
-            <h3><i class="fa-solid fa-graduation-cap text-navy"></i> Secondary School</h3>
-            <p>Excellence in sciences, arts, technology, leadership, and strong character.</p>
-            <a href="admission.html" class="btn btn-navy btn-sm">Apply For Section &rarr;</a>
-          </div>
-        </article>
+  <section class="hero">
+    <div class="hero-box">
+      <h1>Welcome to Blue Moon Smart School</h1>
+      <p>Nurturing excellence across Preschool, Primary, and Secondary divisions with real-time cloud result access for parents, online admissions, and dedicated staff &amp; admin portals.</p>
+      <div class="hero-actions">
+        <a href="results.html" class="btn-light">Parent Portal &amp; Results</a>
+        <a href="admission.html" class="btn-outline">Apply for Admission</a>
       </div>
     </div>
   </section>
 
-  <!-- LIVE NOTICE BOARD SECTION -->
-  <section id="notice-board" class="notice-section">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">OFFICIAL ANNOUNCEMENTS</span>
-        <h2>School <span class="text-blue">Notice Board</span></h2>
-        <p>Resumption dates, vacation schedules, events, and updates from Blue Moon Smart School.</p>
-      </div>
-
-      <div id="noticeBoardList" class="notice-grid">
-        <!-- Populated dynamically by script.js from localStorage -->
-      </div>
+  <section class="grid-cards">
+    <div class="info-card">
+      <h2>Parent &amp; Result Portal</h2>
+      <p>Enter a student's unique code on any phone to view published termly results and save a PDF report card.</p>
+      <a href="results.html" class="card-link">Open Result Checker &rarr;</a>
+    </div>
+    <div class="info-card">
+      <h2>Online Admission</h2>
+      <p>Submit a new student application directly to school administration for Preschool, Primary, or Secondary.</p>
+      <a href="admission.html" class="card-link">Start Application &rarr;</a>
+    </div>
+    <div class="info-card">
+      <h2>Admin &amp; Staff Portal</h2>
+      <p>Authorized teachers and administrators enter 100-mark scores and publish results to the cloud.</p>
+      <a href="portals.html" class="card-link">Sign In to Portal &rarr;</a>
+    </div>
+    <div class="info-card">
+      <h2>Contact Administration</h2>
+      <p>Reach out to the school office with questions about admissions, fees, or student records.</p>
+      <a href="contact.html" class="card-link">Send a Message &rarr;</a>
     </div>
   </section>
-
-  <!-- CONTACT & FOOTER -->
-  <footer id="contact-us" class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="brand footer-brand">
-          <div class="moon-logo">
-            <i class="fa-solid fa-moon"></i>
-            <i class="fa-solid fa-star star-accent"></i>
-          </div>
-          <div class="brand-text">
-            <h3>BLUE MOON</h3>
-            <span>SMART SCHOOL</span>
-          </div>
-        </div>
-        <p class="footer-desc">
-          Building Bright Minds For A Brighter Future through discipline, innovation, and care.
-        </p>
-      </div>
-
-      <div>
-        <h4>Quick Links</h4>
-        <ul class="footer-links">
-          <li><a href="admission.html">Admission Form</a></li>
-          <li><a href="parent.html">Parent Result Portal</a></li>
-          <li><a href="portals.html">Staff &amp; Admin Portals</a></li>
-          <li><a href="#notice-board">Notice Board</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>Contact Us</h4>
-        <ul class="footer-contact">
-          <li><i class="fa-solid fa-location-dot"></i> 123 Learning Way, Our City</li>
-          <li><i class="fa-solid fa-phone"></i> +234 801 234 5678</li>
-          <li><i class="fa-solid fa-envelope"></i> info@bluemoonsmartschool.org</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Blue Moon Smart School. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
