@@ -80,6 +80,7 @@
       cursor: pointer;
       margin-top: 1.1rem;
     }
+    .btn-send:disabled { opacity: 0.65; cursor: not-allowed; }
     .status-banner {
       margin-top: 1rem;
       padding: 0.9rem 1rem;
@@ -176,6 +177,13 @@
       statusBox.style.display = "block";
     }
 
+    function withTimeout(promise, ms = 8000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Request timed out")), ms))
+      ]);
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       sendBtn.disabled = true;
@@ -190,25 +198,28 @@
         sentAt: new Date().toISOString()
       };
 
-      const emailPromise = fetch(`https://formsubmit.co/ajax/${SCHOOL_GMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `New Contact Message (${payload.topic}) from ${payload.senderName}`,
-          _captcha: "false",
-          _template: "table",
-          "Sender Name": payload.senderName,
-          "Phone Number": payload.senderPhone,
-          "Email": payload.senderEmail || "Not provided",
-          "Topic": payload.topic,
-          "Message": payload.message
-        })
-      }).then((res) => res.json());
+      const emailPromise = withTimeout(
+        fetch(`https://formsubmit.co/ajax/${SCHOOL_GMAIL}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `New Contact Message (${payload.topic}) from ${payload.senderName}`,
+            _captcha: "false",
+            _template: "table",
+            "Sender Name": payload.senderName,
+            "Phone Number": payload.senderPhone,
+            "Email": payload.senderEmail || "Not provided",
+            "Topic": payload.topic,
+            "Message": payload.message
+          })
+        }).then((res) => res.json()),
+        8000
+      );
 
-      const dbPromise = addDoc(collection(db, "bmss_messages"), payload);
+      const dbPromise = withTimeout(addDoc(collection(db, "bmss_messages"), payload), 8000);
 
       const [emailResult] = await Promise.allSettled([emailPromise, dbPromise]);
 
@@ -216,11 +227,11 @@
         showBanner("Message sent! Thank you for contacting Blue Moon Smart School.", "ok");
         form.reset();
       } else {
-        showBanner("Message logged, or FormSubmit is awaiting one-time activation in shadracho690@gmail.com. Please check your Gmail (including Spam) for the activation link.", "info");
+        showBanner("Request finished with a delay or needs FormSubmit activation in shadracho690@gmail.com. Check Gmail (including Spam) or try again.", "info");
       }
 
       sendBtn.disabled = false;
     });
   </script>
 </body>
-</html>
+  </html>
