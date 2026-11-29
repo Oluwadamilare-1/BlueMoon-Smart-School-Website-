@@ -100,9 +100,9 @@
     }
     .greeting-time {
       color: #ffffff;
-      font-weight: 600;
-      font-size: 0.85rem;
-      opacity: 0.9;
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
     }
     .hero h1 {
       margin: 0 0 0.75rem;
@@ -262,7 +262,7 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="greeting-pill" id="liveGreetingBanner">
-        <span id="greetingText">Good morning, sir or ma!</span>
+        <span id="greetingText">Good morning, sir/ma!</span>
         <span class="greeting-time" id="liveClockText"></span>
       </div>
       <h1>Welcome to Blue Moon Smart School</h1>
@@ -283,13 +283,13 @@
     <section class="section-card" id="noticeBoardSection">
       <div class="section-header">
         <h2>📢 School Notice Board</h2>
-        <small id="noticeStatusText" style="color:#475569; font-weight:600;">Latest school announcements</small>
+        <small id="noticeStatusText" style="color:#475569; font-weight:600;">Loading notices...</small>
       </div>
       <div id="noticeBoardList" class="notice-grid">
         <div class="notice-item">
-          <span class="notice-tag">Announcement</span>
-          <h3 class="notice-title">Welcome to Blue Moon Smart School</h3>
-          <p class="notice-body">Official school announcements, term dates, and administrative updates posted by school management will appear here.</p>
+          <span class="notice-tag">Loading</span>
+          <h3 class="notice-title">Loading School Notice Board...</h3>
+          <p class="notice-body">Fetching latest announcements from Blue Moon Smart School...</p>
           <div class="notice-meta">Blue Moon Smart School Administration</div>
         </div>
       </div>
@@ -321,16 +321,16 @@
   </main>
 
   <script>
-    // Real-time greeting based on the visitor's local clock
+    // Real-time greeting + live ticking clock with seconds
     function updateRealTimeGreeting() {
       const now = new Date();
       const hour = now.getHours();
 
-      let salutation = "Good evening, sir or ma!";
+      let salutation = "Good evening, sir/ma!";
       if (hour < 12) {
-        salutation = "Good morning, sir or ma!";
+        salutation = "Good morning, sir/ma!";
       } else if (hour < 17) {
-        salutation = "Good afternoon, sir or ma!";
+        salutation = "Good afternoon, sir/ma!";
       }
 
       const greetingEl = document.getElementById("greetingText");
@@ -338,12 +338,16 @@
 
       if (greetingEl) greetingEl.textContent = salutation;
       if (clockEl) {
-        clockEl.textContent = "• " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        clockEl.textContent = "• " + now.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
       }
     }
 
     updateRealTimeGreeting();
-    setInterval(updateRealTimeGreeting, 30000);
+    setInterval(updateRealTimeGreeting, 1000);
   </script>
 
   <script type="module">
@@ -372,11 +376,23 @@
         .replace(/"/g, "&quot;");
     }
 
+    function renderDefaultNotice() {
+      noticeBoardList.innerHTML = `
+        <div class="notice-item">
+          <span class="notice-tag">Announcement</span>
+          <h3 class="notice-title">Welcome to Blue Moon Smart School</h3>
+          <p class="notice-body">Official school announcements, term dates, and administrative updates posted by school management will appear here.</p>
+          <div class="notice-meta">Blue Moon Smart School Administration</div>
+        </div>
+      `;
+    }
+
     async function loadNotices() {
       try {
         const snap = await getDocs(collection(db, "bmss_notices"));
         if (snap.empty) {
-          noticeStatusText.textContent = "Default notice shown (Admins can post new notices in Portals)";
+          renderDefaultNotice();
+          noticeStatusText.textContent = "Default notice shown";
           return;
         }
 
@@ -399,10 +415,12 @@
         noticeStatusText.textContent = `${notices.length} active notice(s)`;
       } catch (err) {
         console.warn("Could not load notices:", err);
+        renderDefaultNotice();
+        noticeStatusText.textContent = "Latest school announcements";
       }
     }
 
     loadNotices();
   </script>
 </body>
-  </html>
+      </html>
