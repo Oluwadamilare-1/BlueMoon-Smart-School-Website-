@@ -3,1672 +3,476 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>School Portals | Blue Moon Smart School</title>
+  <title>Staff &amp; Admin Portals | Blue Moon Smart School</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .portal-wrap { max-width: 980px; margin: 2rem auto; padding: 0 1rem; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.65rem 1.1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    .btn {
+      background: #1e3a8a;
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-green { background: #0f766e; }
+    .btn-amber { background: #b45309; }
+    .btn-red { background: #b91c1c; }
+    .alert {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+      font-weight: 500;
+    }
+    .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .alert-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+    .badge-pub { background: #dcfce7; color: #166534; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 600; font-size: 0.8rem; }
+    .badge-draft { background: #fef3c7; color: #92400e; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 600; font-size: 0.8rem; }
+  </style>
 </head>
 <body>
-
-  <!-- TOP SOCIAL BAR -->
-  <div class="top-social-bar">
-    <div class="container top-bar-inner">
-      <div class="school-quick-info">
-        <span><i class="fa-solid fa-shield-halved"></i> Blue Moon Smart School Portals</span>
-        <span class="hide-mobile"><i class="fa-solid fa-envelope"></i> Shadracho690@gmail.com</span>
-      </div>
-      <div class="social-links">
-        <a href="https://wa.me/2348154408649" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span></a>
-        <a href="https://www.tiktok.com/@shadkeys11" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> <span>TikTok</span></a>
-        <a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> <span>YouTube</span></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN HEADER -->
-  <header class="main-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <div class="moon-logo" aria-hidden="true">
-          <i class="fa-solid fa-moon"></i>
-          <i class="fa-solid fa-star star-accent"></i>
-        </div>
-        <div class="brand-text">
-          <h1>BLUE MOON</h1>
-          <span>SMART SCHOOL</span>
-        </div>
-      </a>
-
-      <div class="header-actions">
-        <a href="index.html" class="btn btn-navy btn-sm"><i class="fa-solid fa-house"></i> Home</a>
-        <a href="results.html" class="btn btn-gold btn-sm"><i class="fa-solid fa-square-poll-vertical"></i> Check Result</a>
-        <button id="menuToggleBtn" class="menu-toggle-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i> <span>Menu</span>
-        </button>
-      </div>
+  <header class="site-header">
+    <div class="container nav-flex">
+      <a href="index.html" class="brand">Blue Moon Smart School</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="portals.html" class="active">Staff &amp; Admin Portal</a>
+        <a href="results.html">Check Results</a>
+      </nav>
     </div>
   </header>
 
-  <!-- SLIDE-OUT DRAWER -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="slideDrawer" class="slide-drawer" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-brand"><i class="fa-solid fa-moon"></i> <span>Blue Moon Menu</span></div>
-      <button id="drawerCloseBtn" class="drawer-close-btn" type="button" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <nav class="drawer-nav">
-      <a href="index.html" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a>
-      <a href="preschooler.html" class="drawer-link"><i class="fa-solid fa-baby"></i> Creche &amp; Pre-School 1–3</a>
-      <a href="primary.html" class="drawer-link"><i class="fa-solid fa-book-open-reader"></i> Primary 1–4</a>
-      <a href="secondary.html" class="drawer-link"><i class="fa-solid fa-graduation-cap"></i> Secondary (JSS 1 – SSS 3)</a>
-      <a href="admission.html" class="drawer-link"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
-      <a href="results.html" class="drawer-link"><i class="fa-solid fa-square-poll-vertical"></i> Check Results</a>
-      <a href="portals.html" class="drawer-link active"><i class="fa-solid fa-chalkboard-user"></i> Portals</a>
-      <a href="contact.html" class="drawer-link"><i class="fa-solid fa-envelope"></i> Contact Us</a>
-    </nav>
-    <div class="drawer-footer">
-      <p>Learn. Grow. Shine.</p>
-      <a href="index.html" class="btn btn-gold btn-full">Back to Homepage</a>
-    </div>
-  </aside>
+  <main class="portal-wrap">
+    <div id="globalAlert" class="alert"></div>
 
-  <!-- PAGE BANNER -->
-  <section class="portal-hero">
-    <div class="container">
-      <span class="hero-badge">AUTHORIZED ACCESS</span>
-      <h2>School <span class="text-gold">Portals</span></h2>
-      <p>Select a portal below to open its dedicated screen.</p>
-    </div>
-  </section>
+    <!-- AUTH SECTION -->
+    <section id="authSection" class="card">
+      <h1>School Cloud Portal Access</h1>
+      <p>Sign in or create your cloud Staff/Admin account. All records sync automatically across devices.</p>
 
-  <!-- PORTAL CONTENT -->
-  <section class="portal-main">
-    <div class="container">
-
-      <!-- 1. PORTAL HUB -->
-      <div id="portalHubView" class="portal-auth-grid">
-        <div class="card-panel" style="text-align: center;">
-          <h3 class="panel-title" style="justify-content: center;"><i class="fa-solid fa-chalkboard-user text-blue"></i> Staff Portal</h3>
-          <p class="helper-hint" style="margin-bottom: 18px;">For instructors to sign in, create a staff account, record students, and enter subject scores.</p>
-          <button type="button" id="openStaffPortalPageBtn" class="btn btn-navy btn-full">
-            <i class="fa-solid fa-arrow-right"></i> Open Staff Portal
-          </button>
-        </div>
-
-        <div class="card-panel" style="text-align: center;">
-          <h3 class="panel-title" style="justify-content: center;"><i class="fa-solid fa-user-shield text-blue"></i> Admin Portal</h3>
-          <p class="helper-hint" style="margin-bottom: 18px;">For school administrators to sign in, collate report cards, and publish results.</p>
-          <button type="button" id="openAdminPortalPageBtn" class="btn btn-gold btn-full">
-            <i class="fa-solid fa-arrow-right"></i> Open Admin Portal
-          </button>
-        </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="showLoginTab">Sign In</button>
+        <button type="button" class="tab-btn" id="showRegisterTab">Create Staff / Admin Account</button>
       </div>
 
-      <!-- 2. STAFF PORTAL PAGE -->
-      <div id="staffPortalPage" style="display: none;">
-        <div id="staffAuthSection">
-          <div class="dashboard-banner">
-            <div>
-              <span class="hero-badge" style="margin-bottom: 6px;">STAFF PORTAL</span>
-              <h3>Staff Access &amp; Account Actions</h3>
-              <p>Sign in directly with your account—passkey is only required when saving or recording actions.</p>
-            </div>
-            <button type="button" class="btn btn-gold btn-sm back-to-hub-btn">
-              <i class="fa-solid fa-arrow-left"></i> Back to Portals
-            </button>
-          </div>
-
-          <div class="admin-subtabs" style="margin-bottom: 22px;">
-            <button type="button" class="admin-tab active" data-auth-panel="panelStaffLogin">
-              <i class="fa-solid fa-right-to-bracket"></i> Staff Login
-            </button>
-            <button type="button" class="admin-tab" data-auth-panel="panelStaffCreate">
-              <i class="fa-solid fa-user-plus"></i> Create Staff Account
-            </button>
-            <button type="button" class="admin-tab" data-auth-panel="panelAdminLogin">
-              <i class="fa-solid fa-user-shield"></i> Admin Login
-            </button>
-            <button type="button" class="admin-tab" data-auth-panel="panelAdminCreate">
-              <i class="fa-solid fa-key"></i> Create Admin Account
-            </button>
-          </div>
-
-          <!-- PANEL 1: STAFF LOGIN (NO PASSKEY REQUIRED) -->
-          <div id="panelStaffLogin" class="auth-action-panel">
-            <form id="staffLoginForm" class="card-panel" style="max-width: 540px; margin: 0 auto;">
-              <h3 class="panel-title"><i class="fa-solid fa-right-to-bracket text-blue"></i> Staff Login</h3>
-              <div class="form-group">
-                <label for="staffLoginName">Instructor Color / Name *</label>
-                <input type="text" id="staffLoginName" required placeholder="e.g., Wine or Instructor Wine" />
-              </div>
-              <div class="form-group">
-                <label for="staffLoginPass">Password *</label>
-                <input type="password" id="staffLoginPass" required placeholder="Enter your password" />
-              </div>
-              <button type="submit" class="btn btn-navy btn-full"><i class="fa-solid fa-lock-open"></i> Staff Login</button>
-            </form>
-          </div>
-
-          <!-- PANEL 2: CREATE STAFF ACCOUNT (REQUIRES PASSKEY ON SUBMIT) -->
-          <div id="panelStaffCreate" class="auth-action-panel" style="display: none;">
-            <form id="staffRegisterForm" class="card-panel" style="max-width: 540px; margin: 0 auto;">
-              <h3 class="panel-title"><i class="fa-solid fa-user-plus text-blue"></i> Create Staff Account</h3>
-              <div class="form-group">
-                <label for="staffColorInput">Color Alias * (Auto-prefixed with "Instructor")</label>
-                <div class="prefix-input-wrap">
-                  <span class="input-prefix">Instructor</span>
-                  <input type="text" id="staffColorInput" required placeholder="e.g., Wine, Emerald, Gold" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="staffRegSubject">Subject *</label>
-                <input type="text" id="staffRegSubject" required placeholder="e.g., Mathematics" />
-              </div>
-              <div class="form-group">
-                <label for="staffRegPass">Password *</label>
-                <input type="password" id="staffRegPass" required placeholder="Create password" />
-              </div>
-              <button type="submit" class="btn btn-gold btn-full"><i class="fa-solid fa-user-plus"></i> Create Staff Account</button>
-            </form>
-          </div>
-
-          <!-- PANEL 3: ADMIN LOGIN (NO PASSKEY REQUIRED) -->
-          <div id="panelAdminLogin" class="auth-action-panel" style="display: none;">
-            <form id="adminLoginForm" class="card-panel" style="max-width: 540px; margin: 0 auto;">
-              <h3 class="panel-title"><i class="fa-solid fa-user-shield text-blue"></i> Admin Login</h3>
-              <div class="form-group">
-                <label for="adminLoginUser">Admin Username *</label>
-                <input type="text" id="adminLoginUser" required placeholder="Enter Admin username" />
-              </div>
-              <div class="form-group">
-                <label for="adminLoginPass">Admin Password *</label>
-                <input type="password" id="adminLoginPass" required placeholder="Enter Admin password" />
-              </div>
-              <button type="submit" class="btn btn-navy btn-full"><i class="fa-solid fa-shield-halved"></i> Admin Login</button>
-            </form>
-          </div>
-
-          <!-- PANEL 4: CREATE ADMIN ACCOUNT (REQUIRES PASSKEY ON SUBMIT) -->
-          <div id="panelAdminCreate" class="auth-action-panel" style="display: none;">
-            <form id="adminRegisterForm" class="card-panel" style="max-width: 540px; margin: 0 auto;">
-              <h3 class="panel-title"><i class="fa-solid fa-key text-blue"></i> Create Admin Account</h3>
-              <div class="form-group">
-                <label for="adminRegName">Full Name *</label>
-                <input type="text" id="adminRegName" required placeholder="Enter full name" />
-              </div>
-              <div class="form-group">
-                <label for="adminRegUser">Admin Username *</label>
-                <input type="text" id="adminRegUser" required placeholder="Choose username" />
-              </div>
-              <div class="form-group">
-                <label for="adminRegPass">Password *</label>
-                <input type="password" id="adminRegPass" required placeholder="Create password" />
-              </div>
-              <button type="submit" class="btn btn-gold btn-full"><i class="fa-solid fa-user-plus"></i> Create Admin Account</button>
-            </form>
-          </div>
-        </div>
-
-        <!-- DEDICATED STAFF DASHBOARD VIEW (SHOWN AFTER STAFF LOGIN, HIDING AUTH FORMS) -->
-        <div id="staffDashboardContainer" style="display: none;">
-          <div class="dashboard-banner">
-            <div>
-              <span class="hero-badge" style="margin-bottom: 6px;">STAFF WORKSPACE</span>
-              <h3 id="staffWelcomeHeading">Welcome, Instructor</h3>
-              <p id="staffAssignedSubjectBadge">Assigned Locked Subject: None</p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" id="staffLogoutBtn" class="btn btn-gold btn-sm"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
-              <button type="button" class="btn btn-navy btn-sm back-to-hub-btn"><i class="fa-solid fa-arrow-left"></i> Back to Portals</button>
-            </div>
-          </div>
-
-          <!-- STAFF ACTION 1: RECORD / ADD A STUDENT FOR CLASS & ASSIGNED SUBJECT -->
-          <div class="card-panel">
-            <h3 class="panel-title"><i class="fa-solid fa-user-plus text-blue"></i> Record Student &amp; Subject Score (Draft)</h3>
-            <p class="helper-hint" style="margin-bottom: 14px;">
-              Add a student to the draft collation list or record scores directly for your assigned subject (<strong>Midterm Test 30 + Note &amp; Activities 10 + Exam 60 = 100</strong>). Saved scores stay as drafts until Admin collates and publishes them.
-            </p>
-            <form id="staffRecordStudentForm" class="form-grid-2">
-              <div class="form-group">
-                <label for="staffStudentName">Student Full Name *</label>
-                <input type="text" id="staffStudentName" required placeholder="e.g., Zainab Musa" />
-              </div>
-              <div class="form-group">
-                <label for="staffStudentCode">Unique Student Code *</label>
-                <input type="text" id="staffStudentCode" required placeholder="e.g., BMSS-2026-JSS2-05" style="text-transform: uppercase;" />
-              </div>
-              <div class="form-group">
-                <label for="staffStudentClass">Class *</label>
-                <input type="text" id="staffStudentClass" list="bmssClassOptions" required placeholder="e.g., JSS 2" />
-              </div>
-              <div class="form-group">
-                <label for="staffStudentDivision">Section *</label>
-                <select id="staffStudentDivision" required>
-                  <option value="Creche & Pre-School 1–3">Creche &amp; Pre-School 1–3</option>
-                  <option value="Primary 1–4">Primary 1–4</option>
-                  <option value="Secondary (JSS 1 – SSS 3)" selected>Secondary (JSS 1 – SSS 3)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="staffNewTest">Midterm Test (0–30)</label>
-                <input type="number" min="0" max="30" id="staffNewTest" placeholder="0–30" />
-              </div>
-              <div class="form-group">
-                <label for="staffNewNote">Note &amp; Activities (0–10)</label>
-                <input type="number" min="0" max="10" id="staffNewNote" placeholder="0–10" />
-              </div>
-              <div class="form-group">
-                <label for="staffNewExam">Examination (0–60)</label>
-                <input type="number" min="0" max="60" id="staffNewExam" placeholder="0–60" />
-              </div>
-              <div class="form-group" style="justify-content: flex-end;">
-                <button type="submit" class="btn btn-gold"><i class="fa-solid fa-floppy-disk"></i> Save Student &amp; Score</button>
-              </div>
-            </form>
-          </div>
-
-          <!-- STAFF ACTION 2: SUBJECT-LOCKED SCORE SHEET FOR EXISTING STUDENTS -->
-          <div class="card-panel">
-            <h3 class="panel-title"><i class="fa-solid fa-pen-to-square text-blue"></i> Subject-Locked Score Sheet</h3>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;">
-              <label for="staffClassFilter" class="helper-hint" style="margin: 0;">Filter by Class:</label>
-              <input type="text" id="staffClassFilter" list="bmssClassOptions" placeholder="All classes (or type JSS 2)" style="max-width: 240px;" />
-              <button type="button" id="staffClearFilterBtn" class="btn btn-navy btn-sm">Show All</button>
-            </div>
-
-            <div id="staffNoSubjectWarning" class="alert-box error-box" style="display: none;">
-              <i class="fa-solid fa-lock"></i> Admin has not assigned a locked subject to your profile yet. Go to Admin Portal &rarr; Staff &amp; Subjects to approve and assign a subject.
-            </div>
-
-            <div id="staffScoreWorkspace">
-              <div class="table-responsive">
-                <table class="score-table">
-                  <thead>
-                    <tr>
-                      <th>Student Code</th>
-                      <th>Student Name</th>
-                      <th>Class</th>
-                      <th>Locked Subject</th>
-                      <th>Midterm Test (30)</th>
-                      <th>Note &amp; Act. (10)</th>
-                      <th>Exam (60)</th>
-                      <th>Total (100)</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="staffScoreTableBody"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- 3. ADMIN PORTAL PAGE -->
-      <div id="adminPortalPage" style="display: none;">
-        <div class="dashboard-banner">
+      <form id="loginForm">
+        <div class="grid-2">
           <div>
-            <span class="hero-badge" style="margin-bottom: 6px;">ADMIN PORTAL</span>
-            <h3 id="adminWelcomeHeading">School Administration</h3>
-            <p>Collate report cards by class, add rows/columns, publish results, and manage school records.</p>
+            <label>Portal Role</label>
+            <select id="loginRole">
+              <option value="admin">Admin</option>
+              <option value="staff">Staff / Teacher</option>
+            </select>
           </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" id="adminLogoutBtn" class="btn btn-gold btn-sm" style="display: none;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
-            <button type="button" class="btn btn-navy btn-sm back-to-hub-btn"><i class="fa-solid fa-arrow-left"></i> Back to Portals</button>
+          <div>
+            <label>Email or Username</label>
+            <input type="text" id="loginUser" required placeholder="e.g. admin@bluemoon.edu" />
           </div>
-        </div>
-
-        <!-- ADMIN GATE -->
-        <div id="adminGateBox" class="card-panel" style="max-width: 560px; margin: 0 auto;">
-          <h3 class="panel-title"><i class="fa-solid fa-user-shield text-blue"></i> Admin Portal Sign In</h3>
-          <p class="helper-hint" style="margin-bottom: 16px;">Sign in directly with your Admin account or create an Admin account.</p>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" id="jumpToAdminLoginBtn" class="btn btn-navy"><i class="fa-solid fa-right-to-bracket"></i> Admin Login</button>
-            <button type="button" id="jumpToAdminCreateBtn" class="btn btn-gold"><i class="fa-solid fa-user-plus"></i> Create Admin Account</button>
+          <div>
+            <label>Password</label>
+            <input type="password" id="loginPass" required placeholder="Enter password" />
           </div>
         </div>
+        <button type="submit" class="btn" style="margin-top:1rem;">Sign In to Cloud Portal</button>
+      </form>
 
-        <!-- ADMIN DASHBOARD -->
-        <div id="adminDashboardContainer" style="display: none;">
-          <div class="admin-subtabs">
-            <button type="button" class="admin-tab active" data-tab="tabReportCard"><i class="fa-solid fa-file-lines"></i> Report Card Collation</button>
-            <button type="button" class="admin-tab" data-tab="tabStaff"><i class="fa-solid fa-chalkboard-user"></i> Staff &amp; Subjects</button>
-            <button type="button" class="admin-tab" data-tab="tabStudents"><i class="fa-solid fa-id-card"></i> Published Status</button>
-            <button type="button" class="admin-tab" data-tab="tabNotices"><i class="fa-solid fa-bullhorn"></i> Notice Board</button>
-            <button type="button" class="admin-tab" data-tab="tabInbox"><i class="fa-solid fa-inbox"></i> Admissions &amp; Messages</button>
+      <form id="registerForm" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <label>Role</label>
+            <select id="regRole">
+              <option value="admin">Admin</option>
+              <option value="staff">Staff / Teacher</option>
+            </select>
           </div>
-
-          <!-- TAB 1: REPORT CARD COLLATION SHEET -->
-          <div id="tabReportCard" class="admin-tab-panel">
-            <div class="card-panel">
-              <h3 class="panel-title"><i class="fa-solid fa-file-lines text-blue"></i> Student Report Card Sheet (Test 30 + Note/Activities 10 + Exam 60)</h3>
-              <p class="helper-hint" style="margin-bottom: 16px;">
-                Choose or type a class (for example <strong>JSS 2</strong>), enter/edit the student's name and code, fill in the scores in the blank spaces provided, and add rows or columns whenever needed.
-              </p>
-
-              <div class="form-grid-2" style="margin-bottom: 18px;">
-                <div class="form-group">
-                  <label for="rcClassSelect">Class (Pick or Type e.g., JSS 2) *</label>
-                  <input type="text" id="rcClassSelect" list="bmssClassOptions" value="JSS 2" placeholder="e.g., JSS 2" />
-                </div>
-
-                <div class="form-group">
-                  <label for="rcDivisionSelect">School Section *</label>
-                  <select id="rcDivisionSelect">
-                    <option value="Creche & Pre-School 1–3">Creche &amp; Pre-School 1–3</option>
-                    <option value="Primary 1–4">Primary 1–4</option>
-                    <option value="Secondary (JSS 1 – SSS 3)" selected>Secondary (JSS 1 – SSS 3)</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="rcStudentName">Student Name (Write / Edit) *</label>
-                  <input type="text" id="rcStudentName" placeholder="Write student full name..." />
-                </div>
-
-                <div class="form-group">
-                  <label for="rcStudentCode">Unique Student Code (Write / Edit) *</label>
-                  <input type="text" id="rcStudentCode" placeholder="e.g., BMSS-2026-JSS2-01" style="text-transform: uppercase;" />
-                </div>
-              </div>
-
-              <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
-                <button type="button" id="addReportRowBtn" class="btn btn-navy btn-sm">
-                  <i class="fa-solid fa-plus"></i> Add Subject Row
-                </button>
-                <button type="button" id="addReportColBtn" class="btn btn-navy btn-sm">
-                  <i class="fa-solid fa-table-columns"></i> Add Extra Column
-                </button>
-                <button type="button" id="loadClassTemplateBtn" class="btn btn-gold btn-sm">
-                  <i class="fa-solid fa-rotate"></i> Reset Blank Sheet for Class
-                </button>
-              </div>
-
-              <div class="table-responsive">
-                <table class="score-table" id="reportCardTable">
-                  <thead id="reportCardThead"></thead>
-                  <tbody id="reportCardTbody"></tbody>
-                </table>
-              </div>
-
-              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; align-items: center; justify-content: space-between;">
-                <div>
-                  <strong>Overall Average:</strong> <span id="rcOverallAverage">0.0%</span>
-                </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                  <button type="button" id="saveDraftReportBtn" class="btn btn-navy">
-                    <i class="fa-solid fa-floppy-disk"></i> Save Collated Draft
-                  </button>
-                  <button type="button" id="collateAndPublishBtn" class="btn btn-gold">
-                    <i class="fa-solid fa-bullhorn"></i> Collate &amp; Publish Result
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div>
+            <label>School Registration Passkey</label>
+            <input type="password" id="regKey" required placeholder="BMSS-ADMIN-2026 or BMSS-STAFF-2026" />
           </div>
-
-          <!-- TAB 2: STAFF & SUBJECTS -->
-          <div id="tabStaff" class="admin-tab-panel" style="display: none;">
-            <div class="card-panel">
-              <h3 class="panel-title"><i class="fa-solid fa-user-plus text-blue"></i> Add Staff Directly</h3>
-              <form id="adminAddStaffForm" class="form-grid-2">
-                <div class="form-group">
-                  <label for="adminNewStaffColor">Color Alias (Auto "Instructor ...") *</label>
-                  <input type="text" id="adminNewStaffColor" required placeholder="e.g., Navy, Pearl, Amber" />
-                </div>
-                <div class="form-group">
-                  <label for="adminNewStaffSubject">Assigned Locked Subject *</label>
-                  <input type="text" id="adminNewStaffSubject" required placeholder="e.g., Mathematics" />
-                </div>
-                <div class="form-group">
-                  <label for="adminNewStaffPass">Initial Password *</label>
-                  <input type="text" id="adminNewStaffPass" required placeholder="e.g., staff123" />
-                </div>
-                <div class="form-group" style="justify-content: flex-end;">
-                  <button type="submit" class="btn btn-gold"><i class="fa-solid fa-plus"></i> Add &amp; Approve Staff</button>
-                </div>
-              </form>
-            </div>
-
-            <div class="card-panel">
-              <h3 class="panel-title"><i class="fa-solid fa-users-gear text-blue"></i> Staff Roster, Approvals &amp; Subject Locks</h3>
-              <div class="table-responsive">
-                <table class="score-table">
-                  <thead>
-                    <tr>
-                      <th>Instructor Name</th>
-                      <th>Requested Subject</th>
-                      <th>Locked Subject</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="adminStaffTableBody"></tbody>
-                </table>
-              </div>
-            </div>
+          <div>
+            <label>Full Name</label>
+            <input type="text" id="regName" required placeholder="e.g. Mr. Shadrach" />
           </div>
-
-          <!-- TAB 3: PUBLISHED STATUS -->
-          <div id="tabStudents" class="admin-tab-panel" style="display: none;">
-            <div class="card-panel">
-              <h3 class="panel-title"><i class="fa-solid fa-list-check text-blue"></i> Student Results &amp; Publish Controls</h3>
-              <p class="helper-hint" style="margin-bottom: 14px;">
-                Only results marked <strong>Published</strong> appear on the parent Result Checking page.
-              </p>
-              <div class="table-responsive">
-                <table class="score-table">
-                  <thead>
-                    <tr>
-                      <th>Unique Code</th>
-                      <th>Student Name</th>
-                      <th>Section &amp; Class</th>
-                      <th>Summary</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="adminStudentsTableBody"></tbody>
-                </table>
-              </div>
-            </div>
+          <div>
+            <label>Email or Username</label>
+            <input type="text" id="regUser" required placeholder="e.g. admin@bluemoon.edu" />
           </div>
-
-          <!-- TAB 4: NOTICE BOARD -->
-          <div id="tabNotices" class="admin-tab-panel" style="display: none;">
-            <div class="card-panel">
-              <h3 class="panel-title"><i class="fa-solid fa-bullhorn text-blue"></i> Post New Notice to Homepage</h3>
-              <form id="adminPostNoticeForm">
-                <div class="form-grid-2">
-                  <div class="form-group">
-                    <label for="noticeTitleInput">Notice Headline *</label>
-                    <input type="text" id="noticeTitleInput" required placeholder="e.g., Mid-Term Test Timetable Released" />
-                  </div>
-                  <div class="form-group">
-                    <label for="noticeCategoryInput">Category *</label>
-                    <select id="noticeCategoryInput" required>
-                      <option value="Resumption">Resumption</option>
-                      <option value="Vacation">Vacation</option>
-                      <option value="Academics">Academics</option>
-                      <option value="Admissions">Admissions</option>
-                      <option value="School Events">School Events</option>
-                      <option value="Guidelines">Guidelines</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="noticeBodyInput">Notice Details *</label>
-                  <textarea id="noticeBodyInput" rows="3" required placeholder="Write the announcement that will appear on index.html..."></textarea>
-                </div>
-                <div class="form-group">
-                  <label style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer;">
-                    <input type="checkbox" id="noticeImportantInput" style="width: auto;" />
-                    Highlight with Gold Priority Border
-                  </label>
-                </div>
-                <button type="submit" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i> Publish Notice to Homepage</button>
-              </form>
-            </div>
-
-            <div class="card-panel">
-              <h3 class="panel-title"><i class="fa-solid fa-clipboard-list text-blue"></i> Active Homepage Notices</h3>
-              <div id="adminNoticesList"></div>
-            </div>
-          </div>
-
-          <!-- TAB 5: INBOX -->
-          <div id="tabInbox" class="admin-tab-panel" style="display: none;">
-            <div class="card-panel">
-              <h3 class="panel-title"><i class="fa-solid fa-file-signature text-blue"></i> Submitted Admission Applications</h3>
-              <div id="adminAdmissionsList"></div>
-            </div>
-
-            <div class="card-panel">
-              <h3 class="panel-title"><i class="fa-solid fa-envelope-open-text text-blue"></i> Parent &amp; Visitor Contact Messages</h3>
-              <div id="adminMessagesList"></div>
-            </div>
+          <div>
+            <label>Create Password</label>
+            <input type="password" id="regPass" required placeholder="Create password" />
           </div>
         </div>
+        <button type="submit" class="btn btn-green" style="margin-top:1rem;">Create Cloud Account</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboardSection" style="display:none;">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <div>
+          <h2 style="margin:0;" id="welcomeTitle">Welcome</h2>
+          <small id="roleBadge" style="color:#475569;"></small>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-red">Sign Out</button>
       </div>
 
-    </div>
-  </section>
+      <!-- SCORE ENTRY FORM (STAFF & ADMIN) -->
+      <div class="card">
+        <h3>Add / Update Student Subject Score (100-Mark Scale)</h3>
+        <form id="scoreEntryForm">
+          <div class="grid-2">
+            <div>
+              <label>Student Unique Code</label>
+              <input type="text" id="stCode" required placeholder="e.g. BMSS-2026-JSS2-01" style="text-transform:uppercase;" />
+            </div>
+            <div>
+              <label>Student Full Name</label>
+              <input type="text" id="stName" required placeholder="e.g. Adewale Tunde" />
+            </div>
+            <div>
+              <label>Division</label>
+              <select id="stDivision">
+                <option value="Preschool">Preschool</option>
+                <option value="Primary">Primary</option>
+                <option value="Secondary" selected>Secondary</option>
+              </select>
+            </div>
+            <div>
+              <label>Class</label>
+              <input type="text" id="stClass" required placeholder="e.g. JSS 2" />
+            </div>
+            <div>
+              <label>Term / Session</label>
+              <input type="text" id="stTerm" value="First Term 2026" required />
+            </div>
+            <div>
+              <label>Subject</label>
+              <input type="text" id="subName" required placeholder="e.g. Mathematics" />
+            </div>
+            <div>
+              <label>Midterm Test (Max 30)</label>
+              <input type="number" id="subMid" min="0" max="30" required />
+            </div>
+            <div>
+              <label>Note &amp; Activities (Max 10)</label>
+              <input type="number" id="subNote" min="0" max="10" required />
+            </div>
+            <div>
+              <label>Exam Score (Max 60)</label>
+              <input type="number" id="subExam" min="0" max="60" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-green" style="margin-top:1rem;">Save Subject Score to Cloud</button>
+        </form>
+      </div>
 
-  <!-- SHARED CLASS LIST DATALIST -->
-  <datalist id="bmssClassOptions">
-    <option value="Creche"></option>
-    <option value="Pre-School 1"></option>
-    <option value="Pre-School 2"></option>
-    <option value="Pre-School 3"></option>
-    <option value="Primary 1"></option>
-    <option value="Primary 2"></option>
-    <option value="Primary 3"></option>
-    <option value="Primary 4"></option>
-    <option value="JSS 1"></option>
-    <option value="JSS 2"></option>
-    <option value="JSS 3"></option>
-    <option value="SSS 1"></option>
-    <option value="SSS 2"></option>
-    <option value="SSS 3"></option>
-  </datalist>
+      <!-- STUDENT RECORDS & ADMIN PUBLISH TABLE -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h3 style="margin:0;">Cloud Student Results Directory</h3>
+          <button type="button" id="refreshListBtn" class="btn">Refresh List</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Code</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Subjects</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-bottom">
-      <p>&copy; 2026 Blue Moon Smart School. All Rights Reserved.</p>
-    </div>
-  </footer>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <!-- ROLLING LOADER OVERLAY -->
-  <div id="rollingLoader" class="loading-overlay" aria-hidden="true">
-    <div class="loader-card">
-      <div class="rolling-spinner"></div>
-      <h4 id="loaderTitle">Processing...</h4>
-      <p id="loaderSubtitle">Please wait a moment.</p>
-    </div>
-  </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZv3kHeIQpkKRsiswixV2HB8cDF3lhoQc",
+      authDomain: "blue-moon-smart-school.firebaseapp.com",
+      projectId: "blue-moon-smart-school",
+      storageBucket: "blue-moon-smart-school.firebasestorage.app",
+      messagingSenderId: "457137358505",
+      appId: "1:457137358505:web:1970740c2ab309ae7bcbb8"
+    };
 
-  <!-- LIVELY POP-UP NOTIFICATION -->
-  <div id="liveToast" class="toast-popup" role="status" aria-live="polite">
-    <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
-    <div class="toast-body">
-      <h4 id="toastTitle">Notice</h4>
-      <p id="toastMessage">Action completed.</p>
-    </div>
-    <button type="button" id="toastCloseBtn" class="toast-close" aria-label="Close Notification">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-  </div>
-  
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-  <script src="script.js"></script>
-  <script>
-    (function () {
-      const STAFF_ACCESS_CODE = "BMSS-STAFF-2026";
-      const ADMIN_ACCESS_CODE = "BMSS-ADMIN-2026";
+    const PASSKEYS = {
+      admin: "BMSS-ADMIN-2026",
+      staff: "BMSS-STAFF-2026"
+    };
 
-      const STAFF_KEY = "bmss_staff_accounts_v1";
-      const ADMINS_KEY = "bmss_admin_accounts_v1";
-      const STUDENTS_KEY = "bmss_students_results_v1";
-      const NOTICE_KEY = "bmss_notices_v2";
-      const ADMISSIONS_KEY = "bmss_admissions_v1";
-      const MESSAGES_KEY = "bmss_admin_messages_v1";
+    let activeUser = null;
 
-      const DEFAULT_SUBJECTS = [
-        "Mathematics",
-        "English Language",
-        "Basic Science",
-        "Basic Technology",
-        "Social Studies",
-        "Civic Education",
-        "Business Studies",
-        "Cultural & Creative Arts",
-        "ICT / Computer Studies"
-      ];
+    const alertBox = document.getElementById("globalAlert");
+    function notify(msg, isError = false) {
+      alertBox.textContent = msg;
+      alertBox.className = `alert ${isError ? "alert-err" : "alert-ok"}`;
+      alertBox.style.display = "block";
+      setTimeout(() => { alertBox.style.display = "none"; }, 5000);
+    }
 
-      let currentStaffId = null;
-      let currentAdminUser = null;
-      let extraColumns = [];
-      let reportRows = [];
+    // Toggle Login / Register
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    document.getElementById("showLoginTab").onclick = () => {
+      loginForm.style.display = "block";
+      registerForm.style.display = "none";
+      document.getElementById("showLoginTab").classList.add("active");
+      document.getElementById("showRegisterTab").classList.remove("active");
+    };
+    document.getElementById("showRegisterTab").onclick = () => {
+      loginForm.style.display = "none";
+      registerForm.style.display = "block";
+      document.getElementById("showRegisterTab").classList.add("active");
+      document.getElementById("showLoginTab").classList.remove("active");
+    };
 
-      const loader = document.getElementById("rollingLoader");
-      const loaderTitle = document.getElementById("loaderTitle");
-      const loaderSubtitle = document.getElementById("loaderSubtitle");
-      const toast = document.getElementById("liveToast");
-      const toastTitle = document.getElementById("toastTitle");
-      const toastMessage = document.getElementById("toastMessage");
-      const toastCloseBtn = document.getElementById("toastCloseBtn");
-      let toastTimer = null;
+    // Register Cloud Account
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const role = document.getElementById("regRole").value;
+      const key = document.getElementById("regKey").value.trim();
+      const name = document.getElementById("regName").value.trim();
+      const username = document.getElementById("regUser").value.trim().toLowerCase();
+      const password = document.getElementById("regPass").value;
 
-      function showToast(title, message, isError) {
-        if (!toast) return;
-        toastTitle.textContent = title;
-        toastMessage.textContent = message;
-        const iconWrap = toast.querySelector(".toast-icon");
-        if (iconWrap) {
-          iconWrap.style.background = isError ? "rgba(239, 68, 68, 0.22)" : "rgba(16, 185, 129, 0.2)";
-          iconWrap.style.color = isError ? "#f87171" : "#34d399";
-          iconWrap.innerHTML = isError
-            ? '<i class="fa-solid fa-circle-exclamation"></i>'
-            : '<i class="fa-solid fa-circle-check"></i>';
-        }
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove("show");
-        }, 5200);
+      if (key !== PASSKEYS[role]) {
+        notify("Invalid school registration passkey for selected role.", true);
+        return;
       }
 
-      if (toastCloseBtn && toast) {
-        toastCloseBtn.addEventListener("click", function () {
-          toast.classList.remove("show");
-        });
-      }
-
-      async function withRollingDelay(title, subtitle, ms) {
-        if (loader) {
-          loaderTitle.textContent = title || "Processing...";
-          loaderSubtitle.textContent = subtitle || "Please wait...";
-          loader.classList.add("active");
-        }
-        await new Promise((r) => setTimeout(r, ms || 750));
-        if (loader) loader.classList.remove("active");
-      }
-
-      function requireActionPasskey(role) {
-        const isAdmin = role === "admin";
-        const expected = isAdmin ? ADMIN_ACCESS_CODE : STAFF_ACCESS_CODE;
-        const label = isAdmin ? "Admin Passkey" : "Staff Passkey";
-        const entered = window.prompt(`Enter ${label} to confirm this action:`);
-        if (entered === null) {
-          showToast("Action Cancelled", `${label} entry was cancelled.`, true);
-          return false;
-        }
-        if (entered.trim() !== expected) {
-          showToast("Invalid Passkey", `Incorrect ${label}. Action not completed.`, true);
-          return false;
-        }
-        return true;
-      }
-
-      function getAdmins() {
-        let admins = JSON.parse(localStorage.getItem(ADMINS_KEY));
-        if (!Array.isArray(admins) || admins.length === 0) {
-          admins = [{ name: "School Principal", username: "admin", password: "admin123" }];
-          localStorage.setItem(ADMINS_KEY, JSON.stringify(admins));
-        }
-        return admins;
-      }
-
-      function getStaffList() {
-        let staff = JSON.parse(localStorage.getItem(STAFF_KEY));
-        if (!Array.isArray(staff)) {
-          staff = [
-            {
-              id: "STF-001",
-              fullName: "Instructor Wine",
-              requestedSubject: "Mathematics",
-              assignedSubject: "Mathematics",
-              password: "wine123",
-              status: "Approved",
-              hasLoggedInBefore: false
-            }
-          ];
-          localStorage.setItem(STAFF_KEY, JSON.stringify(staff));
-        }
-        return staff;
-      }
-
-      function saveStaffList(list) {
-        localStorage.setItem(STAFF_KEY, JSON.stringify(list));
-      }
-
-      function getStudents() {
-        const raw = localStorage.getItem(STUDENTS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      }
-
-      function saveStudents(list) {
-        localStorage.setItem(STUDENTS_KEY, JSON.stringify(list));
-      }
-
-      function formatInstructorName(raw) {
-        const clean = String(raw || "")
-          .trim()
-          .replace(/^instructor\s+/i, "")
-          .replace(/\s+/g, " ");
-        if (!clean) return "";
-        return (
-          "Instructor " +
-          clean
-            .split(" ")
-            .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-            .join(" ")
-        );
-      }
-
-      // View Navigation
-      const portalHubView = document.getElementById("portalHubView");
-      const staffPortalPage = document.getElementById("staffPortalPage");
-      const adminPortalPage = document.getElementById("adminPortalPage");
-      const staffAuthSection = document.getElementById("staffAuthSection");
-      const staffDashboardContainer = document.getElementById("staffDashboardContainer");
-
-      function showView(viewName) {
-        portalHubView.style.display = viewName === "hub" ? "grid" : "none";
-        staffPortalPage.style.display = viewName === "staff" ? "block" : "none";
-        adminPortalPage.style.display = viewName === "admin" ? "block" : "none";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function selectAuthPanel(panelId) {
-        document.querySelectorAll(".auth-action-panel").forEach((p) => (p.style.display = "none"));
-        const target = document.getElementById(panelId);
-        if (target) target.style.display = "block";
-        document.querySelectorAll("[data-auth-panel]").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-auth-panel") === panelId);
-        });
-      }
-
-      document.getElementById("openStaffPortalPageBtn").addEventListener("click", function () {
-        showView("staff");
-        if (currentStaffId) {
-          staffAuthSection.style.display = "none";
-          staffDashboardContainer.style.display = "block";
-          renderStaffDashboard();
-        } else {
-          staffAuthSection.style.display = "block";
-          staffDashboardContainer.style.display = "none";
-          selectAuthPanel("panelStaffLogin");
-        }
-      });
-
-      document.getElementById("openAdminPortalPageBtn").addEventListener("click", function () {
-        showView("admin");
-        if (!currentAdminUser) {
-          document.getElementById("adminGateBox").style.display = "block";
-          document.getElementById("adminDashboardContainer").style.display = "none";
-        }
-      });
-
-      document.querySelectorAll(".back-to-hub-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          showView("hub");
-        });
-      });
-
-      document.querySelectorAll("[data-auth-panel]").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          selectAuthPanel(btn.getAttribute("data-auth-panel"));
-        });
-      });
-
-      document.getElementById("jumpToAdminLoginBtn").addEventListener("click", function () {
-        showView("staff");
-        staffAuthSection.style.display = "block";
-        staffDashboardContainer.style.display = "none";
-        selectAuthPanel("panelAdminLogin");
-      });
-
-      document.getElementById("jumpToAdminCreateBtn").addEventListener("click", function () {
-        showView("staff");
-        staffAuthSection.style.display = "block";
-        staffDashboardContainer.style.display = "none";
-        selectAuthPanel("panelAdminCreate");
-      });
-
-      // Staff Account Creation (Passkey on action)
-      document.getElementById("staffRegisterForm").addEventListener("submit", async function (e) {
-        e.preventDefault();
-        if (!requireActionPasskey("staff")) return;
-
-        const fullName = formatInstructorName(document.getElementById("staffColorInput").value);
-        const requestedSubject = document.getElementById("staffRegSubject").value.trim();
-        const password = document.getElementById("staffRegPass").value;
-
-        if (!fullName) {
-          showToast("Missing Name", "Please enter an instructor color or name.", true);
+      try {
+        const userId = `${role}_${username.replace(/[^a-z0-9@._-]/g, "_")}`;
+        const userRef = doc(db, "bmss_users", userId);
+        const existing = await getDoc(userRef);
+        if (existing.exists()) {
+          notify("An account with that username/email already exists for this role.", true);
           return;
         }
 
-        const staffList = getStaffList();
-        if (staffList.some((s) => formatInstructorName(s.fullName).toLowerCase() === fullName.toLowerCase())) {
-          showToast("Name Taken", `${fullName} is already registered.`, true);
+        const userObj = { role, name, username, password, createdAt: new Date().toISOString() };
+        await setDoc(userRef, userObj);
+        notify("Cloud account created! Signing you in...");
+        enterDashboard(userObj);
+      } catch (err) {
+        console.error(err);
+        notify("Error saving account to Firebase. Ensure Firestore Database is created in test mode.", true);
+      }
+    });
+
+    // Sign In
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const role = document.getElementById("loginRole").value;
+      const username = document.getElementById("loginUser").value.trim().toLowerCase();
+      const password = document.getElementById("loginPass").value;
+
+      try {
+        const userId = `${role}_${username.replace(/[^a-z0-9@._-]/g, "_")}`;
+        const snap = await getDoc(doc(db, "bmss_users", userId));
+        if (!snap.exists() || snap.data().password !== password) {
+          notify("Invalid credentials or role. If you haven't created a cloud account yet, use the Create Account tab.", true);
           return;
         }
+        enterDashboard(snap.data());
+      } catch (err) {
+        console.error(err);
+        notify("Unable to reach Firebase database. Check internet or Firestore settings.", true);
+      }
+    });
 
-        await withRollingDelay("Creating Staff Account...", `Submitting ${fullName} to Admin...`, 850);
-        staffList.push({
-          id: "STF-" + Math.floor(100 + Math.random() * 900),
-          fullName,
-          requestedSubject,
-          assignedSubject: "",
-          password,
-          status: "Pending Approval",
-          hasLoggedInBefore: false
-        });
-        saveStaffList(staffList);
-        e.target.reset();
-        showToast("Staff Account Created", `${fullName} created. Approve in Admin Portal before logging in.`);
-      });
+    function enterDashboard(user) {
+      activeUser = user;
+      document.getElementById("authSection").style.display = "none";
+      document.getElementById("dashboardSection").style.display = "block";
+      document.getElementById("welcomeTitle").textContent = `Welcome, ${user.name}`;
+      document.getElementById("roleBadge").textContent = `Logged in as ${user.role.toUpperCase()} (${user.username})`;
+      loadStudents();
+    }
 
-      // Staff Login (No passkey needed -> switches to dedicated Staff Workspace)
-      document.getElementById("staffLoginForm").addEventListener("submit", async function (e) {
-        e.preventDefault();
-        const formattedName = formatInstructorName(document.getElementById("staffLoginName").value);
-        const password = document.getElementById("staffLoginPass").value;
+    document.getElementById("logoutBtn").onclick = () => {
+      activeUser = null;
+      document.getElementById("dashboardSection").style.display = "none";
+      document.getElementById("authSection").style.display = "block";
+    };
 
-        const staffList = getStaffList();
-        const index = staffList.findIndex(
-          (s) => formatInstructorName(s.fullName).toLowerCase() === formattedName.toLowerCase()
-        );
+    // Save Subject Score to Firestore
+    document.getElementById("scoreEntryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = document.getElementById("stCode").value.trim().toUpperCase();
+      const name = document.getElementById("stName").value.trim();
+      const division = document.getElementById("stDivision").value;
+      const studentClass = document.getElementById("stClass").value.trim();
+      const term = document.getElementById("stTerm").value.trim();
+      const subject = document.getElementById("subName").value.trim();
+      const midterm = Number(document.getElementById("subMid").value);
+      const note = Number(document.getElementById("subNote").value);
+      const exam = Number(document.getElementById("subExam").value);
 
-        if (index === -1) {
-          showToast("Account Not Found", `No staff account found for "${formattedName}".`, true);
-          return;
-        }
+      if (midterm < 0 || midterm > 30 || note < 0 || note > 10 || exam < 0 || exam > 60) {
+        notify("Check score limits: Midterm max 30, Note/Activities max 10, Exam max 60.", true);
+        return;
+      }
 
-        const member = staffList[index];
-        if (member.password !== password) {
-          showToast("Wrong Password", `Incorrect password for ${member.fullName}.`, true);
-          return;
-        }
+      try {
+        const stRef = doc(db, "bmss_students", code);
+        const snap = await getDoc(stRef);
 
-        if (member.status !== "Approved") {
-          showToast("Pending Approval", `${member.fullName} must be approved in Admin Portal first.`, true);
-          return;
-        }
+        let scores = [];
+        let published = false;
 
-        await withRollingDelay("Signing In...", `Opening ${member.fullName}'s workspace...`, 750);
-        const greetingText = member.hasLoggedInBefore
-          ? `Welcome back, ${member.fullName}!`
-          : `Welcome, ${member.fullName}!`;
-
-        member.hasLoggedInBefore = true;
-        staffList[index] = member;
-        saveStaffList(staffList);
-        currentStaffId = member.id;
-        e.target.reset();
-
-        staffAuthSection.style.display = "none";
-        staffDashboardContainer.style.display = "block";
-        renderStaffDashboard(greetingText);
-        showToast("Signed In", greetingText);
-      });
-
-      // Staff Action: Record Student & Score (Passkey on action)
-      document.getElementById("staffRecordStudentForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (!requireActionPasskey("staff")) return;
-
-        const member = getStaffList().find((s) => s.id === currentStaffId);
-        const lockedSubject = (member && member.assignedSubject ? member.assignedSubject : "").trim();
-        if (!lockedSubject) {
-          showToast("No Locked Subject", "Ask Admin to assign your subject before recording scores.", true);
-          return;
-        }
-
-        const studentName = document.getElementById("staffStudentName").value.trim();
-        const studentCode = document.getElementById("staffStudentCode").value.trim().toUpperCase();
-        const studentClass = document.getElementById("staffStudentClass").value.trim();
-        const division = document.getElementById("staffStudentDivision").value;
-
-        const testRaw = document.getElementById("staffNewTest").value;
-        const noteRaw = document.getElementById("staffNewNote").value;
-        const examRaw = document.getElementById("staffNewExam").value;
-
-        const testVal = testRaw === "" ? 0 : Number(testRaw);
-        const noteVal = noteRaw === "" ? 0 : Number(noteRaw);
-        const examVal = examRaw === "" ? 0 : Number(examRaw);
-
-        if (testVal < 0 || testVal > 30 || noteVal < 0 || noteVal > 10 || examVal < 0 || examVal > 60) {
-          showToast("Invalid Score", "Midterm Test is 0–30, Note/Activities is 0–10, and Exam is 0–60.", true);
-          return;
-        }
-
-        const students = getStudents();
-        const existingIdx = students.findIndex((s) => s.code.toUpperCase() === studentCode);
-        const hasAnyScore = testRaw !== "" || noteRaw !== "" || examRaw !== "";
-
-        if (existingIdx !== -1) {
-          students[existingIdx].name = studentName;
-          students[existingIdx].studentClass = studentClass;
-          students[existingIdx].division = division;
-          if (!students[existingIdx].scores) students[existingIdx].scores = {};
-          if (hasAnyScore) {
-            students[existingIdx].scores[lockedSubject] = { test: testVal, note: noteVal, exam: examVal };
+        if (snap.exists()) {
+          const data = snap.data();
+          scores = Array.isArray(data.scores) ? data.scores : [];
+          published = data.published === true;
+          const idx = scores.findIndex((s) => s.subject.toLowerCase() === subject.toLowerCase());
+          if (idx >= 0) {
+            scores[idx] = { subject, midterm, note, exam };
+          } else {
+            scores.push({ subject, midterm, note, exam });
           }
-          students[existingIdx].published = false;
         } else {
-          const scoresObj = {};
-          if (hasAnyScore) {
-            scoresObj[lockedSubject] = { test: testVal, note: noteVal, exam: examVal };
-          }
-          students.push({
-            code: studentCode,
-            name: studentName,
-            division: division,
-            studentClass: studentClass,
-            scores: scoresObj,
-            published: false
-          });
+          scores = [{ subject, midterm, note, exam }];
         }
 
-        saveStudents(students);
-        e.target.reset();
-        renderStaffDashboard();
-        showToast("Draft Saved", `${studentName} (${studentCode}) saved for ${lockedSubject}.`);
-      });
+        await setDoc(stRef, {
+          code,
+          name,
+          division,
+          studentClass,
+          term,
+          scores,
+          published,
+          updatedAt: new Date().toISOString()
+        });
 
-      document.getElementById("staffClassFilter").addEventListener("input", function () {
-        renderStaffDashboard();
-      });
+        notify(`Saved ${subject} score for ${name} (${code}) to the cloud!`);
+        document.getElementById("subName").value = "";
+        document.getElementById("subMid").value = "";
+        document.getElementById("subNote").value = "";
+        document.getElementById("subExam").value = "";
+        loadStudents();
+      } catch (err) {
+        console.error(err);
+        notify("Failed to save score to cloud database.", true);
+      }
+    });
 
-      document.getElementById("staffClearFilterBtn").addEventListener("click", function () {
-        document.getElementById("staffClassFilter").value = "";
-        renderStaffDashboard();
-      });
+    // Load All Students from Firestore
+    async function loadStudents() {
+      const tbody = document.getElementById("studentsTableBody");
+      tbody.innerHTML = "<tr><td colspan='6'>Loading cloud records...</td></tr>";
 
-      function renderStaffDashboard(customGreeting) {
-        const member = getStaffList().find((s) => s.id === currentStaffId);
-        if (!member) return;
-
-        if (customGreeting) {
-          document.getElementById("staffWelcomeHeading").textContent = customGreeting;
-        }
-
-        const lockedSubject = (member.assignedSubject || "").trim();
-        const badge = document.getElementById("staffAssignedSubjectBadge");
-        const warning = document.getElementById("staffNoSubjectWarning");
-        const workspace = document.getElementById("staffScoreWorkspace");
-        const tbody = document.getElementById("staffScoreTableBody");
-
-        if (!lockedSubject) {
-          badge.textContent = "Assigned Locked Subject: None";
-          warning.style.display = "block";
-          workspace.style.display = "none";
+      try {
+        const querySnap = await getDocs(collection(db, "bmss_students"));
+        if (querySnap.empty) {
+          tbody.innerHTML = "<tr><td colspan='6'>No student records in cloud yet. Add a student score above.</td></tr>";
           return;
         }
 
-        badge.innerHTML = `Assigned Locked Subject: <strong>${lockedSubject}</strong>`;
-        warning.style.display = "none";
-        workspace.style.display = "block";
+        tbody.innerHTML = "";
+        querySnap.forEach((docSnap) => {
+          const st = docSnap.data();
+          const isPub = st.published === true;
+          const isAdmin = activeUser && activeUser.role === "admin";
 
-        const classQuery = (document.getElementById("staffClassFilter").value || "").trim().toLowerCase();
-        const students = getStudents().filter((s) => {
-          if (!classQuery) return true;
-          return String(s.studentClass || "").toLowerCase().includes(classQuery);
-        });
-
-        if (students.length === 0) {
-          tbody.innerHTML = `
-            <tr>
-              <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 18px;">
-                No matching student records found. Use the form above to record a student.
-              </td>
-            </tr>
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${st.code}</strong></td>
+            <td>${st.name}</td>
+            <td>${st.division} - ${st.studentClass}</td>
+            <td>${(st.scores || []).length} subject(s)</td>
+            <td><span class="${isPub ? "badge-pub" : "badge-draft"}">${isPub ? "Published" : "Draft"}</span></td>
+            <td>
+              ${isAdmin ? `
+                <button type="button" class="btn ${isPub ? "btn-amber" : "btn-green"}" data-action="toggle" data-code="${st.code}" data-pub="${isPub}">
+                  ${isPub ? "Unpublish" : "Publish"}
+                </button>
+                <button type="button" class="btn btn-red" data-action="delete" data-code="${st.code}">Delete</button>
+              ` : "<small>Admin approval required to publish</small>"}
+            </td>
           `;
-          return;
-        }
-
-        tbody.innerHTML = students
-          .map(function (stu) {
-            const existing = (stu.scores && stu.scores[lockedSubject]) || { test: "", note: "", exam: "" };
-            const hasAny = existing.test !== "" || existing.note !== "" || existing.exam !== "";
-            const total = hasAny
-              ? Number(existing.test || 0) + Number(existing.note || 0) + Number(existing.exam || 0)
-              : "-";
-            return `
-              <tr>
-                <td><strong>${stu.code}</strong></td>
-                <td>${stu.name}</td>
-                <td>${stu.studentClass}</td>
-                <td><span class="notice-tag">${lockedSubject}</span></td>
-                <td><input type="number" min="0" max="30" class="mini-score-input" id="test-${stu.code}" value="${existing.test ?? ""}" placeholder="0-30" /></td>
-                <td><input type="number" min="0" max="10" class="mini-score-input" id="note-${stu.code}" value="${existing.note ?? ""}" placeholder="0-10" /></td>
-                <td><input type="number" min="0" max="60" class="mini-score-input" id="exam-${stu.code}" value="${existing.exam ?? ""}" placeholder="0-60" /></td>
-                <td><strong id="total-${stu.code}">${total}</strong></td>
-                <td class="action-cell">
-                  <button type="button" class="btn btn-gold btn-sm save-score-btn" data-code="${stu.code}">Save</button>
-                  <button type="button" class="btn btn-danger btn-sm clear-score-btn" data-code="${stu.code}">Clear</button>
-                </td>
-              </tr>
-            `;
-          })
-          .join("");
-
-        tbody.querySelectorAll(".save-score-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (!requireActionPasskey("staff")) return;
-
-            const stuCode = btn.getAttribute("data-code");
-            const testVal = Number(document.getElementById(`test-${stuCode}`).value || 0);
-            const noteVal = Number(document.getElementById(`note-${stuCode}`).value || 0);
-            const examVal = Number(document.getElementById(`exam-${stuCode}`).value || 0);
-
-            if (testVal < 0 || testVal > 30 || noteVal < 0 || noteVal > 10 || examVal < 0 || examVal > 60) {
-              showToast("Invalid Score", "Midterm Test is 0–30, Note/Activities is 0–10, and Exam is 0–60.", true);
-              return;
-            }
-
-            const allStudents = getStudents();
-            const sIdx = allStudents.findIndex((s) => s.code === stuCode);
-            if (sIdx !== -1) {
-              if (!allStudents[sIdx].scores) allStudents[sIdx].scores = {};
-              allStudents[sIdx].scores[lockedSubject] = { test: testVal, note: noteVal, exam: examVal };
-              allStudents[sIdx].published = false;
-              saveStudents(allStudents);
-              document.getElementById(`total-${stuCode}`).textContent = testVal + noteVal + examVal;
-              showToast(
-                "Score Saved (Draft)",
-                `${lockedSubject} score (${testVal + noteVal + examVal}/100) saved for ${allStudents[sIdx].name}.`
-              );
-            }
-          });
+          tbody.appendChild(tr);
         });
 
-        tbody.querySelectorAll(".clear-score-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (!requireActionPasskey("staff")) return;
-            const stuCode = btn.getAttribute("data-code");
-            const allStudents = getStudents();
-            const sIdx = allStudents.findIndex((s) => s.code === stuCode);
-            if (sIdx !== -1 && allStudents[sIdx].scores && allStudents[sIdx].scores[lockedSubject]) {
-              delete allStudents[sIdx].scores[lockedSubject];
-              allStudents[sIdx].published = false;
-              saveStudents(allStudents);
-              renderStaffDashboard();
-              showToast("Score Cleared", `Removed ${lockedSubject} draft score for ${allStudents[sIdx].name}.`);
-            }
-          });
-        });
-      }
-
-      document.getElementById("staffLogoutBtn").addEventListener("click", function () {
-        currentStaffId = null;
-        staffDashboardContainer.style.display = "none";
-        staffAuthSection.style.display = "block";
-        selectAuthPanel("panelStaffLogin");
-        showToast("Logged Out", "Signed out of Staff Workspace.");
-      });
-      
-      
-      // Admin Account Creation (Passkey on action)
-      document.getElementById("adminRegisterForm").addEventListener("submit", async function (e) {
-        e.preventDefault();
-        if (!requireActionPasskey("admin")) return;
-
-        const name = document.getElementById("adminRegName").value.trim();
-        const username = document.getElementById("adminRegUser").value.trim();
-        const password = document.getElementById("adminRegPass").value;
-
-        const admins = getAdmins();
-        if (admins.some((a) => a.username.toLowerCase() === username.toLowerCase())) {
-          showToast("Username Exists", "Choose another Admin username.", true);
-          return;
-        }
-
-        await withRollingDelay("Creating Admin...", "Saving Admin account...", 750);
-        admins.push({ name, username, password });
-        localStorage.setItem(ADMINS_KEY, JSON.stringify(admins));
-        e.target.reset();
-        showToast("Admin Account Created", `Admin "${username}" created. You can now sign in with Admin Login.`);
-      });
-
-      // Admin Login (No passkey needed)
-      document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
-        e.preventDefault();
-        const username = document.getElementById("adminLoginUser").value.trim();
-        const password = document.getElementById("adminLoginPass").value;
-
-        const admins = getAdmins();
-        const found = admins.find(
-          (a) => a.username.toLowerCase() === username.toLowerCase() && a.password === password
-        );
-
-        if (!found) {
-          showToast("Admin Login Failed", "Incorrect Admin username or password.", true);
-          return;
-        }
-
-        await withRollingDelay("Opening Admin Portal...", "Loading Admin dashboard...", 750);
-        currentAdminUser = found;
-        e.target.reset();
-
-        showView("admin");
-        document.getElementById("adminGateBox").style.display = "none";
-        document.getElementById("adminDashboardContainer").style.display = "block";
-        document.getElementById("adminLogoutBtn").style.display = "inline-flex";
-        document.getElementById("adminWelcomeHeading").textContent = `Welcome, ${found.name}`;
-        initReportCardSheet();
-        refreshAllAdminViews();
-        showToast("Admin Signed In", `Welcome, ${found.name}`);
-      });
-
-      document.getElementById("adminLogoutBtn").addEventListener("click", function () {
-        currentAdminUser = null;
-        document.getElementById("adminDashboardContainer").style.display = "none";
-        document.getElementById("adminGateBox").style.display = "block";
-        document.getElementById("adminLogoutBtn").style.display = "none";
-        showToast("Logged Out", "Signed out of Admin Portal.");
-      });
-
-      // Admin Sub-Tabs
-      document.querySelectorAll(".admin-tab[data-tab]").forEach(function (tabBtn) {
-        tabBtn.addEventListener("click", function () {
-          document.querySelectorAll(".admin-tab[data-tab]").forEach((b) => b.classList.remove("active"));
-          document.querySelectorAll(".admin-tab-panel").forEach((p) => (p.style.display = "none"));
-          tabBtn.classList.add("active");
-          const target = document.getElementById(tabBtn.getAttribute("data-tab"));
-          if (target) target.style.display = "block";
-        });
-      });
-
-      // Report Card Sheet
-      function initReportCardSheet() {
-        extraColumns = [];
-        reportRows = DEFAULT_SUBJECTS.map((subj) => ({
-          subject: subj,
-          test: "",
-          note: "",
-          exam: "",
-          extra: {}
-        }));
-        renderReportCardTable();
-      }
-
-      function renderReportCardTable() {
-        const thead = document.getElementById("reportCardThead");
-        const tbody = document.getElementById("reportCardTbody");
-
-        const extraHeaders = extraColumns.map((colName) => `<th>${colName}</th>`).join("");
-
-        thead.innerHTML = `
-          <tr>
-            <th>Subject (Editable)</th>
-            <th>Midterm Test (30)</th>
-            <th>Note &amp; Activities (10)</th>
-            <th>Examination (60)</th>
-            ${extraHeaders}
-            <th>Total (100)</th>
-            <th>Remove</th>
-          </tr>
-        `;
-
-        tbody.innerHTML = reportRows
-          .map(function (row, idx) {
-            const tVal = row.test === "" ? "" : Number(row.test);
-            const nVal = row.note === "" ? "" : Number(row.note);
-            const eVal = row.exam === "" ? "" : Number(row.exam);
-            const hasScore = row.test !== "" || row.note !== "" || row.exam !== "";
-            const total = hasScore ? Number(tVal || 0) + Number(nVal || 0) + Number(eVal || 0) : "-";
-
-            const extraCells = extraColumns
-              .map((colName) => {
-                const cellVal = (row.extra && row.extra[colName]) || "";
-                return `
-                  <td>
-                    <input type="text" class="mini-text-input rc-extra-input" data-row="${idx}" data-col="${colName}" value="${cellVal}" placeholder="-" />
-                  </td>
-                `;
-              })
-              .join("");
-
-            return `
-              <tr>
-                <td>
-                  <input type="text" class="mini-text-input rc-subj-input" data-row="${idx}" value="${row.subject}" placeholder="Subject name" />
-                </td>
-                <td>
-                  <input type="number" min="0" max="30" class="mini-score-input rc-score-input" data-row="${idx}" data-field="test" value="${tVal}" placeholder="0-30" />
-                </td>
-                <td>
-                  <input type="number" min="0" max="10" class="mini-score-input rc-score-input" data-row="${idx}" data-field="note" value="${nVal}" placeholder="0-10" />
-                </td>
-                <td>
-                  <input type="number" min="0" max="60" class="mini-score-input rc-score-input" data-row="${idx}" data-field="exam" value="${eVal}" placeholder="0-60" />
-                </td>
-                ${extraCells}
-                <td><strong id="rc-total-${idx}">${total}</strong></td>
-                <td>
-                  <button type="button" class="btn btn-danger btn-sm rc-del-row" data-row="${idx}">X</button>
-                </td>
-              </tr>
-            `;
-          })
-          .join("");
-
-        updateReportCardSummary();
-
-        tbody.querySelectorAll(".rc-subj-input").forEach((inp) => {
-          inp.addEventListener("input", function () {
-            const r = Number(inp.getAttribute("data-row"));
-            reportRows[r].subject = inp.value;
-          });
-        });
-
-        tbody.querySelectorAll(".rc-extra-input").forEach((inp) => {
-          inp.addEventListener("input", function () {
-            const r = Number(inp.getAttribute("data-row"));
-            const col = inp.getAttribute("data-col");
-            if (!reportRows[r].extra) reportRows[r].extra = {};
-            reportRows[r].extra[col] = inp.value;
-          });
-        });
-
-        tbody.querySelectorAll(".rc-score-input").forEach((inp) => {
-          inp.addEventListener("input", function () {
-            const r = Number(inp.getAttribute("data-row"));
-            const field = inp.getAttribute("data-field");
-            const raw = inp.value;
-            reportRows[r][field] = raw === "" ? "" : Number(raw);
-
-            const row = reportRows[r];
-            const hasScore = row.test !== "" || row.note !== "" || row.exam !== "";
-            const total = hasScore ? Number(row.test || 0) + Number(row.note || 0) + Number(row.exam || 0) : "-";
-            const totalEl = document.getElementById(`rc-total-${r}`);
-            if (totalEl) totalEl.textContent = total;
-            updateReportCardSummary();
-          });
-        });
-
-        tbody.querySelectorAll(".rc-del-row").forEach((btn) => {
-          btn.addEventListener("click", function () {
-            if (!requireActionPasskey("admin")) return;
-            const r = Number(btn.getAttribute("data-row"));
-            reportRows.splice(r, 1);
-            renderReportCardTable();
-            showToast("Row Removed", "Subject row removed from sheet.");
-          });
-        });
-      }
-
-      function updateReportCardSummary() {
-        let count = 0;
-        let sum = 0;
-        reportRows.forEach((row) => {
-          if (row.test !== "" || row.note !== "" || row.exam !== "") {
-            count += 1;
-            sum += Number(row.test || 0) + Number(row.note || 0) + Number(row.exam || 0);
-          }
-        });
-        const avgEl = document.getElementById("rcOverallAverage");
-        if (avgEl) {
-          avgEl.textContent = count > 0 ? (sum / count).toFixed(1) + "%" : "0.0%";
-        }
-      }
-
-      document.getElementById("addReportRowBtn").addEventListener("click", function () {
-        if (!requireActionPasskey("admin")) return;
-        const customSubj = window.prompt("Enter new subject name (or leave blank to add an empty row):", "");
-        if (customSubj === null) return;
-        reportRows.push({
-          subject: customSubj.trim(),
-          test: "",
-          note: "",
-          exam: "",
-          extra: {}
-        });
-        renderReportCardTable();
-        showToast("Row Added", "New subject row added to the report card.");
-      });
-
-      document.getElementById("addReportColBtn").addEventListener("click", function () {
-        if (!requireActionPasskey("admin")) return;
-        const colTitle = window.prompt("Enter new column name (e.g., Practical, Project, Remark):");
-        if (!colTitle || !colTitle.trim()) return;
-        const cleanCol = colTitle.trim();
-        if (extraColumns.includes(cleanCol)) {
-          showToast("Column Exists", `"${cleanCol}" is already on the sheet.`, true);
-          return;
-        }
-        extraColumns.push(cleanCol);
-        renderReportCardTable();
-        showToast("Column Added", `Added "${cleanCol}" column.`);
-      });
-
-      document.getElementById("loadClassTemplateBtn").addEventListener("click", function () {
-        if (!requireActionPasskey("admin")) return;
-        document.getElementById("rcStudentName").value = "";
-        document.getElementById("rcStudentCode").value = "";
-        initReportCardSheet();
-        showToast("Sheet Reset", "Blank report card ready for entry.");
-      });
-
-      async function saveCollatedReportCard(publishNow) {
-        if (!requireActionPasskey("admin")) return;
-
-        const studentName = document.getElementById("rcStudentName").value.trim();
-        const studentCode = document.getElementById("rcStudentCode").value.trim().toUpperCase();
-        const division = document.getElementById("rcDivisionSelect").value;
-        const studentClass = document.getElementById("rcClassSelect").value.trim() || "JSS 2";
-
-        if (!studentName || !studentCode) {
-          showToast("Missing Details", "Please enter both Student Name and Unique Student Code.", true);
-          return;
-        }
-
-        const scoresMap = {};
-        for (const row of reportRows) {
-          const subjName = (row.subject || "").trim();
-          const tVal = row.test === "" ? 0 : Number(row.test);
-          const nVal = row.note === "" ? 0 : Number(row.note);
-          const eVal = row.exam === "" ? 0 : Number(row.exam);
-
-          if (tVal < 0 || tVal > 30 || nVal < 0 || nVal > 10 || eVal < 0 || eVal > 60) {
-            showToast(
-              "Score Out of Range",
-              `Check scores for ${subjName || "subject"}: Test max 30, Note/Act max 10, Exam max 60.`,
-              true
-            );
-            return;
-          }
-
-          if (subjName && (row.test !== "" || row.note !== "" || row.exam !== "")) {
-            scoresMap[subjName] = {
-              test: tVal,
-              note: nVal,
-              exam: eVal,
-              extra: Object.assign({}, row.extra || {})
-            };
-          }
-        }
-
-        if (publishNow && Object.keys(scoresMap).length === 0) {
-          showToast("No Scores Entered", "Enter at least one subject score before publishing.", true);
-          return;
-        }
-
-        await withRollingDelay(
-          publishNow ? "Collating & Publishing..." : "Saving Draft...",
-          publishNow ? `Publishing ${studentName}'s result...` : `Saving ${studentName}'s draft...`,
-          800
-        );
-
-        const students = getStudents();
-        const existingIdx = students.findIndex((s) => s.code.toUpperCase() === studentCode);
-        const record = {
-          code: studentCode,
-          name: studentName,
-          division: division,
-          studentClass: studentClass,
-          scores: scoresMap,
-          published: publishNow
-        };
-
-        if (existingIdx !== -1) {
-          students[existingIdx] = record;
-        } else {
-          students.push(record);
-        }
-
-        saveStudents(students);
-        renderAdminStudentsTable();
-
-        showToast(
-          publishNow ? "Result Published!" : "Draft Saved",
-          publishNow
-            ? `${studentName} (${studentCode}) result is now published on the Result Checking page.`
-            : `${studentName} (${studentCode}) saved as Unpublished draft.`
-        );
-      }
-
-      document.getElementById("saveDraftReportBtn").addEventListener("click", function () {
-        saveCollatedReportCard(false);
-      });
-
-      document.getElementById("collateAndPublishBtn").addEventListener("click", function () {
-        saveCollatedReportCard(true);
-      });
-
-      // Admin Staff, Published Status, Notices & Inbox
-      function refreshAllAdminViews() {
-        renderAdminStaffTable();
-        renderAdminStudentsTable();
-        renderAdminNotices();
-        renderAdminInbox();
-      }
-
-      document.getElementById("adminAddStaffForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (!requireActionPasskey("admin")) return;
-
-        const fullName = formatInstructorName(document.getElementById("adminNewStaffColor").value);
-        const subject = document.getElementById("adminNewStaffSubject").value.trim();
-        const password = document.getElementById("adminNewStaffPass").value.trim();
-
-        const staffList = getStaffList();
-        if (staffList.some((s) => s.fullName.toLowerCase() === fullName.toLowerCase())) {
-          showToast("Already Exists", `${fullName} is already listed.`, true);
-          return;
-        }
-
-        staffList.push({
-          id: "STF-" + Math.floor(100 + Math.random() * 900),
-          fullName,
-          requestedSubject: subject,
-          assignedSubject: subject,
-          password,
-          status: "Approved",
-          hasLoggedInBefore: false
-        });
-        saveStaffList(staffList);
-        e.target.reset();
-        renderAdminStaffTable();
-        showToast("Staff Added", `${fullName} added and locked to ${subject}.`);
-      });
-
-      function renderAdminStaffTable() {
-        const tbody = document.getElementById("adminStaffTableBody");
-        const staffList = getStaffList();
-        tbody.innerHTML = staffList
-          .map(function (s) {
-            return `
-              <tr>
-                <td><strong>${s.fullName}</strong></td>
-                <td>${s.requestedSubject || "-"}</td>
-                <td><input type="text" class="mini-text-input" id="subj-${s.id}" value="${s.assignedSubject || s.requestedSubject || ""}" placeholder="Assign Subject" /></td>
-                <td><span class="grade-pill ${s.status === "Approved" ? "grade-A" : "grade-C"}">${s.status}</span></td>
-                <td class="action-cell">
-                  <button type="button" class="btn btn-navy btn-sm approve-staff-btn" data-id="${s.id}">Approve &amp; Lock</button>
-                  <button type="button" class="btn btn-danger btn-sm delete-staff-btn" data-id="${s.id}">Delete</button>
-                </td>
-              </tr>
-            `;
-          })
-          .join("");
-
-        tbody.querySelectorAll(".approve-staff-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (!requireActionPasskey("admin")) return;
-            const id = btn.getAttribute("data-id");
-            const subj = document.getElementById(`subj-${id}`).value.trim();
-            const list = getStaffList();
-            const idx = list.findIndex((x) => x.id === id);
-            if (idx !== -1) {
-              list[idx].status = "Approved";
-              list[idx].assignedSubject = subj;
-              saveStaffList(list);
-              renderAdminStaffTable();
-              showToast("Staff Approved", `${list[idx].fullName} approved & locked to "${subj}".`);
-            }
-          });
-        });
-
-        tbody.querySelectorAll(".delete-staff-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (!requireActionPasskey("admin")) return;
-            const id = btn.getAttribute("data-id");
-            saveStaffList(getStaffList().filter((x) => x.id !== id));
-            renderAdminStaffTable();
-            showToast("Staff Deleted", "Staff account removed.");
-          });
-        });
-      }
-
-      function renderAdminStudentsTable() {
-        const tbody = document.getElementById("adminStudentsTableBody");
-        const students = getStudents();
-        if (students.length === 0) {
-          tbody.innerHTML = `
-            <tr>
-              <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 18px;">
-                No student records collated yet. Use Report Card Collation to enter and publish results.
-              </td>
-            </tr>
-          `;
-          return;
-        }
-
-        tbody.innerHTML = students
-          .map(function (s) {
-            const subjects = Object.keys(s.scores || {});
-            const count = subjects.length;
-            let sum = 0;
-            subjects.forEach((subj) => {
-              const sc = s.scores[subj];
-              sum += Number(sc.test || 0) + Number(sc.note || 0) + Number(sc.exam || 0);
-            });
-            const summary =
-              count > 0
-                ? `${count} subject(s) • Avg: ${(sum / count).toFixed(1)}%`
-                : "No scores entered yet";
-            const isPub = s.published === true;
-
-            return `
-              <tr>
-                <td><strong>${s.code}</strong></td>
-                <td>${s.name}</td>
-                <td>${s.division} — ${s.studentClass}</td>
-                <td>${summary}</td>
-                <td><span class="grade-pill ${isPub ? "grade-A" : "grade-C"}">${isPub ? "Published" : "Unpublished"}</span></td>
-                <td class="action-cell">
-                  <button type="button" class="btn ${isPub ? "btn-navy" : "btn-gold"} btn-sm toggle-publish-btn" data-code="${s.code}">
-                    ${isPub ? "Unpublish" : "Collate & Publish"}
-                  </button>
-                  <button type="button" class="btn btn-danger btn-sm delete-stu-btn" data-code="${s.code}">Remove</button>
-                </td>
-              </tr>
-            `;
-          })
-          .join("");
-
-        tbody.querySelectorAll(".toggle-publish-btn").forEach(function (btn) {
-          btn.addEventListener("click", async function () {
-            if (!requireActionPasskey("admin")) return;
+        tbody.querySelectorAll("button[data-action]").forEach((btn) => {
+          btn.onclick = async () => {
+            const action = btn.getAttribute("data-action");
             const code = btn.getAttribute("data-code");
-            const list = getStudents();
-            const idx = list.findIndex((s) => s.code === code);
-            if (idx === -1) return;
-
-            const nextState = !(list[idx].published === true);
-            await withRollingDelay(
-              nextState ? "Collating & Publishing..." : "Unpublishing Result...",
-              nextState ? `Releasing ${list[idx].name}'s result...` : `Hiding ${list[idx].name}'s result...`,
-              700
-            );
-
-            list[idx].published = nextState;
-            saveStudents(list);
-            renderAdminStudentsTable();
-            showToast(
-              nextState ? "Result Published!" : "Result Unpublished",
-              nextState
-                ? `${list[idx].name}'s result is now live on the Result Checking page.`
-                : `${list[idx].name}'s result is hidden from parents.`
-            );
-          });
+            if (action === "toggle") {
+              const currentlyPub = btn.getAttribute("data-pub") === "true";
+              await updateDoc(doc(db, "bmss_students", code), { published: !currentlyPub });
+              notify(`${code} is now ${!currentlyPub ? "PUBLISHED (live for parents)" : "UNPUBLISHED (hidden)"}.`);
+              loadStudents();
+            } else if (action === "delete") {
+              if (confirm(`Delete all cloud records for ${code}?`)) {
+                await deleteDoc(doc(db, "bmss_students", code));
+                notify(`Deleted ${code} from cloud.`);
+                loadStudents();
+              }
+            }
+          };
         });
-
-        tbody.querySelectorAll(".delete-stu-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (!requireActionPasskey("admin")) return;
-            const code = btn.getAttribute("data-code");
-            saveStudents(getStudents().filter((s) => s.code !== code));
-            renderAdminStudentsTable();
-            showToast("Student Removed", `Record ${code} removed.`);
-          });
-        });
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = "<tr><td colspan='6'>Error loading records. Check Firestore permissions.</td></tr>";
       }
+    }
 
-      document.getElementById("adminPostNoticeForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (!requireActionPasskey("admin")) return;
-
-        const title = document.getElementById("noticeTitleInput").value.trim();
-        const category = document.getElementById("noticeCategoryInput").value;
-        const body = document.getElementById("noticeBodyInput").value.trim();
-        const important = document.getElementById("noticeImportantInput").checked;
-
-        const notices = JSON.parse(localStorage.getItem(NOTICE_KEY)) || [];
-        notices.unshift({
-          id: Date.now(),
-          title,
-          category,
-          important,
-          date: "Posted by Admin • " + new Date().toLocaleDateString(),
-          body
-        });
-        localStorage.setItem(NOTICE_KEY, JSON.stringify(notices));
-        e.target.reset();
-        renderAdminNotices();
-        showToast("Notice Published", "Homepage Notice Board updated.");
-      });
-
-      function renderAdminNotices() {
-        const container = document.getElementById("adminNoticesList");
-        const notices = JSON.parse(localStorage.getItem(NOTICE_KEY)) || [];
-        container.innerHTML = notices.length
-          ? notices
-              .map(
-                (n) => `
-                <div class="inbox-item">
-                  <div>
-                    <span class="notice-tag">${n.category}</span>
-                    <h4 style="margin: 6px 0 4px;">${n.title}</h4>
-                    <p style="font-size: 0.88rem; color: var(--text-muted);">${n.body}</p>
-                  </div>
-                  <button type="button" class="btn btn-danger btn-sm delete-notice-btn" data-id="${n.id}">Delete</button>
-                </div>
-              `
-              )
-              .join("")
-          : `<p class="helper-hint">No notices currently saved.</p>`;
-
-        container.querySelectorAll(".delete-notice-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (!requireActionPasskey("admin")) return;
-            const id = Number(btn.getAttribute("data-id"));
-            const updated = (JSON.parse(localStorage.getItem(NOTICE_KEY)) || []).filter((n) => n.id !== id);
-            localStorage.setItem(NOTICE_KEY, JSON.stringify(updated));
-            renderAdminNotices();
-            showToast("Notice Deleted", "Notice removed.");
-          });
-        });
-      }
-
-      function renderAdminInbox() {
-        const admContainer = document.getElementById("adminAdmissionsList");
-        const msgContainer = document.getElementById("adminMessagesList");
-
-        const admissions = JSON.parse(localStorage.getItem(ADMISSIONS_KEY)) || [];
-        admContainer.innerHTML = admissions.length
-          ? admissions
-              .map(
-                (a) => `
-                <div class="inbox-item">
-                  <div>
-                    <span class="notice-tag">${a.id}</span> <strong>${a.studentName}</strong> — ${a.division} (${a.targetClass})
-                    <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">
-                      Parent: ${a.parentName} (${a.parentPhone}) &bull; Submitted: ${a.submittedAt}
-                    </p>
-                  </div>
-                </div>
-              `
-              )
-              .join("")
-          : `<p class="helper-hint">No admission applications recorded yet.</p>`;
-
-        const messages = JSON.parse(localStorage.getItem(MESSAGES_KEY)) || [];
-        msgContainer.innerHTML = messages.length
-          ? messages
-              .map(
-                (m) => `
-                <div class="inbox-item">
-                  <div>
-                    <span class="notice-tag">${m.role}</span> <strong>${m.subject}</strong> — from ${m.name} (${m.phone})
-                    <p style="font-size: 0.88rem; margin-top: 5px;">${m.body}</p>
-                    <small class="helper-hint">${m.email} &bull; ${m.sentAt}</small>
-                  </div>
-                </div>
-              `
-              )
-              .join("")
-          : `<p class="helper-hint">No parent or visitor contact messages yet.</p>`;
-      }
-    })();
+    document.getElementById("refreshListBtn").onclick = loadStudents;
   </script>
 </body>
-</html>
+  </html>
