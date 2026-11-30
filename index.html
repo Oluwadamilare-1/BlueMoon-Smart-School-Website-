@@ -3,34 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blue Moon Smart School | Home</title>
-  <style>
-    :root {
-      --navy: #0b2559;
-      --navy-dark: #071738;
-      --blue: #1447a8;
-      --gold: #f5b700;
-      --bg-light: #f4f7fc;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-    }
+  <title>Blue Moon Smart School | Official Website &amp; Student Portal</title>
 
+  <!-- PASTE YOUR GOOGLE SEARCH CONSOLE VERIFICATION META TAG RIGHT BELOW THIS LINE -->
+
+
+  <meta name="description" content="Official website of Blue Moon Smart School. Apply for Creche, Primary, and Secondary admissions, check student report cards online, and view school notices." />
+  <meta name="keywords" content="Blue Moon Smart School, Blue Moon Smart School Website, BMSS, Student Result Portal, School Admission" />
+  <meta property="og:site_name" content="Blue Moon Smart School" />
+  <meta property="og:title" content="Blue Moon Smart School | Official Website" />
+  <meta property="og:description" content="Nurturing excellence across Creche, Primary, and Secondary education with online admissions and transparent parent result checking." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Blue Moon Smart School",
+    "alternateName": ["Blue Moon Smart School Website", "BMSS"],
+    "url": "https://amilare-1.github.io/blue-moon-smart-school/"
+  }
+  </script>
+
+  <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg-light);
-      color: var(--text-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
     }
-
     .site-header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--blue) 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
       padding: 1rem 1.25rem;
-      box-shadow: 0 4px 14px rgba(11, 37, 89, 0.16);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
     }
     .nav-flex {
       max-width: 1120px;
@@ -44,18 +52,13 @@
     .brand {
       color: #ffffff;
       text-decoration: none;
-      font-size: 1.15rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 800;
     }
-    .brand-moon { color: #ffd02f; font-size: 1.3rem; }
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
     .nav-links a {
       color: #e2e8f0;
@@ -63,22 +66,17 @@
       font-size: 0.9rem;
       font-weight: 600;
       padding: 0.45rem 0.75rem;
-      border-radius: 8px;
+      border-radius: 6px;
     }
     .nav-links a:hover, .nav-links a.active {
       background: rgba(255, 255, 255, 0.18);
       color: #ffffff;
     }
-    .nav-links a.btn-gold-link {
-      background: linear-gradient(180deg, #ffd02f 0%, #f5b700 100%);
-      color: var(--navy-dark);
-      font-weight: 800;
-    }
 
     .hero {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--blue) 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0f766e 100%);
       color: #ffffff;
-      padding: 2.75rem 1.25rem 3rem;
+      padding: 3rem 1.25rem 3.5rem;
       text-align: center;
     }
     .hero-inner {
@@ -88,32 +86,33 @@
     .greeting-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(255, 208, 47, 0.16);
-      border: 1px solid rgba(255, 208, 47, 0.55);
-      color: #fde68a;
-      padding: 0.45rem 1rem;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.5rem 1rem;
       border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-    }
-    .greeting-time {
-      color: #ffffff;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+    .clock-tag {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
       font-variant-numeric: tabular-nums;
     }
     .hero h1 {
       margin: 0 0 0.75rem;
-      font-size: 2rem;
-      font-weight: 900;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.2;
     }
     .hero p {
-      margin: 0 auto 1.5rem;
+      margin: 0 auto 1.6rem;
+      max-width: 650px;
       color: #e2e8f0;
-      line-height: 1.6;
-      max-width: 640px;
+      font-size: 1.02rem;
     }
     .hero-actions {
       display: flex;
@@ -121,239 +120,233 @@
       flex-wrap: wrap;
       gap: 0.75rem;
     }
-    .btn-gold {
-      background: linear-gradient(180deg, #ffd02f 0%, #f5b700 100%);
-      color: var(--navy-dark);
+    .btn {
+      display: inline-block;
       text-decoration: none;
-      font-weight: 800;
-      padding: 0.8rem 1.3rem;
+      padding: 0.8rem 1.35rem;
       border-radius: 10px;
-      box-shadow: 0 6px 16px rgba(245, 183, 0, 0.3);
-    }
-    .btn-light {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      text-decoration: none;
       font-weight: 700;
-      padding: 0.8rem 1.3rem;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: #ffffff;
+      color: #1e3a8a;
+    }
+    .btn-secondary {
+      background: #0f766e;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .page-wrap {
+    .container {
       max-width: 1120px;
-      margin: 2rem auto 3.5rem;
+      margin: -1.75rem auto 3rem;
       padding: 0 1rem;
     }
-    .section-card {
+    .card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 1.5rem;
+      margin-bottom: 1.5rem;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      margin-bottom: 1.75rem;
     }
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.15rem;
-      border-bottom: 2px solid #eff6ff;
-      padding-bottom: 0.75rem;
-    }
-    .section-header h2 {
-      margin: 0;
-      color: var(--navy);
+    .card h2 {
+      margin-top: 0;
+      color: #1e3a8a;
       font-size: 1.35rem;
-      font-weight: 900;
     }
-    .notice-grid {
+
+    .notice-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
+      margin-top: 1rem;
     }
     .notice-item {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-left: 5px solid var(--gold);
+      border-left: 5px solid #1e3a8a;
       border-radius: 12px;
       padding: 1rem 1.1rem;
     }
-    .notice-tag {
+    .notice-badge {
       display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
+      background: #dbeafe;
+      color: #1e3a8a;
       font-size: 0.75rem;
       font-weight: 800;
-      padding: 0.2rem 0.6rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 999px;
-      text-transform: uppercase;
       margin-bottom: 0.45rem;
+      text-transform: uppercase;
     }
-    .notice-title {
-      margin: 0 0 0.4rem;
-      color: var(--navy);
+    .notice-item h3 {
+      margin: 0 0 0.35rem;
       font-size: 1.05rem;
-      font-weight: 800;
+      color: #0f172a;
     }
-    .notice-body {
-      margin: 0 0 0.65rem;
-      color: var(--text-dark);
-      line-height: 1.5;
-      font-size: 0.94rem;
-      white-space: pre-line;
+    .notice-item p {
+      margin: 0 0 0.5rem;
+      font-size: 0.92rem;
+      color: #334155;
     }
     .notice-meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      font-size: 0.78rem;
+      color: #64748b;
     }
 
-    .quick-grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
     }
-    .quick-box {
-      background: #ffffff;
+    .feature-box {
+      background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 1.25rem;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      border-radius: 12px;
+      padding: 1.15rem;
     }
-    .quick-box h3 {
+    .feature-box h3 {
       margin: 0 0 0.4rem;
-      color: var(--navy);
-      font-size: 1.05rem;
+      color: #1e3a8a;
+      font-size: 1.08rem;
     }
-    .quick-box p {
-      margin: 0 0 0.85rem;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.45;
+    .feature-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #475569;
     }
-    .quick-box a {
-      color: var(--blue);
-      font-weight: 800;
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    .social-pill {
       text-decoration: none;
-      font-size: 0.9rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #ffffff;
+      background: #1e3a8a;
+    }
+    .social-pill.wa { background: #15803d; }
+    .social-pill.tt { background: #0f172a; }
+    .social-pill.yt { background: #b91c1c; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.25rem;
+      color: #64748b;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="nav-flex">
-      <a href="index.html" class="brand">
-        <span class="brand-moon">☾</span>
-        <span>Blue Moon Smart School</span>
-      </a>
+      <a href="index.html" class="brand">Blue Moon Smart School</a>
       <nav class="nav-links">
         <a href="index.html" class="active">Home</a>
-        <a href="admission.html" class="btn-gold-link">Admissions</a>
-        <a href="results.html">Parent Portal</a>
-        <a href="portals.html">Admin &amp; Staff</a>
-        <a href="contact.html">Contact</a>
+        <a href="admission.html">Admission</a>
+        <a href="portals.html">Admin &amp; Staff Portal</a>
+        <a href="results.html">Parent / Check Results</a>
+        <a href="contact.html">Contact Us</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="greeting-pill" id="liveGreetingBanner">
-        <span id="greetingText">Good morning, sir/ma!</span>
-        <span class="greeting-time" id="liveClockText"></span>
+      <div class="greeting-pill">
+        <span id="liveGreeting">Good morning, sir/ma!</span>
+        <span class="clock-tag" id="liveClock">00:00:00</span>
       </div>
       <h1>Welcome to Blue Moon Smart School</h1>
-      <p>
-        Nurturing excellence across Creche, Primary, and Secondary education with modern academics,
-        transparent result checking, and streamlined school administration.
-      </p>
+      <p>Inspiring confident learners across Creche, Primary, and Secondary education with smart digital learning, transparent result checking, and dedicated educators.</p>
       <div class="hero-actions">
-        <a href="admission.html" class="btn-gold">Apply for Admission</a>
-        <a href="results.html" class="btn-light">Check Student Results</a>
-        <a href="portals.html" class="btn-light">Admin &amp; Staff Portal</a>
+        <a href="admission.html" class="btn btn-primary">Apply for Admission</a>
+        <a href="results.html" class="btn btn-secondary">Check Student Result</a>
       </div>
     </div>
   </section>
 
-  <main class="page-wrap">
-    <!-- SCHOOL NOTICE BOARD -->
-    <section class="section-card" id="noticeBoardSection">
-      <div class="section-header">
-        <h2>📢 School Notice Board</h2>
-        <small id="noticeStatusText" style="color:#475569; font-weight:600;">Loading notices...</small>
-      </div>
-      <div id="noticeBoardList" class="notice-grid">
+  <main class="container">
+    <!-- LIVE SCHOOL NOTICE BOARD -->
+    <section class="card">
+      <h2>📢 School Notice Board &amp; Announcements</h2>
+      <div id="noticeBoardContainer" class="notice-list">
         <div class="notice-item">
-          <span class="notice-tag">Loading</span>
-          <h3 class="notice-title">Loading School Notice Board...</h3>
-          <p class="notice-body">Fetching latest announcements from Blue Moon Smart School...</p>
-          <div class="notice-meta">Blue Moon Smart School Administration</div>
+          <span class="notice-badge">Loading</span>
+          <h3>Fetching latest school notices...</h3>
+          <p>Please wait a moment while we load live updates from the school office.</p>
         </div>
       </div>
     </section>
 
-    <!-- QUICK ACCESS CARDS -->
-    <section class="quick-grid">
-      <div class="quick-box">
-        <h3>Admissions</h3>
-        <p>Submit a new learner application online for Creche, Primary, or Secondary school.</p>
-        <a href="admission.html">Start Application →</a>
+    <!-- ACADEMIC DIVISIONS & PORTALS -->
+    <section class="card">
+      <h2>Explore Our School &amp; Digital Portals</h2>
+      <div class="grid-3">
+        <div class="feature-box">
+          <h3>🎓 Admissions Open</h3>
+          <p>Enroll your child into Creche, Nursery, Primary, or Secondary classes online with instant confirmation.</p>
+        </div>
+        <div class="feature-box">
+          <h3>📊 Parent Result Portal</h3>
+          <p>Parents can securely view and save official termly report cards using each student's unique code.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🏫 Staff &amp; Admin Cloud</h3>
+          <p>Teachers submit continuous assessment and exam sheets while Admins collate and publish results.</p>
+        </div>
       </div>
-      <div class="quick-box">
-        <h3>Parent Result Checker</h3>
-        <p>Enter a student code to view published term report cards and download a PDF copy.</p>
-        <a href="results.html">Open Parent Portal →</a>
-      </div>
-      <div class="quick-box">
-        <h3>Staff &amp; Admin Portal</h3>
-        <p>Teachers enter subject report sheets; Admins collate, publish results, and manage notices.</p>
-        <a href="portals.html">Go to Portals →</a>
-      </div>
-      <div class="quick-box">
-        <h3>Contact School</h3>
-        <p>Reach out to the school office with inquiries or support questions.</p>
-        <a href="contact.html">Send a Message →</a>
+    </section>
+
+    <!-- CONNECT WITH US -->
+    <section class="card">
+      <h2>Connect With Blue Moon Smart School</h2>
+      <p style="margin:0; color:#475569;">Stay updated with school events, student activities, and announcements on our official channels:</p>
+      <div class="social-row">
+        <a href="contact.html" class="social-pill wa">WhatsApp &amp; Direct Contact</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="social-pill tt">TikTok</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" class="social-pill yt">YouTube</a>
       </div>
     </section>
   </main>
 
-  <script>
-    // Real-time greeting + live ticking clock with seconds
-    function updateRealTimeGreeting() {
-      const now = new Date();
-      const hour = now.getHours();
-
-      let salutation = "Good evening, sir/ma!";
-      if (hour < 12) {
-        salutation = "Good morning, sir/ma!";
-      } else if (hour < 17) {
-        salutation = "Good afternoon, sir/ma!";
-      }
-
-      const greetingEl = document.getElementById("greetingText");
-      const clockEl = document.getElementById("liveClockText");
-
-      if (greetingEl) greetingEl.textContent = salutation;
-      if (clockEl) {
-        clockEl.textContent = "• " + now.toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
-        });
-      }
-    }
-
-    updateRealTimeGreeting();
-    setInterval(updateRealTimeGreeting, 1000);
-  </script>
+  <footer>
+    &copy; 2026 Blue Moon Smart School. All Rights Reserved.
+  </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // Real-time greeting & HH:MM:SS clock
+    function updateGreetingAndClock() {
+      const now = new Date();
+      const hours = now.getHours();
+      let greeting = "Good evening, sir/ma!";
+      if (hours < 12) {
+        greeting = "Good morning, sir/ma!";
+      } else if (hours < 17) {
+        greeting = "Good afternoon, sir/ma!";
+      }
+      document.getElementById("liveGreeting").textContent = greeting;
+      document.getElementById("liveClock").textContent = now.toTimeString().split(" ")[0];
+    }
+    updateGreetingAndClock();
+    setInterval(updateGreetingAndClock, 1000);
+
+    // Firebase live Notice Board
     const firebaseConfig = {
       apiKey: "AIzaSyDZv3kHeIQpkKRsiswixV2HB8cDF3lhoQc",
       authDomain: "blue-moon-smart-school.firebaseapp.com",
@@ -365,8 +358,6 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const noticeBoardList = document.getElementById("noticeBoardList");
-    const noticeStatusText = document.getElementById("noticeStatusText");
 
     function escapeHtml(str = "") {
       return String(str)
@@ -376,51 +367,46 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderDefaultNotice() {
-      noticeBoardList.innerHTML = `
-        <div class="notice-item">
-          <span class="notice-tag">Announcement</span>
-          <h3 class="notice-title">Welcome to Blue Moon Smart School</h3>
-          <p class="notice-body">Official school announcements, term dates, and administrative updates posted by school management will appear here.</p>
-          <div class="notice-meta">Blue Moon Smart School Administration</div>
-        </div>
-      `;
-    }
-
-    async function loadNotices() {
+    async function loadNoticeBoard() {
+      const container = document.getElementById("noticeBoardContainer");
       try {
         const snap = await getDocs(collection(db, "bmss_notices"));
         if (snap.empty) {
-          renderDefaultNotice();
-          noticeStatusText.textContent = "Default notice shown";
+          container.innerHTML = `
+            <div class="notice-item">
+              <span class="notice-badge">Welcome</span>
+              <h3>Admissions &amp; Academic Session Active</h3>
+              <p>Welcome to Blue Moon Smart School. Visit the Admission page to enroll or check student results online.</p>
+            </div>
+          `;
           return;
         }
 
         const notices = [];
-        snap.forEach((docSnap) => notices.push({ id: docSnap.id, ...docSnap.data() }));
+        snap.forEach((docSnap) => notices.push(docSnap.data()));
         notices.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
 
-        noticeBoardList.innerHTML = notices.map((n) => {
-          const dateLabel = n.createdAt ? new Date(n.createdAt).toLocaleDateString() : "Recent";
-          return `
-            <article class="notice-item">
-              <span class="notice-tag">${escapeHtml(n.category || "Notice")}</span>
-              <h3 class="notice-title">${escapeHtml(n.title || "School Notice")}</h3>
-              <p class="notice-body">${escapeHtml(n.body || "")}</p>
-              <div class="notice-meta">Posted by ${escapeHtml(n.postedBy || "Admin")} • ${escapeHtml(dateLabel)}</div>
-            </article>
-          `;
-        }).join("");
-
-        noticeStatusText.textContent = `${notices.length} active notice(s)`;
+        container.innerHTML = notices.map((n) => `
+          <div class="notice-item">
+            <span class="notice-badge">${escapeHtml(n.category || "Announcement")}</span>
+            <h3>${escapeHtml(n.title || "")}</h3>
+            <p>${escapeHtml(n.body || "")}</p>
+            <div class="notice-meta">Posted by ${escapeHtml(n.postedBy || "School Admin")}</div>
+          </div>
+        `).join("");
       } catch (err) {
-        console.warn("Could not load notices:", err);
-        renderDefaultNotice();
-        noticeStatusText.textContent = "Latest school announcements";
+        console.error("Notice board error:", err);
+        container.innerHTML = `
+          <div class="notice-item">
+            <span class="notice-badge">Notice</span>
+            <h3>Welcome to Blue Moon Smart School</h3>
+            <p>Check back soon for the latest school announcements and academic updates.</p>
+          </div>
+        `;
       }
     }
 
-    loadNotices();
+    loadNoticeBoard();
   </script>
 </body>
-      </html>
+  </html>
